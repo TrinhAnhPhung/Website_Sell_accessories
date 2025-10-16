@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <link rel="stylesheet" href="~/Home/slider.css">
+    <script src="~/Home/script/slider.js"></script>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
+    <title>@(ViewBag.Title ?? $"{ViewContext.RouteData.Values["controller"]} - My Website")</title>
+    @RenderSection("Styles", required: false)
+</head>
+
+<body>
+
+<div>
+<header class="header">SportsStore</header>
+    <main role="main" class="container">
+        @RenderBody()
+    </main>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+</div>
+
+</body>
+
+</html>

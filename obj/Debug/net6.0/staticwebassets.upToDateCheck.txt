@@ -1,0 +1,11 @@
+wwwroot\Home\images\Ad1.jpg
+wwwroot\Home\images\Ad2.jpg
+wwwroot\Home\images\slide_img1.png
+wwwroot\Home\images\slide_img2.png
+wwwroot\Home\images\slide_img3.png
+wwwroot\Home\images\slide_img4.png
+wwwroot\Home\images\slide_img5.jpg
+wwwroot\Home\script\slider.js
+wwwroot\Home\Style-Register.css
+wwwroot\site.css
+wwwroot\Home\slider.css

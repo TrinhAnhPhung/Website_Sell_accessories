@@ -1,0 +1,34 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row justify-content-md-start">
+    <div class="col-md-4">
+        <div class="card-body">
+            @*
+        Đầu tiên, chúng ta lấy các giá trị từ Session ra các biến.
+        Việc này giúp code sạch sẽ và dễ kiểm tra hơn.
+            *@
+            @{
+                var fullName = Context.Session.GetString("FullName");
+                var email = Context.Session.GetString("Email");
+            }
+
+            @* Kiểm tra xem biến fullName có giá trị hay không.
+        Nếu có, tức là người dùng đã đăng nhập.
+            *@
+            @if (!string.IsNullOrEmpty(fullName))
+            {
+                <p>Name: @fullName</p>
+                <p>Email: @email</p>
+                <a href="@Url.Action("Logout", "Home")" class="btn btn-warning">Logout</a>
+            }
+            else
+            {
+                @* Nếu không có session, bạn có thể hiển thị một thông báo khác *@
+                <p>Please log in to see your information.</p>
+            }
+        </div>
+
+    </div>
+</div>

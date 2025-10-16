@@ -1,0 +1,40 @@
+﻿@using Microsoft.AspNetCore.Mvc;
+@model SportsStore.Models.Users
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/Home/style-register.css" />
+}
+<div class="row justify-content-md-center">
+    <div class="col-md-4 user-wrapper">
+        <div class="register-tabs">
+            @Html.ActionLink("ĐĂNG NHẬP", "Login", "Home", null, new { @class = "active" })
+            @Html.ActionLink("ĐĂNG KÝ", "Register", "Home", null, new {  })
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Login</div>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("Login", "Home", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.email)
+                        @Html.TextBoxFor(m => m.email, "", new { @class = "form-control", @placeholder = "Email" })
+
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.password)
+                        @Html.PasswordFor(m => m.password, new { @class = "form-control", @placeholder = "Password" })
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" name="submit" class="btn" value="Login" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
