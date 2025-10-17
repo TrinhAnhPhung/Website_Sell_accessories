@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "KoroUPuMqpI=",
+  "dgSpecHash": "gkY5slhLXvA=",
   "success": true,
-  "projectFilePath": "C:\\Users\\anhph\\Downloads\\Website_Phu_Kien_Thoi_Trang-Tuan\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj",
+  "projectFilePath": "C:\\Users\\anhph\\Downloads\\Website_Phu_Kien_Thoi_Trang-Phung - Copy\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\anhph\\.nuget\\packages\\entityframework\\6.5.1\\entityframework.6.5.1.nupkg.sha512",
     "C:\\Users\\anhph\\.nuget\\packages\\humanizer.core\\2.8.26\\humanizer.core.2.8.26.nupkg.sha512",
