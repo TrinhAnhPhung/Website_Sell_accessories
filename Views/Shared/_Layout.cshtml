@@ -1,8 +1,8 @@
-<!DOCTYPE html>
-
+﻿<!DOCTYPE html>
 <html>
-
 <head>
+    @*Remix icon*@
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/Home/slider.css">
     <script src="~/Home/script/slider.js"></script>
     <meta name="viewport" content="width=device-width" />
@@ -10,19 +10,168 @@
     <title>@(ViewBag.Title ?? $"{ViewContext.RouteData.Values["controller"]} - My Website")</title>
     @RenderSection("Styles", required: false)
 </head>
-
 <body>
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <a href="#">HỆ THỐNG CỬA HÀNG</a>
+            <a href="#">VỀ MOJI</a>
+            <a href="#">TUYỂN DỤNG</a>
+        </div>
+    </div>
 
-<div>
-<header class="header">SportsStore</header>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="/Home/ads">
+                    <img src="~/Home/images/moji.png" alt="Moji" />
+                </a>
+            </div>
+
+            <div class="search-and-nav-container">
+                <div class="search-container">
+                    <input type="text" class="search-box" placeholder="Tìm kiếm sản phẩm" />
+                    <button class="search-button"><i class="ri-search-line"></i></button>
+                </div>
+
+                <nav class="main-nav">
+                    <a href="#">Hoa</a>
+                    <a href="#">Quà tặng 20/10</a>
+                    <a href="#">Gấu bông</a>
+                    <a href="#">Scrunchies</a>
+                    <a href="#">Ly cốc sứ</a>
+                    <a href="#">Nến thơm</a>
+                    <a href="#">Tomato</a>
+                </nav>
+            </div>
+
+            <div class="header-right">
+                <a href="/Home/index" class="auth-link">Đăng nhập</a>
+                <span class="separator">|</span>
+                <a href="/Home/register" class="auth-link">Đăng ký</a>
+                <a href="#" class="cart-icon">
+                    <i class="ri-shopping-cart-line"></i>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+
+        
+    </header>
+
+    <nav class="category-nav">
+        <div class="nav-item">
+            <a href="#">TẤT CẢ <i class="fa-solid fa-caret-down"></i></a>
+            <div class="dropdown-menu">
+                <a href="#">Cây thông và phụ kiện treo</a>
+                <a href="#">Trang trí các loại</a>
+                <a href="#">Hộp quà & Phụ kiện gói quà</a>
+                <a href="#">Gấu bông & Đồ chơi</a>
+                <a href="#">Bình nước & Ly cốc & Đồ bếp</a>
+                <a href="#">Phụ kiện & Trang sức</a>
+                <a href="#">Văn phòng phẩm Xmas</a>
+            </div>
+        </div>
+
+
+        <div class="nav-item">
+            <a href="#">Quà tặng <i class="fa-solid fa-caret-down"></i></a>
+
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="#" class="has-arrow">
+                            Combo ưu đãi 20/10
+                            <span class="hot-badge">HOT</span>
+                        </a>
+                        <a href="#">Set quà yêu thương</a>
+                        <a href="#">Hoa</a>
+                        <a href="#" class="has-arrow">Phụ kiện gói quà</a>
+                    </div>
+
+                    <div class="dropdown-column">
+                        <a href="#">Combo 99K</a>
+                        <a href="#">Combo 139k</a>
+                        <a href="#">Combo 199K</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+
+        <div class="nav-item"><a href="#">Giáng sinh</a></div>
+        <div class="nav-item"><a href="#">Gấu bông</a></div>
+        <div class="nav-item"><a href="#">Balo Túi Ví</a></div>
+        <div class="nav-item"><a href="#">Văn phòng phẩm</a></div>
+        <div class="nav-item"><a href="#">Điện tử Điện thoại</a></div>
+        <div class="nav-item"><a href="#">Gia dụng</a></div>
+        <div class="nav-item"><a href="#">Phụ kiện thời trang</a></div>
+        <div class="nav-item"><a href="#">Trang điểm</a></div>
+        <div class="nav-item"><a href="#">Đồ chơi</a></div>
+        <div class="nav-item"><a href="#">Trang trí</a></div>
+        <div class="nav-item"><a href="#">Du lịch</a></div>
+    </nav>
+
     <main role="main" class="container">
         @RenderBody()
     </main>
 
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Hotline</h3>
+                <p class="phone">📞 0247.303.3579</p>
+
+                <h3>Email</h3>
+                <p>✉️ cskh@moji.vn</p>
+
+                <p class="footer-link"><a href="#">CHÍNH SÁCH BÁN HÀNG</a></p>
+                <p class="footer-link"><a href="#">HƯỚNG DẪN MUA HÀNG</a></p>
+            </div>
+
+            <div class="footer-column">
+                <h3>HÀ NỘI (9h - 22h)</h3>
+                <ul>
+                    <li>81 Ba Triệu, Hai Bà Trưng</li>
+                    <li>241 Chùa Bộc, Đống Đa</li>
+                    <li>60 Trần Đại Nghĩa, Hai Bà Trưng</li>
+                    <li>226 Nguyễn Trãi, Nam Từ Liêm (gần ĐH Hà Nội)</li>
+                    <li>157 Xuân Thủy, Cầu Giấy</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>TP. HỒ CHÍ MINH (9h30 - 22h)</h3>
+                <ul>
+                    <li>92 Hồ Tùng Mậu, P.Bến Nghé, Q.1</li>
+                    <li>459E Nguyễn Đình Chiểu, P.5, Q.3 (ngã tư Cao Thắng)</li>
+                    <li>708 Sư Vạn Hạnh, P.12, Q.10 (đối diện chợ Vạn Hạnh Mall)</li>
+                    <li>87 Bàu Cát, P.14, Q.Tân Bình (khúc giao Nguyễn Hồng Đào)</li>
+                    <li>232 Phan Xích Long, P.7, Q.Phú Nhuận</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <div class="logo-footer">
+                    <img src="/Home/images/moji_sologan.png" alt="Moji" />
+                </div>
+                <p class="connect-text">Hãy kết nối với<br />chúng mình</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon instagram">📷</a>
+                    <a href="#" class="social-icon facebook">f</a>
+                    <a href="#" class="social-icon youtube">▶️</a>
+                    <a href="#" class="social-icon tiktok">🎵</a>
+                </div>
+                <img src="/Home/images/bocongthuong.png" alt="Đã thông báo Bộ Công Thương" class="verified-badge" />
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright © 2019 . All Rights Reserved</p>
+        </div>
+    </footer>
+
     <script src="~/js/site.js" asp-append-version="true"></script>
-
-</div>
-
 </body>
-
 </html>

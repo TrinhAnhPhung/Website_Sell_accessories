@@ -1,7 +1,558 @@
-/* wwwroot/css/site.css */
-body { font-family: Arial, sans-serif; }
-.header { background:#004; color:white; padding:10px; }
-h4
-{
-    color: rgb(200, 117, 9);
+﻿/* wwwroot/css/site.css */
+
+/* --- BẮT ĐẦU CSS CHO HEADER --- */
+
+/* Reset & Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+}
+
+/* Top Bar - Thanh thông tin trên cùng */
+.top-bar {
+    /* Đổi nền thành trắng như trong hình */
+    background-color: #fff;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0; /* Thêm đường viền mỏng */
+}
+
+.top-bar-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-end; /* Căn phải */
+    padding: 0 20px;
+    gap: 30px; /* Thêm khoảng cách giữa các link */
+}
+
+    .top-bar-content a {
+        color: #555; /* Màu chữ xám đậm */
+        text-decoration: none;
+        font-size: 13px; /* Kích thước chữ nhỏ hơn */
+        font-weight: 500;
+    }
+
+        .top-bar-content a:hover {
+            color: #ffb3c1; /* Đổi màu khi hover */
+        }
+
+/* Main Header - Phần chính chứa logo, search, cart */
+.header {
+    background-color: #fff;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 10px; /* Tăng padding */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo img {
+    height: 60px; /* Giảm chiều cao logo một chút */
+}
+
+.search-container {
+    display: flex;
+    width: 100%;
+    max-width: 550px;
+    /* 1. Xóa border ngoài và overflow: hidden */
+    border: none;
+    overflow: visible; /* Cho phép các thành phần con tự do hơn */
+    /* 2. Thêm border hồng vào đây để tạo viền bên trong */
+    border: 1px solid #ffb3c1; /* Viền hồng */
+    border-radius: 50px; /* Bo tròn toàn bộ container */
+}
+
+.search-box {
+    flex: 1;
+    border: none; /* Giữ nguyên không có viền */
+    outline: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: transparent;
+    /* 3. Đảm bảo border-radius của input được bo tròn ở phía trái */
+    border-radius: 50px 0 0 50px;
+}
+
+.search-button {
+    border: none;
+    background-color: #ffb3c1; /* Màu hồng nhạt */
+    color: white; /* Icon trắng */
+    padding: 0 20px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 4. Đảm bảo border-radius của button được bo tròn ở phía phải */
+    border-radius: 0 50px 50px 0;
+}
+
+    .search-button:hover {
+        background-color: #f7a2b2; /* Đậm hơn một chút khi hover */
+    }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Tăng khoảng cách */
+}
+
+.auth-link {
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    .auth-link:hover {
+        color: #ffb3c1;
+    }
+
+.separator {
+    color: #ccc;
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 22px; /* Điều chỉnh kích thước icon */
+    color: #333;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+    .cart-icon:hover {
+        color: #ffb3c1;
+    }
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background-color: #e60023; /* Màu đỏ tươi hơn */
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid #fff; /* Viền trắng quanh số */
+}
+
+/* Main Navigation - Menu phụ dưới search */
+.search-and-nav-container {
+    display: flex;
+    flex-direction: column; /* Xếp search ở trên, nav ở dưới */
+    align-items: center; /* Căn giữa theo chiều ngang */
+    padding: 10px 0 20px; /* Tạo khoảng cách với phần trên và dưới */
+}
+
+/* --- CSS ĐÃ CẬP NHẬT CHO THANH TÌM KIẾM --- */
+.search-container {
+    display: flex; /* Sắp xếp input và button nằm ngang */
+    width: 100%;
+    max-width: 600px; /* Giới hạn độ rộng của thanh tìm kiếm */
+    border: 1px solid #e0e0e0;
+    border-radius: 50px; /* Bo tròn các góc để tạo thành hình viên thuốc */
+    overflow: hidden; /* Ẩn các phần thừa của input và button */
+    margin-bottom: 15px; /* Khoảng cách giữa search và nav */
+}
+
+.search-box {
+    flex: 1; /* Cho input chiếm hết không gian còn lại */
+    border: none; /* Bỏ viền mặc định */
+    outline: none; /* Bỏ viền xanh khi click vào */
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #333;
+}
+
+.search-button {
+    border: none;
+    background-color: #ffb3c1; /* Màu hồng nhạt */
+    color: white;
+    padding: 0 20px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .search-button:hover {
+        background-color: #f7a2b2; /* Đậm hơn một chút khi hover */
+    }
+
+
+/* --- CSS ĐÃ CẬP NHẬT CHO MAIN-NAV --- */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Tăng khoảng cách giữa các mục */
+}
+
+    .main-nav a {
+        color: #666; /* Màu chữ xám */
+        text-decoration: none;
+        font-size: 14px;
+        white-space: nowrap; /* Đảm bảo các mục không bị xuống dòng */
+    }
+
+        .main-nav a:hover {
+            color: #ffb3c1;
+        }
+
+/* Category Navigation - Thanh menu chính màu hồng */
+.category-nav {
+    background-color: #ffb3c1;
+    padding: 12px 0;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: center;
+    position: relative; /* Cần thiết cho dropdown */
+}
+
+/* CSS CHO CÁC MỤC TRONG MENU CHÍNH */
+.nav-item {
+    position: relative; /* Cần cho menu con */
+    padding: 0 10px;
+}
+
+    .nav-item > a {
+        color: #333;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 10px 5px;
+        display: block;
+    }
+
+        .nav-item > a .fa-caret-down {
+            margin-left: 5px;
+            font-size: 12px;
+        }
+
+    .nav-item:hover > a {
+        color: #fff; /* Đổi màu khi hover */
+    }
+
+
+/* --- CSS CHO DROPDOWN MENU --- */
+.dropdown-menu {
+    position: absolute;
+    top: 100%; /* Hiển thị ngay dưới mục cha */
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 10px 0;
+    min-width: 250px; /* Độ rộng tối thiểu */
+    z-index: 1000;
+    /* --- PHẦN ANIMATION --- */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px); /* Hiệu ứng trượt xuống */
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+/* Hiển thị dropdown khi hover vào .nav-item */
+.nav-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap; /* Không xuống dòng */
+}
+
+    .dropdown-menu a:hover {
+        background-color: #f7f7f7;
+        color: #ffb3c1;
+    }
+
+/* --- KẾT THÚC CSS CHO HEADER --- */
+
+/* Footer */
+/* --- BẮT ĐẦU CODE CSS CHO FOOTER --- */
+
+
+/* --- BẮT ĐẦU CODE CSS CHO FOOTER --- */
+
+.footer {
+    background-color: #ffb3c1;
+    color: #fff;
+    padding: 40px 0 0;
+    margin-top: 50px;
+    /* THAY ĐỔI 1: Thêm font chữ chung cho toàn bộ footer */
+    font-family: Arial, sans-serif;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.footer-column h3 {
+    font-size: 16px; /* Giữ nguyên kích thước */
+    font-weight: bold;
+    margin-bottom: 15px;
+    /* THAY ĐỔI 2: Chuyển các tiêu đề thành chữ in hoa */
+    text-transform: uppercase;
+}
+
+.footer-column p,
+.footer-column ul {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-column ul {
+    list-style: none;
+    /* Reset padding mặc định của thẻ ul */
+    padding-left: 0;
+}
+
+    .footer-column ul li::before {
+        /* THAY ĐỔI 3: Đổi icon đầu dòng từ • thành ♦ */
+        content: "♦ ";
+        margin-right: 8px; /* Tăng khoảng cách một chút */
+        color: #fff;
+    }
+
+/* THAY ĐỔI 4: Điều chỉnh lại font cho số điện thoại */
+.phone {
+    font-size: 14px; /* Giảm kích thước */
+    font-weight: normal; /* Bỏ in đậm */
+    margin-bottom: 20px;
+}
+
+.footer-link {
+    margin-top: 15px;
+}
+
+    .footer-link a {
+        color: #fff;
+        text-decoration: none;
+        /* THAY ĐỔI 5: Bỏ in đậm cho các link */
+        font-weight: normal;
+    }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+
+.logo-footer img {
+    /* Trong hình không có logo này, bạn có thể điều chỉnh hoặc xóa nếu không cần */
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+.connect-text {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.social-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    color: #fff;
+}
+
+    .social-icon.instagram {
+        background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+
+    .social-icon.facebook {
+        background-color: #3b5998;
+    }
+
+    .social-icon.youtube {
+        background-color: #ff0000;
+    }
+
+    .social-icon.tiktok {
+        background-color: #000;
+    }
+
+.verified-badge {
+    /* Trong hình ảnh của bạn, đây là ảnh logo "Đã thông báo Bộ Công Thương" */
+    width: 150px; /* Có thể điều chỉnh kích thước nếu cần */
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    margin-top: 30px;
+}
+
+    .footer-bottom p {
+        font-size: 13px;
+    }
+
+/* --- KẾT THÚC CODE CSS CHO FOOTER --- */
+
+/* --- KẾT THÚC CODE CSS CHO FOOTER --- */
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .search-container {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        margin: 15px 0 0 0;
+    }
+
+    .main-nav,
+    .category-nav {
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* Hưng */
+
+/*Xử lý thẻ quà tặng*/
+
+/* --- BẮT ĐẦU CSS CHO DROPDOWN MENU --- */
+
+/* Thân chứa của mục menu (ví dụ: 'Quà tặng') */
+.nav-item {
+    position: relative; /* Cần thiết để định vị menu con */
+    display: inline-block; /* Giúp div co lại vừa với nội dung */
+}
+
+/* --- Kiểu dáng cho menu dropdown chính --- */
+.dropdown-menu {
+    /* 1. Ẩn menu đi ban đầu */
+    opacity: 0;
+    visibility: hidden;
+    /* 2. Định vị tuyệt đối ngay bên dưới nav-item */
+    position: absolute;
+    top: 100%; /* Đặt ngay dưới chân của .nav-item */
+    left: 0;
+    z-index: 1000;
+    /* 3. Kiểu dáng của hộp thoại dropdown */
+    background-color: #fff;
+    min-width: 450px; /* Độ rộng tối thiểu của dropdown */
+    border-top: 3px solid #ffb3c1; /* Đường kẻ hồng phía trên */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 0 0 4px 4px;
+    /* 4. Animation mượt mà */
+    transform: translateY(10px); /* Hiệu ứng trượt nhẹ từ trên xuống */
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+/* --- Hiển thị dropdown khi di chuột vào .nav-item --- */
+.nav-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); /* Trở về vị trí ban đầu */
+}
+
+/* --- Bố cục cho nội dung bên trong dropdown --- */
+.dropdown-content {
+    display: flex; /* Dùng flexbox để chia cột */
+    padding: 10px 0;
+}
+
+.dropdown-column {
+    flex: 1; /* Chia đều không gian cho các cột */
+    padding: 0 10px;
+}
+
+    /* Đường kẻ dọc giữa các cột */
+    .dropdown-column + .dropdown-column {
+        border-left: 1px solid #f0f0f0;
+    }
+
+
+    /* --- Kiểu dáng cho từng mục (link) trong dropdown --- */
+    .dropdown-column a {
+        display: flex; /* Căn chỉnh nội dung trên link (chữ, badge, mũi tên) */
+        justify-content: space-between; /* Đẩy chữ và các yếu tố phụ về 2 phía */
+        align-items: center;
+        padding: 12px 20px;
+        text-decoration: none;
+        font-size: 15px;
+        color: #555;
+        transition: background-color 0.2s ease;
+    }
+
+        /* Hiệu ứng khi di chuột vào từng mục */
+        .dropdown-column a:hover {
+            background-color: #ffe0e9; /* Màu hồng nhạt hơn */
+            color: #d90f48; /* Màu chữ hồng đậm */
+        }
+
+/* --- Kiểu dáng cho các yếu tố đặc biệt --- */
+
+/* Nhãn 'HOT' */
+.hot-badge {
+    background-color: #ff4757;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 3px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+}
+
+/* Mũi tên '>' cho các mục có menu con nữa */
+.has-arrow::after {
+    content: '>';
+    font-size: 14px;
+    font-weight: bold;
+    color: #aaa;
+    transition: color 0.2s ease;
+}
+
+.has-arrow:hover::after {
+    color: #d90f48; /* Đổi màu mũi tên khi hover */
+}
+
+/* --- KẾT THÚC CSS CHO DROPDOWN MENU --- */
