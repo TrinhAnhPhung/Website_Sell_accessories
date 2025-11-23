@@ -1,0 +1,64 @@
+@model SportsStore.Models.Order
+@{
+    ViewBag.Title = "Thanh toán QR";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var amount = (decimal)(ViewBag.Amount ?? Model.TotalAmount);
+    var orderCode = (string)(ViewBag.OrderCode ?? ($"MOJI-{Model.OrderID}"));
+    var qrText = (string)(ViewBag.QrText ?? ($"ORDER:{Model.OrderID}|AMOUNT:{amount}"));
+    // Sử dụng API tạo QR đơn giản (Google Chart) để demo. Có thể thay bằng VietQR khi tích hợp thật.
+    string qrUrl = $"https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl={System.Net.WebUtility.UrlEncode(qrText)}";
+}
+
+<div class="qr-pay-page">
+    <div class="qr-card">
+        <div class="qr-header">
+            <h1>Thanh toán đơn hàng</h1>
+            <div class="order-code">Mã đơn: @orderCode</div>
+        </div>
+
+        <div class="qr-body">
+            <div class="qr-left">
+                <img src="~/Home/images/maqr.png" alt="QR thanh toán" class="qr-image" />
+                <div class="qr-hint">Quét mã bằng app ngân hàng hoặc ví điện tử để thanh toán</div>
+            </div>
+            <div class="qr-right">
+                <div class="amount">Tổng tiền: <strong>@String.Format("{0:N0}đ", amount)</strong></div>
+                <div class="customer">Khách hàng: <strong>@Model.CustomerName</strong></div>
+                <div class="address">Địa chỉ: <strong>@Model.Address</strong></div>
+                <div class="phone">SĐT: <strong>@Model.Phone</strong></div>
+
+                <div class="notes">Ghi chú: @Model.Notes</div>
+
+                <form method="post" action="@Url.Action("ConfirmPayment", "Home")" class="confirm-form">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="orderId" value="@Model.OrderID" />
+                    <button type="submit" class="confirm-btn">Tôi đã thanh toán</button>
+                    <a class="cancel-btn" href="@Url.Action("Cart", "Home")">Hủy</a>
+                </form>
+
+                <div class="helper-text">Sau khi xác nhận thanh toán, hệ thống sẽ chuyển sang trạng thái giao hàng.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.qr-pay-page{display:flex;justify-content:center;padding:30px;background:#f8f9fa}
+.qr-card{width:100%;max-width:980px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.06);overflow:hidden}
+.qr-header{padding:20px 24px;border-bottom:1px solid #eee;background:#fff5f7}
+.qr-header h1{margin:0;font-size:22px;color:#333}
+.order-code{margin-top:6px;color:#999}
+.qr-body{display:flex;gap:24px;padding:24px;flex-wrap:wrap}
+.qr-left{flex:0 0 320px;background:#fff;border:1px solid #eee;border-radius:10px;padding:16px;text-align:center}
+.qr-image{width:300px;height:300px;object-fit:contain}
+.qr-hint{margin-top:10px;color:#666;font-size:13px}
+.qr-right{flex:1;display:flex;flex-direction:column;gap:10px}
+.amount{font-size:20px;color:#ff6b9d}
+.confirm-form{margin-top:10px;display:flex;gap:12px}
+.confirm-btn{background:#28a745;border:none;color:#fff;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:600}
+.cancel-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:8px;border:1px solid #ddd;color:#666;text-decoration:none}
+.confirm-btn:hover{opacity:.9}
+.helper-text{margin-top:8px;color:#777;font-size:12px}
+@@media (max-width:768px){.qr-left{flex:1}.qr-image{width:100%;height:auto}}
+</style>
+

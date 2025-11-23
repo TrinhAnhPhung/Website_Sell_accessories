@@ -1,0 +1,200 @@
+﻿@model IEnumerable<SportsStore.Models.FavoriteProductViewModel>
+
+@{
+    ViewData["Title"] = "Sản phẩm yêu thích";
+}
+
+<div class="profile-container">
+    <div class="breadcrumb">
+        <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+        <span>></span>
+        <a href="@Url.Action("Favorites", "Home")">Sản phẩm yêu thích</a>
+    </div>
+
+    <div class="profile-content">
+        <!-- Sidebar -->
+        <div class="profile-sidebar">
+            <div class="user-avatar">
+                <div class="avatar-circle">
+                    <span>@ViewBag.FullName</span>
+                </div>
+                <p class="avatar-text">@ViewBag.FullName</p>
+            </div>
+            <h3 class="user-name">@ViewBag.FullName</h3>
+            <nav class="profile-nav">
+                <a href="@Url.Action("Profile", "Home")" class="nav-item">Thông tin tài khoản</a>
+                <a href="@Url.Action("ChangePassword", "Home")" class="nav-item">Đổi mật khẩu</a>
+                <a href="@Url.Action("OrderHistory", "Home")" class="nav-item">Lịch sử đơn hàng</a>
+                <a href="@Url.Action("Favorites", "Home")" class="nav-item active">Sản phẩm yêu thích</a>
+                <a href="@Url.Action("Logout", "Home")" class="nav-item">Đăng xuất</a>
+            </nav>
+        </div>
+
+        <!-- Main content -->
+        <div class="profile-main">
+            <h2>Sản phẩm yêu thích</h2>
+
+            @if (!Model.Any())
+            {
+                <p>Bạn chưa có sản phẩm yêu thích nào.</p>
+            }
+            else
+            {
+                <div class="New_product">
+                    @foreach (var product in Model)
+                    {
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <a href="#">
+                                    <img src="@product.ImageUrl" alt="@product.Name" class="product-image" />
+                                    <div class="product-overlay">
+                                        <div class="product-actions">
+                                            <!-- Trái tim yêu thích -->
+                                            <span class="icon-heart favorited" data-product-id="@product.ProductID">
+                                                <i class="fas fa-heart"></i>
+                                            </span>
+                                            <!-- Giỏ hàng, sử dụng lại icon từ index.cshtml -->
+                                            <span class="icon-cart" data-product-id="@product.ProductID">
+                                                <i class="fas fa-shopping-bag"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name">@product.Name</h3>
+                                <span class="product-price">@String.Format("{0:N0}đ", product.Price)</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Popup Toast Notifications for Add/Remove Favorite -->
+<!-- Toast: Đã thêm vào yêu thích -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+    <div id="addToFavoritesToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                Đã thêm sản phẩm vào danh sách yêu thích!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+
+    <!-- Toast: Đã xóa khỏi yêu thích -->
+    <div id="removeFromFavoritesToast" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                Đã xóa sản phẩm khỏi danh sách yêu thích!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+
+    <!-- Toast: Cần đăng nhập để thêm sản phẩm vào yêu thích -->
+    <div id="loginRequiredToast" class="toast align-items-center text-bg-warning border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                Bạn cần đăng nhập để thêm sản phẩm vào danh sách yêu thích.
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let isToastVisible = false; // Biến để kiểm soát trạng thái của toast
+
+            // Add or remove favorite functionality
+            document.querySelectorAll(".icon-heart").forEach(btn => {
+                btn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const productId = this.getAttribute("data-product-id");
+
+                    fetch('@Url.Action("ToggleFavorite", "Home")', {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: `productId=${productId}`
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            const icon = this.querySelector("i");
+                            if (data.isFavorite) {
+                                icon.classList.remove("far");
+                                icon.classList.add("fas");
+                                this.classList.add("favorited");
+
+                                // Show success toast
+                                if (!isToastVisible) {
+                                    isToastVisible = true;
+                                    var toast = new bootstrap.Toast(document.getElementById('addToFavoritesToast'), { delay: 2000 });
+                                    toast.show();
+                                    setTimeout(() => {
+                                        isToastVisible = false;
+                                    }, 2000); // Reset trạng thái sau khi toast hiển thị
+                                }
+                            } else {
+                                icon.classList.remove("fas");
+                                icon.classList.add("far");
+                                this.classList.remove("favorited");
+
+                                // Show failure toast
+                                if (!isToastVisible) {
+                                    isToastVisible = true;
+                                    var toast = new bootstrap.Toast(document.getElementById('removeFromFavoritesToast'), { delay: 2000 });
+                                    toast.show();
+                                    setTimeout(() => {
+                                        isToastVisible = false;
+                                    }, 2000); // Reset trạng thái sau khi toast hiển thị
+                                }
+                            }
+                        } else {
+                            // Show login required toast if the user is not logged in
+                            if (!isToastVisible) {
+                                isToastVisible = true;
+                                var toast = new bootstrap.Toast(document.getElementById('loginRequiredToast'), { delay: 2000 });
+                                toast.show();
+                                setTimeout(() => {
+                                    isToastVisible = false;
+                                }, 2000); // Reset trạng thái sau khi toast hiển thị
+                            }
+                        }
+                    });
+                });
+            });
+
+            // Logic xử lý giỏ hàng
+            document.querySelectorAll(".icon-cart").forEach(cartBtn => {
+                cartBtn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const productId = this.getAttribute("data-product-id");
+
+                    fetch('@Url.Action("AddToCart", "Home")', {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: `productId=${productId}`
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert("Đã thêm sản phẩm vào giỏ hàng!");
+                        } else {
+                            alert("Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng.");
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+}

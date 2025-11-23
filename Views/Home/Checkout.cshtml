@@ -1,0 +1,1180 @@
+@{
+    ViewData["Title"] = "Thanh toán - Moji Gift Store";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var cart = ViewBag.Cart as List<SportsStore.Models.CartItem>;
+    var user = ViewBag.User as SportsStore.Models.Users;
+    var cartTotal = (decimal)ViewBag.CartTotal;
+}
+
+<div class="checkout-container">
+    <div class="checkout-progress">
+        <div class="progress-step active">
+            <span class="step-number">1</span>
+            <span class="step-title">Thông tin</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step">
+            <span class="step-number">2</span>
+            <span class="step-title">Thanh toán</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step">
+            <span class="step-number">3</span>
+            <span class="step-title">Hoàn thành</span>
+        </div>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-error">
+            @ViewBag.Error
+        </div>
+    }
+
+    <div class="checkout-content">
+        <div class="checkout-left">
+            <!-- Thông tin giao hàng -->
+            <div class="checkout-section delivery-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> Địa chỉ giao hàng</h3>
+                    <button class="btn-add-address" onclick="showAddressModal()">
+                        <i class="fas fa-plus"></i> Thêm địa chỉ mới
+                    </button>
+                </div>
+                
+                <div class="address-selection" id="addressSelection">
+                    <div class="address-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Đang tải địa chỉ...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phương thức vận chuyển -->
+            <div class="checkout-section shipping-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-shipping-fast"></i> Phương thức vận chuyển</h3>
+                </div>
+                
+                <div class="shipping-options" id="shippingOptions">
+                    <div class="shipping-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Đang tải phương thức vận chuyển...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phương thức thanh toán -->
+            <div class="checkout-section payment-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-credit-card"></i> Phương thức thanh toán</h3>
+                </div>
+                
+                <div class="payment-options" id="paymentOptions">
+                    <div class="payment-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Đang tải phương thức thanh toán...
+                    </div>
+                </div>
+
+                <!-- Chi tiết thanh toán -->
+                <div class="payment-details" id="paymentDetails" style="display: none;">
+                    <div class="card-payment-form">
+                        <div class="form-group">
+                            <label>Số thẻ</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>MM/YY</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" />
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="cardCVV" placeholder="123" maxlength="4" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tên chủ thẻ</label>
+                            <input type="text" id="cardholderName" placeholder="NGUYEN VAN A" />
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="saveCard" />
+                                <span class="checkmark"></span>
+                                Lưu thẻ cho lần mua tiếp theo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ghi chú đơn hàng -->
+            <div class="checkout-section notes-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-sticky-note"></i> Ghi chú</h3>
+                </div>
+                <textarea id="orderNotes" placeholder="Ghi chú cho đơn hàng (không bắt buộc)"></textarea>
+            </div>
+        </div>
+
+        <div class="checkout-right">
+            <!-- Tóm tắt đơn hàng -->
+            <div class="order-summary">
+                <div class="summary-header">
+                    <h3><i class="fas fa-shopping-bag"></i> Đơn hàng của bạn</h3>
+                    <span class="item-count">@cart.Count sản phẩm</span>
+                </div>
+                
+                <div class="summary-items">
+                    @foreach (var item in cart)
+                    {
+                        <div class="summary-item">
+                            <div class="item-image">
+                                <img src="@item.ImageUrl" alt="@item.Name" />
+                                <span class="item-quantity">@item.Quantity</span>
+                            </div>
+                            <div class="item-details">
+                                <h4>@item.Name</h4>
+                                <p>@item.SKU</p>
+                            </div>
+                            <div class="item-price">
+                                @((item.Price * item.Quantity).ToString("C", new System.Globalization.CultureInfo("vi-VN")))
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Mã giảm giá -->
+                <div class="coupon-section">
+                    <div class="coupon-input">
+                        <input type="text" id="couponCode" placeholder="Mã giảm giá" />
+                        <button type="button" onclick="applyCoupon()" class="btn-apply">Áp dụng</button>
+                    </div>
+                    <div class="applied-coupons" id="appliedCoupons"></div>
+                </div>
+
+                <!-- Chi tiết giá -->
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span>Tạm tính:</span>
+                        <span id="subtotal">@cartTotal.ToString("C", new System.Globalization.CultureInfo("vi-VN"))</span>
+                    </div>
+                    <div class="price-row discount-row" style="display: none;">
+                        <span>Giảm giá:</span>
+                        <span id="discountAmount">-0 ₫</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Phí vận chuyển:</span>
+                        <span id="shippingFee">0 ₫</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Phí thanh toán:</span>
+                        <span id="paymentFee">0 ₫</span>
+                    </div>
+                    <div class="price-row total-row">
+                        <span>Tổng cộng:</span>
+                        <span id="totalAmount">@cartTotal.ToString("C", new System.Globalization.CultureInfo("vi-VN"))</span>
+                    </div>
+                </div>
+
+                <!-- Nút đặt hàng -->
+                <form id="checkoutForm" method="post" action="@Url.Action("PlaceOrder", "Home")">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="selectedAddressId" name="selectedAddressId" />
+                    <input type="hidden" id="selectedShippingId" name="selectedShippingId" />
+                    <input type="hidden" id="selectedPaymentId" name="selectedPaymentId" />
+                    <input type="hidden" id="orderNotesInput" name="orderNotes" />
+                    <input type="hidden" id="paymentDataInput" name="paymentData" />
+                    <input type="hidden" id="appliedCouponsInput" name="appliedCoupons" />
+                    
+                    <button type="submit" class="btn-order-now" id="btnPlaceOrder" disabled>
+                        <i class="fas fa-lock"></i>
+                        <span>Đặt hàng</span>
+                        <div class="order-total" id="orderTotalBtn">@cartTotal.ToString("C", new System.Globalization.CultureInfo("vi-VN"))</div>
+                    </button>
+                </form>
+
+                <!-- Bảo mật -->
+                <div class="security-info">
+                    <div class="security-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Thanh toán an toàn 100%</span>
+                    </div>
+                    <div class="security-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Giao hàng toàn quốc</span>
+                    </div>
+                    <div class="security-item">
+                        <i class="fas fa-undo"></i>
+                        <span>Đổi trả trong 7 ngày</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal thêm địa chỉ -->
+<div id="addressModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4><i class="fas fa-map-marker-alt"></i> Thêm địa chỉ giao hàng</h4>
+            <span class="modal-close" onclick="closeAddressModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="addressForm">
+                <div class="form-group">
+                    <label>Tên địa chỉ <span class="required">*</span></label>
+                    <input type="text" id="addressName" placeholder="VD: Nhà riêng, Công ty..." required />
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Họ và tên <span class="required">*</span></label>
+                        <input type="text" id="recipientName" name="recipientName" placeholder="Nguyen Van A" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại <span class="required">*</span></label>
+                        <input type="tel" id="recipientPhone" name="recipientPhone" placeholder="0901234567" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Địa chỉ <span class="required">*</span></label>
+                    <div class="address-search">
+                        <input type="text" id="addressSearch" placeholder="Tìm kiếm địa chỉ..." />
+                        <div class="address-suggestions" id="addressSuggestions"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tỉnh/Thành phố <span class="required">*</span></label>
+                        <select id="provinceSelect" name="provinceSelect" required>
+                            <option value="">Chọn tỉnh/thành</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quận/Huyện <span class="required">*</span></label>
+                        <select id="districtSelect" name="districtSelect" required disabled>
+                            <option value="">Chọn quận/huyện</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phường/Xã <span class="required">*</span></label>
+                        <select id="wardSelect" name="wardSelect" required disabled>
+                            <option value="">Chọn phường/xã</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Số nhà, tên đường</label>
+                        <input type="text" id="streetAddress" name="streetAddress" placeholder="123 Đường ABC" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="isDefault" name="isDefault" />
+                        <span class="checkmark"></span>
+                        Đặt làm địa chỉ mặc định
+                    </label>
+                </div>
+
+                <!-- Google Maps removed -->
+                <!-- 
+                <div class="map-section">
+                    <div class="map-container" id="addressMap" style="height: 200px; border-radius: 8px;"></div>
+                    <p class="map-hint">
+                        <i class="fas fa-info-circle"></i>
+                        Kéo thả marker để chỉnh sửa vị trí chính xác
+                    </p>
+                </div>
+                -->
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeAddressModal()">Hủy</button>
+            <button type="button" class="btn-primary" onclick="saveAddress()">
+                <i class="fas fa-save"></i> Lưu địa chỉ
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal xác nhận đặt hàng -->
+<div id="confirmOrderModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4><i class="fas fa-check-circle"></i> Xác nhận đặt hàng</h4>
+        </div>
+        <div class="modal-body">
+            <div class="confirm-details" id="confirmDetails">
+                <!-- Nội dung xác nhận sẽ được tạo bằng JS -->
+            </div>
+            <div class="payment-processing" id="paymentProcessing" style="display: none;">
+                <div class="processing-animation">
+                    <div class="spinner"></div>
+                    <h4>Đang xử lý thanh toán...</h4>
+                    <p>Vui lòng không tắt trình duyệt</p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeConfirmModal()" id="btnCancelOrder">Hủy</button>
+            <button type="button" class="btn-primary" onclick="processPayment()" id="btnConfirmOrder">
+                <i class="fas fa-credit-card"></i> Xác nhận thanh toán
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Google Maps Script removed -->
+<!--
+<script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBOti4mM-6x9WDnZIjIeyEU21OpBXqWBgw&callback=initMap&libraries=places">
+</script>
+-->
+
+<script>
+// Google Maps variables removed
+// let map;
+// let marker;
+// let autocomplete;
+let selectedAddress = null;
+let selectedShipping = null;
+let selectedPayment = null;
+let appliedCoupons = [];
+let currentCartTotal = @cartTotal;
+
+// Khởi tạo khi trang load
+document.addEventListener('DOMContentLoaded', function() {
+    // Google Maps initialization removed
+    /*
+    setTimeout(() => {
+        if (typeof google !== 'undefined') {
+            initMap();
+        } else {
+            console.log('Google Maps not loaded, using fallback');
+            initMapFallback();
+        }
+    }, 1000);
+    */
+    
+    loadUserAddresses();
+    loadShippingMethods();
+    loadProvinces();
+    loadPaymentMethods();
+    setupEventListeners();
+});
+
+// Google Maps functions removed
+/*
+function initMapFallback() { ... }
+function initMap() { ... }
+*/
+
+// Load provinces from API
+async function loadProvinces() {
+    try {
+        const response = await fetch('/Home/GetProvinces');
+        const result = await response.json();
+        
+        if (result.success || result.length > 0) {
+            const provinces = result.success ? result.data : result;
+            const provinceSelect = document.getElementById('provinceSelect');
+            if (provinceSelect) {
+                provinceSelect.innerHTML = '<option value="">Chọn tỉnh/thành</option>';
+                
+                provinces.forEach(province => {
+                    const option = document.createElement('option');
+                    option.value = province.code;
+                    option.textContent = province.name;
+                    provinceSelect.appendChild(option);
+                });
+                
+                provinceSelect.addEventListener('change', function() {
+                    loadDistricts(this.value);
+                    const districtSelect = document.getElementById('districtSelect');
+                    const wardSelect = document.getElementById('wardSelect');
+                    
+                    if (districtSelect) {
+                        districtSelect.disabled = !this.value;
+                        districtSelect.innerHTML = '<option value="">Chọn quận/huyện</option>';
+                    }
+                    if (wardSelect) {
+                        wardSelect.disabled = true;
+                        wardSelect.innerHTML = '<option value="">Chọn phường/xã</option>';
+                    }
+                });
+            }
+        }
+    } catch (error) {
+        console.error('Error loading provinces:', error);
+        showAlert('Không thể tải danh sách tỉnh thành', 'error');
+    }
+}
+
+// Load districts by province
+async function loadDistricts(provinceCode) {
+    if (!provinceCode) return;
+    
+    try {
+        const response = await fetch(`/Home/GetDistricts?provinceId=${provinceCode}`);
+        const result = await response.json();
+        
+        if (result.success || result.length > 0) {
+            const districts = result.success ? result.data : result;
+            const districtSelect = document.getElementById('districtSelect');
+            if (districtSelect) {
+                districtSelect.innerHTML = '<option value="">Chọn quận/huyện</option>';
+                districtSelect.disabled = false;
+                
+                districts.forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district.code;
+                    option.textContent = district.name;
+                    districtSelect.appendChild(option);
+                });
+                
+                districtSelect.addEventListener('change', function() {
+                    loadWards(this.value);
+                    const wardSelect = document.getElementById('wardSelect');
+                    if (wardSelect) {
+                        wardSelect.disabled = !this.value;
+                        wardSelect.innerHTML = '<option value="">Chọn phường/xã</option>';
+                    }
+                });
+            }
+        }
+    } catch (error) {
+        console.error('Error loading districts:', error);
+    }
+}
+
+// Load wards by district
+async function loadWards(districtCode) {
+    if (!districtCode) return;
+    
+    try {
+        const response = await fetch(`/Home/GetWards?districtId=${districtCode}`);
+        const result = await response.json();
+        
+        if (result.success || result.length > 0) {
+            const wards = result.success ? result.data : result;
+            const wardSelect = document.getElementById('wardSelect');
+            if (wardSelect) {
+                wardSelect.innerHTML = '<option value="">Chọn phường/xã</option>';
+                wardSelect.disabled = false;
+                
+                wards.forEach(ward => {
+                    const option = document.createElement('option');
+                    option.value = ward.code;
+                    option.textContent = ward.name;
+                    wardSelect.appendChild(option);
+                });
+            }
+        }
+    } catch (error) {
+        console.error('Error loading wards:', error);
+    }
+}
+
+// Google Maps helper functions removed
+/*
+function reverseGeocode(lat, lng) { ... }
+function parseAddressComponents(components) { ... }
+function matchVietnameseAddress(province, district, ward, street) { ... }
+*/
+
+// Setup event listeners
+function setupEventListeners() {
+    // Form submission
+    const checkoutForm = document.getElementById('checkoutForm');
+    if (checkoutForm) {
+        checkoutForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            validateAndSubmitOrder();
+        });
+    }
+    
+    // Order notes
+    const orderNotesTextarea = document.getElementById('orderNotes');
+    const orderNotesInput = document.getElementById('orderNotesInput');
+    if (orderNotesTextarea && orderNotesInput) {
+        orderNotesTextarea.addEventListener('input', function() {
+            orderNotesInput.value = this.value;
+        });
+    }
+}
+
+// Load user addresses
+async function loadUserAddresses() {
+    try {
+        const response = await fetch('/Home/GetUserAddresses');
+        const addresses = await response.json();
+        
+        const container = document.getElementById('addressSelection');
+        if (!container) return;
+        
+        if (!addresses || addresses.length === 0) {
+            container.innerHTML = `
+                <div class="no-address">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Bạn chưa có địa chỉ giao hàng nào</p>
+                    <button type="button" class="btn-add-first" onclick="showAddressModal()">
+                        Thêm địa chỉ đầu tiên
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        addresses.forEach((address, index) => {
+            html += `
+                <div class="address-option ${address.isDefault ? 'default' : ''}" 
+                     onclick="selectAddress(${address.id})" data-address-id="${address.id}">
+                    <div class="address-radio">
+                        <input type="radio" name="address" value="${address.id}" 
+                               ${address.isDefault ? 'checked' : ''} />
+                        <span class="radio-checkmark"></span>
+                    </div>
+                    <div class="address-info">
+                        <div class="address-header">
+                            <h4>${address.name || address.recipientName}</h4>
+                            ${address.isDefault ? '<span class="default-badge">Mặc định</span>' : ''}
+                        </div>
+                        <div class="address-details">
+                            <div class="recipient">${address.recipientName} | ${address.recipientPhone}</div>
+                            <div class="full-address">${address.fullAddress}</div>
+                        </div>
+                    </div>
+                    <div class="address-actions">
+                        <button type="button" class="btn-edit" onclick="event.stopPropagation(); editAddress(${address.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button type="button" class="btn-delete" onclick="event.stopPropagation(); deleteAddress(${address.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+        
+        // Auto select default address
+        const defaultAddress = addresses.find(a => a.isDefault);
+        if (defaultAddress) {
+            selectAddress(defaultAddress.id);
+        } else if (addresses.length > 0) {
+            selectAddress(addresses[0].id);
+        }
+        
+    } catch (error) {
+        console.error('Error loading addresses:', error);
+        const container = document.getElementById('addressSelection');
+        if (container) {
+            container.innerHTML = `
+                <div class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Không thể tải địa chỉ. Vui lòng thử lại.</p>
+                    <button type="button" class="btn-retry" onclick="loadUserAddresses()">Thử lại</button>
+                </div>
+            `;
+        }
+    }
+}
+
+// Load shipping methods
+async function loadShippingMethods() {
+    try {
+        const response = await fetch('/Home/GetShippingMethods');
+        const methods = await response.json();
+        
+        const container = document.getElementById('shippingOptions');
+        if (!container || !methods || methods.length === 0) return;
+        
+        let html = '';
+        methods.forEach((method, index) => {
+            const estimatedDelivery = calculateDeliveryDate(method.estimatedDays);
+            html += `
+                <div class="shipping-option ${index === 0 ? 'selected' : ''}" 
+                     onclick="selectShipping(${method.id})" data-shipping-id="${method.id}">
+                    <div class="shipping-radio">
+                        <input type="radio" name="shipping" value="${method.id}" 
+                               ${index === 0 ? 'checked' : ''} />
+                        <span class="radio-checkmark"></span>
+                    </div>
+                    <div class="shipping-info">
+                        <div class="shipping-header">
+                            <h4>${method.name}</h4>
+                            <span class="shipping-fee">${formatCurrency(method.baseFee || method.cost || 0)}</span>
+                        </div>
+                        <div class="shipping-details">
+                            <p>${method.description || ''}</p>
+                            <div class="delivery-time">
+                                <i class="fas fa-clock"></i>
+                                Dự kiến giao: ${estimatedDelivery}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+        
+        if (methods.length > 0) {
+            selectShipping(methods[0].id);
+        }
+        
+    } catch (error) {
+        console.error('Error loading shipping methods:', error);
+    }
+}
+
+// Load payment methods
+async function loadPaymentMethods() {
+    try {
+        const response = await fetch('/Home/GetPaymentMethods');
+        const methods = await response.json();
+        
+        const container = document.getElementById('paymentOptions');
+        if (!container || !methods || methods.length === 0) return;
+        
+        let html = '';
+        methods.forEach((method, index) => {
+            const feeText = method.feePercentage > 0 || method.fixedFee > 0 ? 
+                `(Phí: ${method.feePercentage}% + ${formatCurrency(method.fixedFee)})` : 
+                '(Miễn phí)';
+                
+            html += `
+                <div class="payment-option ${index === 0 ? 'selected' : ''}" 
+                     onclick="selectPayment(${method.id})" data-payment-id="${method.id}">
+                    <div class="payment-radio">
+                        <input type="radio" name="payment" value="${method.id}" 
+                               ${index === 0 ? 'checked' : ''} />
+                        <span class="radio-checkmark"></span>
+                    </div>
+                    <div class="payment-info">
+                        <div class="payment-header">
+                            <img src="${method.iconUrl || '/Home/images/moji.png'}"  
+                                 alt="${method.name}" class="payment-icon" />
+                            <h4>${method.name}</h4>
+                        </div>
+                        <div class="payment-details">
+                            <p>${method.description || ''}</p>
+                            <span class="payment-fee">${feeText}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+        
+        if (methods.length > 0) {
+            selectPayment(methods[0].id);
+        }
+        
+    } catch (error) {
+        console.error('Error loading payment methods:', error);
+    }
+}
+
+// Calculate delivery date
+function calculateDeliveryDate(days) {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return date.toLocaleDateString('vi-VN', {
+        weekday: 'long',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+    });
+}
+
+// Format currency
+function formatCurrency(amount) {
+    if (!amount && amount !== 0) return '0 ₫';
+    return new Intl.NumberFormat('vi-VN', {
+        style: 'currency',
+        currency: 'VND'
+    }).format(amount);
+}
+
+// Select address
+function selectAddress(addressId) {
+    selectedAddress = addressId;
+    document.getElementById('selectedAddressId').value = addressId;
+    
+    // Update UI
+    document.querySelectorAll('.address-option').forEach(option => {
+        option.classList.remove('selected');
+        const radio = option.querySelector('input[type="radio"]');
+        if (radio) radio.checked = false;
+    });
+    
+    const selectedOption = document.querySelector(`[data-address-id="${addressId}"]`);
+    if (selectedOption) {
+        selectedOption.classList.add('selected');
+        const radio = selectedOption.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+    }
+    
+    validateForm();
+}
+
+// Select shipping
+function selectShipping(shippingId) {
+    selectedShipping = shippingId;
+    document.getElementById('selectedShippingId').value = shippingId;
+    
+    // Update UI
+    document.querySelectorAll('.shipping-option').forEach(option => {
+        option.classList.remove('selected');
+        const radio = option.querySelector('input[type="radio"]');
+        if (radio) radio.checked = false;
+    });
+    
+    const selectedOption = document.querySelector(`[data-shipping-id="${shippingId}"]`);
+    if (selectedOption) {
+        selectedOption.classList.add('selected');
+        const radio = selectedOption.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+    }
+    
+    updatePricing();
+    validateForm();
+}
+
+// Select payment
+function selectPayment(paymentId) {
+    selectedPayment = paymentId;
+    document.getElementById('selectedPaymentId').value = paymentId;
+    
+    // Update UI
+    document.querySelectorAll('.payment-option').forEach(option => {
+        option.classList.remove('selected');
+        const radio = option.querySelector('input[type="radio"]');
+        if (radio) radio.checked = false;
+    });
+    
+    const selectedOption = document.querySelector(`[data-payment-id="${paymentId}"]`);
+    if (selectedOption) {
+        selectedOption.classList.add('selected');
+        const radio = selectedOption.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+    }
+    
+    updatePricing();
+    validateForm();
+}
+
+// Update pricing
+function updatePricing() {
+    let subtotal = currentCartTotal;
+    let discount = 0;
+    let shippingFee = 0;
+    let paymentFee = 0;
+    
+    // Calculate applied coupons discount
+    appliedCoupons.forEach(coupon => {
+        if (coupon.discountType === 'percentage') {
+            discount += subtotal * (coupon.discountValue / 100);
+        } else {
+            discount += coupon.discountValue;
+        }
+    });
+    
+    // Calculate shipping fee
+    if (selectedShipping) {
+        const shippingOption = document.querySelector(`[data-shipping-id="${selectedShipping}"]`);
+        if (shippingOption) {
+            const feeText = shippingOption.querySelector('.shipping-fee').textContent;
+            // Extract number from fee text
+            const fee = parseFloat(feeText.replace(/[^\d]/g, '')) || 0;
+            shippingFee = fee;
+        }
+    }
+    
+    // Calculate payment fee
+    if (selectedPayment) {
+        // This would be implemented based on payment method fees
+        paymentFee = 0; // Default to 0 for now
+    }
+    
+    const total = subtotal - discount + shippingFee + paymentFee;
+    
+    // Update UI
+    document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+    document.getElementById('discountAmount').textContent = `-${formatCurrency(discount)}`;
+    document.getElementById('shippingFee').textContent = formatCurrency(shippingFee);
+    document.getElementById('paymentFee').textContent = formatCurrency(paymentFee);
+    document.getElementById('totalAmount').textContent = formatCurrency(total);
+    document.getElementById('orderTotalBtn').textContent = formatCurrency(total);
+    
+    // Show/hide discount row
+    const discountRow = document.querySelector('.discount-row');
+    if (discountRow) {
+        discountRow.style.display = discount > 0 ? 'flex' : 'none';
+    }
+}
+
+// Validate form
+function validateForm() {
+    const isValid = selectedAddress && selectedShipping && selectedPayment;
+    const orderButton = document.getElementById('btnPlaceOrder');
+    if (orderButton) {
+        orderButton.disabled = !isValid;
+        orderButton.style.opacity = isValid ? '1' : '0.5';
+    }
+}
+
+// Show address modal
+function showAddressModal() {
+    const modal = document.getElementById('addressModal');
+    if (modal) {
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        
+        // Reset form
+        const form = document.getElementById('addressForm');
+        if (form) {
+            form.reset();
+        }
+        
+        // Map initialization removed
+    }
+}
+
+// Close address modal
+function closeAddressModal() {
+    const modal = document.getElementById('addressModal');
+    if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// Save address
+async function saveAddress() {
+    const form = document.getElementById('addressForm');
+    if (!form) return;
+    
+    const formData = new FormData(form);
+    
+    // Add additional data
+    // Map marker logic removed
+    /*
+    if (typeof marker !== 'undefined' && marker && typeof marker.getPosition === 'function') {
+        const position = marker.getPosition();
+        if (position) {
+            formData.append('latitude', position.lat());
+            formData.append('longitude', position.lng());
+        }
+    }
+    */
+    
+    try {
+        const response = await fetch('/Home/SaveAddress', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showAlert('Địa chỉ đã được lưu thành công', 'success');
+            closeAddressModal();
+            loadUserAddresses();
+        } else {
+            showAlert(result.message || 'Có lỗi xảy ra khi lưu địa chỉ', 'error');
+        }
+    } catch (error) {
+        console.error('Error saving address:', error);
+        showAlert('Có lỗi xảy ra khi lưu địa chỉ', 'error');
+    }
+}
+
+// Apply coupon
+async function applyCoupon() {
+    const couponInput = document.getElementById('couponCode');
+    if (!couponInput) return;
+    
+    const couponCode = couponInput.value.trim();
+    if (!couponCode) {
+        showAlert('Vui lòng nhập mã giảm giá', 'warning');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/Home/ApplyCoupon', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ code: couponCode, cartTotal: currentCartTotal })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            appliedCoupons.push(result.coupon);
+            updateAppliedCoupons();
+            updatePricing();
+            couponInput.value = '';
+            showAlert('Mã giảm giá đã được áp dụng', 'success');
+        } else {
+            showAlert(result.message || 'Mã giảm giá không hợp lệ', 'error');
+        }
+    } catch (error) {
+        console.error('Error applying coupon:', error);
+        showAlert('Có lỗi xảy ra khi áp dụng mã giảm giá', 'error');
+    }
+}
+
+// Update applied coupons display
+function updateAppliedCoupons() {
+    const container = document.getElementById('appliedCoupons');
+    if (!container) return;
+    
+    if (appliedCoupons.length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+    
+    let html = '';
+    appliedCoupons.forEach((coupon, index) => {
+        html += `
+            <div class="applied-coupon">
+                <span class="coupon-code">${coupon.code}</span>
+                <span class="coupon-description">${coupon.description}</span>
+                <button type="button" class="btn-remove-coupon" onclick="removeCoupon(${index})">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+    
+    // Update hidden input
+    const appliedCouponsInput = document.getElementById('appliedCouponsInput');
+    if (appliedCouponsInput) {
+        appliedCouponsInput.value = JSON.stringify(appliedCoupons);
+    }
+}
+
+// Remove coupon
+function removeCoupon(index) {
+    appliedCoupons.splice(index, 1);
+    updateAppliedCoupons();
+    updatePricing();
+    showAlert('Đã xóa mã giảm giá', 'info');
+}
+
+// Validate and submit order
+function validateAndSubmitOrder() {
+    if (!selectedAddress) {
+        showAlert('Vui lòng chọn địa chỉ giao hàng', 'warning');
+        return false;
+    }
+    if (!selectedShipping) {
+        showAlert('Vui lòng chọn phương thức vận chuyển', 'warning');
+        return false;
+    }
+    if (!selectedPayment) {
+        showAlert('Vui lòng chọn phương thức thanh toán', 'warning');
+        return false;
+    }
+    
+    // Show confirmation modal
+    showConfirmOrderModal();
+    return false;
+}
+
+// Show confirm order modal
+function showConfirmOrderModal() {
+    const modal = document.getElementById('confirmOrderModal');
+    if (modal) {
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        
+        // Populate confirmation details
+        populateConfirmationDetails();
+    }
+}
+
+// Close confirm modal
+function closeConfirmModal() {
+    const modal = document.getElementById('confirmOrderModal');
+    if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// Populate confirmation details
+function populateConfirmationDetails() {
+    const container = document.getElementById('confirmDetails');
+    if (!container) return;
+    
+    // This would be populated with actual order details
+    container.innerHTML = `
+        <div class="confirm-section">
+            <h5>Thông tin đặt hàng</h5>
+            <p>Vui lòng kiểm tra lại thông tin trước khi xác nhận</p>
+        </div>
+    `;
+}
+
+// Process payment
+async function processPayment() {
+    const form = document.getElementById('checkoutForm');
+    if (!form) return;
+    
+    try {
+        // Show processing animation
+        const processingElement = document.getElementById('paymentProcessing');
+        const confirmDetails = document.getElementById('confirmDetails');
+        
+        if (processingElement && confirmDetails) {
+            confirmDetails.style.display = 'none';
+            processingElement.style.display = 'block';
+        }
+        
+        // Submit form
+        form.submit();
+        
+    } catch (error) {
+        console.error('Error processing payment:', error);
+        showAlert('Có lỗi xảy ra khi xử lý thanh toán', 'error');
+        closeConfirmModal();
+    }
+}
+
+// Show alert helper
+function showAlert(message, type = 'info') {
+    // Create alert element
+    const alert = document.createElement('div');
+    alert.className = `alert alert-${type} alert-dismissible fade show`;
+    alert.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        min-width: 300px;
+        max-width: 500px;
+    `;
+    
+    alert.innerHTML = `
+        <i class="fas fa-${getAlertIcon(type)}"></i>
+        ${message}
+        <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+    `;
+    
+    document.body.appendChild(alert);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        if (alert && alert.parentElement) {
+            alert.remove();
+        }
+    }, 5000);
+}
+
+// Get alert icon
+function getAlertIcon(type) {
+    const icons = {
+        success: 'check-circle',
+        error: 'exclamation-triangle',
+        warning: 'exclamation-circle',
+        info: 'info-circle'
+    };
+    return icons[type] || 'info-circle';
+}
+
+// Edit address function
+function editAddress(addressId) {
+    // Implementation for editing address
+    console.log('Edit address:', addressId);
+    showAlert('Tính năng chỉnh sửa địa chỉ đang được phát triển', 'info');
+}
+
+// Delete address function
+function deleteAddress(addressId) {
+    if (confirm('Bạn có chắc chắn muốn xóa địa chỉ này?')) {
+        // Implementation for deleting address
+        console.log('Delete address:', addressId);
+        showAlert('Tính năng xóa địa chỉ đang được phát triển', 'info');
+    }
+}
+</script>
+<style>
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    z-index: 10000;
+    animation: slideIn 0.3s ease-out;
+}
+
+.notification.success {
+    background-color: #4CAF50;
+}
+
+.notification.error {
+    background-color: #f44336;
+}
+
+.notification i {
+    margin-right: 8px;
+}
+
+@@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.address-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.suggestion-item:hover {
+    background-color: #f5f5f5;
+}
+
+.address-search {
+    position: relative;
+}
+</style>
+

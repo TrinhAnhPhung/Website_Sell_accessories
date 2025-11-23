@@ -1,0 +1,205 @@
+@model IEnumerable<SportsStore.Models.Product>
+@{
+    ViewBag.Title = "Quà tặng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .gift-page {
+        background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+    .gift-header {
+        text-align: center;
+        padding: 2rem 0;
+        background: linear-gradient(135deg, #FFB6C1, #FF7F7F);
+        color: white;
+        margin-bottom: 2rem;
+        border-radius: 0 0 20px 20px;
+    }
+    .gift-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .gift-header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+    .gift-filters {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+    }
+    .filter-item {
+        display: inline-block;
+        margin: 0.5rem;
+    }
+    .filter-btn {
+        padding: 0.8rem 1.5rem;
+        border: 2px solid #FFB6C1;
+        background: white;
+        color: #FF7F7F;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+        background: linear-gradient(135deg, #FFB6C1, #FF7F7F);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 127, 127, 0.3);
+    }
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        padding: 0 1rem;
+    }
+    .gift-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    .gift-card::before {
+        content: '🎁';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.5rem;
+        z-index: 1;
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+    .gift-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(255, 127, 127, 0.2);
+    }
+    .gift-card:hover::before {
+        opacity: 1;
+    }
+    .product-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    .gift-card:hover .product-image {
+        transform: scale(1.05);
+    }
+    .product-info {
+        padding: 1.5rem;
+    }
+    .product-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2C2C2C;
+        margin-bottom: 0.5rem;
+        line-height: 1.3;
+    }
+    .product-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #FF7F7F;
+        margin-bottom: 1rem;
+    }
+    .add-to-cart {
+        width: 100%;
+        padding: 0.8rem;
+        background: linear-gradient(135deg, #FFB6C1, #FF7F7F);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .add-to-cart:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 127, 127, 0.3);
+    }
+</style>
+
+<div class="gift-page">
+    <div class="gift-header">
+        <h1>🎁 Quà Tặng Đặc Biệt</h1>
+        <p>Tìm món quà hoàn hảo cho người thân yêu</p>
+    </div>
+
+    <div class="container">
+        <div class="gift-filters">
+            <div class="filter-item">
+                <a href="@Url.Action("QuaTang", "Home")" class="filter-btn @(ViewBag.CurrentSubCategory == "all" ? "active" : "")">
+                    Tất cả quà tặng
+                </a>
+            </div>
+            @foreach (string subCat in ViewBag.SubCategories as List<string>)
+            {
+                <div class="filter-item">
+                    <a href="@Url.Action("QuaTang", "Home", new { subCategory = subCat })" 
+                       class="filter-btn @(ViewBag.CurrentSubCategory == subCat ? "active" : "")">
+                        @subCat
+                    </a>
+                </div>
+            }
+        </div>
+
+        <div class="products-grid">
+            @foreach (var product in Model)
+            {
+                <div class="gift-card">
+                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/placeholder.jpg" : product.ImageUrl)" 
+                         alt="@product.Name" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">@product.Name</h3>
+                        <div class="product-price">@product.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</div>
+                        <button class="add-to-cart" onclick="addToCart(@product.ProductID)">
+                            Thêm vào giỏ hàng
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div style="text-align: center; padding: 3rem; color: #666;">
+                <h3>Chưa có sản phẩm nào trong danh mục này</h3>
+                <p>Hãy thử chọn danh mục khác hoặc quay lại sau nhé!</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+function addToCart(productId) {
+    fetch('@Url.Action("AddToCart", "Home")', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: 'productId=' + productId
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert(data.message);
+            // Cập nhật số lượng giỏ hàng nếu có
+            const cartBadge = document.querySelector('.cart-badge');
+            if (cartBadge) {
+                cartBadge.textContent = data.cartCount;
+                cartBadge.style.display = data.cartCount > 0 ? 'flex' : 'none';
+            }
+        } else {
+            alert(data.message);
+        }
+    });
+}
+</script>

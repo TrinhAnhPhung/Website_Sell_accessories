@@ -1,0 +1,51 @@
+@model IEnumerable<SportsStore.Models.Product>
+@{
+    ViewBag.Title = "Điện tử - Điện thoại";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .tech-page { background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%); min-height: 100vh; padding: 2rem 0; }
+    .tech-header { text-align: center; padding: 2.5rem 0; background: linear-gradient(135deg, #3f51b5, #9c27b0); color: white; margin-bottom: 2rem; border-radius: 0 0 25px 25px; }
+    .tech-card { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.1); transition: all 0.3s ease; }
+    .tech-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(63, 81, 181, 0.2); }
+    .tech-btn { width: 100%; padding: 0.8rem; background: linear-gradient(135deg, #3f51b5, #9c27b0); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+</style>
+
+<div class="tech-page">
+    <div class="tech-header">
+        <h1>📱 Điện Tử - Điện Thoại</h1>
+        <p>Phụ kiện công nghệ hiện đại</p>
+    </div>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <a href="@Url.Action("DienTuDienThoai", "Home")" style="margin: 0.5rem; padding: 0.8rem 1.5rem; border: 2px solid #3f51b5; background: @(ViewBag.CurrentAccessoryType == "all" ? "#3f51b5" : "white"); color: @(ViewBag.CurrentAccessoryType == "all" ? "white" : "#3f51b5"); border-radius: 25px; text-decoration: none; font-weight: 600;">Tất cả</a>
+            @foreach (string type in ViewBag.AccessoryTypes as List<string>)
+            {
+                <a href="@Url.Action("DienTuDienThoai", "Home", new { accessoryType = type })" style="margin: 0.5rem; padding: 0.8rem 1.5rem; border: 2px solid #3f51b5; background: @(ViewBag.CurrentAccessoryType == type ? "#3f51b5" : "white"); color: @(ViewBag.CurrentAccessoryType == type ? "white" : "#3f51b5"); border-radius: 25px; text-decoration: none; font-weight: 600;">@type</a>
+            }
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; padding: 0 1rem;">
+            @foreach (var product in Model)
+            {
+                <div class="tech-card">
+                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/placeholder-tech.jpg" : product.ImageUrl)" alt="@product.Name" style="width: 100%; height: 200px; object-fit: cover;">
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: #283593; margin-bottom: 0.5rem;">@product.Name</h3>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #7b1fa2; margin-bottom: 1rem;">@product.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</div>
+                        <button class="tech-btn" onclick="addToCart(@product.ProductID)">Thêm vào giỏ hàng</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+function addToCart(productId) {
+    fetch('@Url.Action("AddToCart", "Home")', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'productId=' + productId })
+    .then(response => response.json()).then(data => {
+        if (data.success) { alert('📱 ' + data.message); const cartBadge = document.querySelector('.cart-badge'); if (cartBadge) { cartBadge.textContent = data.cartCount; cartBadge.style.display = data.cartCount > 0 ? 'flex' : 'none'; } } else { alert(data.message); }
+    });
+}
+</script>

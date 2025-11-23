@@ -1,0 +1,387 @@
+@model IEnumerable<SportsStore.Models.Product>
+@{
+    ViewBag.Title = "Nến thơm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .candle-page {
+        background: linear-gradient(135deg, #fff8e1 0%, #f1f8e9 50%, #fce4ec 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+        position: relative;
+    }
+    
+    .candle-page::before {
+        content: '🕯️';
+        position: fixed;
+        top: 20%;
+        left: 5%;
+        font-size: 3rem;
+        opacity: 0.1;
+        animation: flicker 3s ease-in-out infinite;
+    }
+    
+    .candle-page::after {
+        content: '🌸';
+        position: fixed;
+        top: 30%;
+        right: 8%;
+        font-size: 2.5rem;
+        opacity: 0.15;
+        animation: float 4s ease-in-out infinite;
+    }
+    
+    @@keyframes flicker {
+        0%, 100% { opacity: 0.1; transform: scale(1); }
+        50% { opacity: 0.2; transform: scale(1.1); }
+    }
+    
+    @@keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    .candle-header {
+        text-align: center;
+        padding: 3rem 0;
+        background: linear-gradient(135deg, #d7ccc8, #bcaaa4);
+        color: white;
+        margin-bottom: 2rem;
+        border-radius: 0 0 30px 30px;
+        position: relative;
+    }
+    
+    .candle-header::before {
+        content: '🕯️ ✨ 🌿 ✨ 🕯️ ✨ 🌿 ✨ 🕯️';
+        position: absolute;
+        top: 10px;
+        left: 0;
+        right: 0;
+        font-size: 1.3rem;
+        opacity: 0.8;
+    }
+    
+    .candle-header h1 {
+        font-size: 2.8rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    
+    .candle-header p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+    }
+    
+    .scent-filters {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 2.5rem;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        margin-bottom: 3rem;
+    }
+    
+    .scent-filters h3 {
+        text-align: center;
+        color: #5d4037;
+        font-size: 1.4rem;
+        margin-bottom: 2rem;
+    }
+    
+    .scent-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .scent-item {
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    
+    .scent-btn {
+        display: block;
+        padding: 1.5rem;
+        border: 3px solid #d7ccc8;
+        background: white;
+        color: #5d4037;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .scent-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s;
+    }
+    
+    .scent-btn:hover::before {
+        left: 100%;
+    }
+    
+    .scent-btn:hover, .scent-btn.active {
+        background: linear-gradient(135deg, #d7ccc8, #bcaaa4);
+        color: white;
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(93, 64, 55, 0.3);
+        border-color: #bcaaa4;
+    }
+    
+    .scent-icon {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 0.8rem;
+    }
+    
+    .scent-name {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .scent-description {
+        font-size: 0.85rem;
+        opacity: 0.8;
+        line-height: 1.4;
+    }
+    
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2.5rem;
+        padding: 0 1rem;
+    }
+    
+    .candle-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        transition: all 0.4s ease;
+        position: relative;
+        border: 2px solid transparent;
+    }
+    
+    .candle-card::before {
+        content: '🕯️';
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 2rem;
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 2;
+    }
+    
+    .candle-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 15px 40px rgba(93, 64, 55, 0.2);
+        border-color: #d7ccc8;
+    }
+    
+    .candle-card:hover::before {
+        opacity: 1;
+        animation: flicker 2s ease-in-out infinite;
+    }
+    
+    .product-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    
+    .candle-card:hover .product-image {
+        transform: scale(1.08);
+    }
+    
+    .product-info {
+        padding: 2rem;
+    }
+    
+    .scent-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #fff8e1, #f0f4c3);
+        color: #827717;
+        padding: 0.4rem 1rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .product-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #3e2723;
+        margin-bottom: 0.8rem;
+        line-height: 1.4;
+    }
+    
+    .scent-description-card {
+        font-size: 0.9rem;
+        color: #6d4c41;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+        font-style: italic;
+    }
+    
+    .product-price {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #8d6e63;
+        margin-bottom: 1.5rem;
+    }
+    
+    .candle-btn {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #d7ccc8, #bcaaa4);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .candle-btn::before {
+        content: '🕯️';
+        position: absolute;
+        left: -40px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.3rem;
+        transition: left 0.3s ease;
+    }
+    
+    .candle-btn:hover::before {
+        left: 15px;
+    }
+    
+    .candle-btn:hover {
+        background: linear-gradient(135deg, #bcaaa4, #a1887f);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(93, 64, 55, 0.4);
+        padding-left: 3.5rem;
+    }
+</style>
+
+<div class="candle-page">
+    <div class="candle-header">
+        <h1>🕯️ Nến Thơm Cao Cấp</h1>
+        <p>Khám phá thế giới hương thơm thư giãn</p>
+    </div>
+
+    <div class="container">
+        <div class="scent-filters">
+            <h3>🌸 Chọn mùi hương yêu thích</h3>
+            <div class="scent-grid">
+                <div class="scent-item">
+                    <a href="@Url.Action("NenThom", "Home")" 
+                       class="scent-btn @(ViewBag.CurrentScent == "all" ? "active" : "")">
+                        <span class="scent-icon">🌺</span>
+                        <div class="scent-name">Tất cả mùi hương</div>
+                        <div class="scent-description">Khám phá toàn bộ bộ sưu tập</div>
+                    </a>
+                </div>
+                @foreach (var scent in ViewBag.Scents as Dictionary<string, string>)
+                {
+                    <div class="scent-item">
+                        <a href="@Url.Action("NenThom", "Home", new { scent = scent.Key })" 
+                           class="scent-btn @(ViewBag.CurrentScent == scent.Key ? "active" : "")">
+                            <span class="scent-icon">
+                                @if (scent.Key == "Hoa") { <text>🌸</text> }
+                                else if (scent.Key == "Trái cây") { <text>🍊</text> }
+                                else if (scent.Key == "Gỗ") { <text>🌳</text> }
+                                else if (scent.Key == "Fresh") { <text>🌿</text> }
+                            </span>
+                            <div class="scent-name">@scent.Key</div>
+                            <div class="scent-description">@scent.Value</div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="products-grid">
+            @foreach (var product in Model)
+            {
+                <div class="candle-card">
+                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/placeholder-candle.jpg" : product.ImageUrl)" 
+                         alt="@product.Name" class="product-image">
+                    <div class="product-info">
+                        @if (!string.IsNullOrEmpty(product.Description))
+                        {
+                            @if (product.Description.Contains("Hoa")) { <div class="scent-badge">🌸 Hương hoa</div> }
+                            else if (product.Description.Contains("Trái cây")) { <div class="scent-badge">🍊 Hương trái cây</div> }
+                            else if (product.Description.Contains("Gỗ")) { <div class="scent-badge">🌳 Hương gỗ</div> }
+                            else if (product.Description.Contains("Fresh")) { <div class="scent-badge">🌿 Hương tươi mát</div> }
+                        }
+                        <h3 class="product-title">@product.Name</h3>
+                        @if (!string.IsNullOrEmpty(product.Description))
+                        {
+                            <div class="scent-description-card">
+                                @if (product.Description.Contains("Hoa")) { <text>"Mùi hương nhẹ nhàng, thơm mát từ các loại hoa tự nhiên"</text> }
+                                else if (product.Description.Contains("Trái cây")) { <text>"Mùi hương tươi mát, ngọt ngào từ trái cây nhiệt đới"</text> }
+                                else if (product.Description.Contains("Gỗ")) { <text>"Mùi hương ấm áp, sang trọng từ gỗ thơm cao cấp"</text> }
+                                else if (product.Description.Contains("Fresh")) { <text>"Mùi hương tươi mới, sạch sẽ, dễ chịu"</text> }
+                            </div>
+                        }
+                        <div class="product-price">@product.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</div>
+                        <button class="candle-btn" onclick="addToCart(@product.ProductID)">
+                            Thêm vào giỏ hàng
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div style="text-align: center; padding: 4rem; color: #5d4037;">
+                <h2>🕯️ Chưa có nến thơm nào</h2>
+                <p style="font-size: 1.1rem; margin-top: 1rem;">Các mùi hương đang được chuẩn bị, hãy quay lại sau nhé! ✨</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+function addToCart(productId) {
+    fetch('@Url.Action("AddToCart", "Home")', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: 'productId=' + productId
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('🕯️ ' + data.message + ' ✨');
+            const cartBadge = document.querySelector('.cart-badge');
+            if (cartBadge) {
+                cartBadge.textContent = data.cartCount;
+                cartBadge.style.display = data.cartCount > 0 ? 'flex' : 'none';
+            }
+        } else {
+            alert('🕯️ ' + data.message);
+        }
+    });
+}
+</script>

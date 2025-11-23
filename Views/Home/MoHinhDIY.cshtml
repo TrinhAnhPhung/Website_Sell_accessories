@@ -1,0 +1,119 @@
+@model IEnumerable<SportsStore.Models.Product>
+@{
+    ViewBag.Title = "Mô hình DIY";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .diy-page {
+        background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+    .diy-header {
+        text-align: center;
+        padding: 2.5rem 0;
+        background: linear-gradient(135deg, #42a5f5, #7e57c2);
+        color: white;
+        margin-bottom: 2rem;
+        border-radius: 0 0 25px 25px;
+    }
+    .diy-card {
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+    .diy-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(66, 165, 245, 0.2);
+    }
+    .difficulty-badge {
+        background: linear-gradient(135deg, #81c784, #66bb6a);
+        color: white;
+        padding: 0.3rem 1rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    .diy-btn {
+        width: 100%;
+        padding: 0.8rem;
+        background: linear-gradient(135deg, #42a5f5, #7e57c2);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+</style>
+
+<div class="diy-page">
+    <div class="diy-header">
+        <h1>🔨 Mô Hình DIY</h1>
+        <p>Tự tay tạo ra những tác phẩm độc đáo</p>
+    </div>
+
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            @foreach (string difficulty in ViewBag.Difficulties as List<string>)
+            {
+                <a href="@Url.Action("MoHinhDIY", "Home", new { difficulty = difficulty })" 
+                   style="margin: 0.5rem; padding: 0.8rem 1.5rem; border: 2px solid #42a5f5; background: @(ViewBag.CurrentDifficulty == difficulty ? "#42a5f5" : "white"); color: @(ViewBag.CurrentDifficulty == difficulty ? "white" : "#42a5f5"); border-radius: 25px; text-decoration: none; font-weight: 600;">
+                    @difficulty
+                </a>
+            }
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; padding: 0 1rem;">
+            @foreach (var product in Model)
+            {
+                <div class="diy-card">
+                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/placeholder-diy.jpg" : product.ImageUrl)" 
+                         alt="@product.Name" style="width: 100%; height: 200px; object-fit: cover;">
+                    <div style="padding: 1.5rem;">
+                        @if (!string.IsNullOrEmpty(product.Description) && (product.Description.Contains("Dễ") || product.Description.Contains("Trung bình") || product.Description.Contains("Khó")))
+                        {
+                            <div class="difficulty-badge">
+                                🎯 @(product.Description.Contains("Dễ") ? "Dễ" : product.Description.Contains("Trung bình") ? "Trung bình" : "Khó")
+                            </div>
+                        }
+                        <h3 style="color: #1565c0; margin-bottom: 0.5rem;">@product.Name</h3>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #7e57c2; margin-bottom: 1rem;">
+                            @product.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))
+                        </div>
+                        <button class="diy-btn" onclick="addToCart(@product.ProductID)">
+                            Thêm vào giỏ hàng
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+function addToCart(productId) {
+    fetch('@Url.Action("AddToCart", "Home")', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'productId=' + productId
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('🔨 ' + data.message);
+            const cartBadge = document.querySelector('.cart-badge');
+            if (cartBadge) {
+                cartBadge.textContent = data.cartCount;
+                cartBadge.style.display = data.cartCount > 0 ? 'flex' : 'none';
+            }
+        } else {
+            alert(data.message);
+        }
+    });
+}
+</script>

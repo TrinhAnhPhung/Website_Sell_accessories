@@ -1,0 +1,104 @@
+@model SportsStore.Models.Order
+@{
+    ViewBag.Title = "Trạng thái giao hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string status = (Model.Status ?? "Processing").Trim();
+    int step = status switch
+    {
+        "Pending" => 1,
+        "Processing" => 2,
+        "Shipped" => 3,
+        "Delivered" => 4,
+        _ => 1
+    };
+}
+
+<div class="ship-page">
+    <div class="ship-card">
+        <div class="ship-header">
+            <h1>Đơn hàng #@Model.OrderID</h1>
+            <div class="sub">Ngày đặt: @Model.OrderDate.ToString("dd/MM/yyyy HH:mm") • Tổng tiền: @String.Format("{0:N0}đ", Model.TotalAmount)</div>
+        </div>
+
+        <div class="timeline">
+            <div class="step @(step >= 1 ? "active" : "")">
+                <div class="dot">1</div>
+                <div class="label">Đặt hàng</div>
+            </div>
+            <div class="line @(step >= 2 ? "active" : "")"></div>
+            <div class="step @(step >= 2 ? "active" : "")">
+                <div class="dot">2</div>
+                <div class="label">Xử lý</div>
+            </div>
+            <div class="line @(step >= 3 ? "active" : "")"></div>
+            <div class="step @(step >= 3 ? "active" : "")">
+                <div class="dot">3</div>
+                <div class="label">Đang giao</div>
+            </div>
+            <div class="line @(step >= 4 ? "active" : "")"></div>
+            <div class="step @(step >= 4 ? "active" : "")">
+                <div class="dot">4</div>
+                <div class="label">Đã giao</div>
+            </div>
+        </div>
+
+        <div class="current-status">
+            Trạng thái hiện tại: <span class="status-badge status-@status.ToLower()">@status</span>
+        </div>
+
+        <div class="items">
+            @foreach (var d in Model.OrderDetails)
+            {
+                <div class="item">
+                    <img src="@d.Product?.ImageUrl" alt="@d.Product?.Name" />
+                    <div class="info">
+                        <div class="name">@d.Product?.Name</div>
+                        <div class="sku">@d.Product?.SKU</div>
+                    </div>
+                    <div class="qty">x@d.Quantity</div>
+                    <div class="price">@String.Format("{0:N0}đ", d.SubTotal)</div>
+                </div>
+            }
+        </div>
+
+        <div class="actions">
+            <a class="btn" href="@Url.Action("Index", "Home")">Tiếp tục mua sắm</a>
+        </div>
+
+        <div class="hint">Trang này chỉ minh họa theo trạng thái trong DB: Pending → Processing → Shipped → Delivered.</div>
+    </div>
+</div>
+
+<style>
+.ship-page{display:flex;justify-content:center;padding:30px;background:#f8f9fa}
+.ship-card{width:100%;max-width:980px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.06);overflow:hidden}
+.ship-header{padding:20px 24px;border-bottom:1px solid #eee;background:#fff5f7}
+.ship-header h1{margin:0;font-size:22px;color:#333}
+.ship-header .sub{margin-top:6px;color:#999}
+.timeline{display:flex;align-items:center;gap:12px;padding:24px;justify-content:center}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px;color:#bbb}
+.step .dot{width:36px;height:36px;border-radius:50%;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step.active{color:#ff6b9d}
+.step.active .dot{border-color:#ff6b9d;background:#ffe3ec}
+.line{height:4px;width:80px;background:#eee;border-radius:999px}
+.line.active{background:#ffb3c1}
+.current-status{padding:0 24px 10px 24px;color:#666}
+.status-badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:600}
+.status-pending{background:#fff3cd;color:#856404}
+.status-processing{background:#e2e3ff;color:#2d2e83}
+.status-shipped{background:#cfe2ff;color:#084298}
+.status-delivered{background:#d1e7dd;color:#0f5132}
+.items{padding:0 24px 24px 24px}
+.item{display:flex;align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#f7f7f7}
+.item .info{flex:1}
+.item .name{font-weight:600}
+.item .sku{font-size:12px;color:#999}
+.item .qty{width:60px;text-align:center;color:#666}
+.item .price{width:120px;text-align:right;color:#333;font-weight:600}
+.actions{display:flex;justify-content:flex-end;padding:12px 24px 24px}
+.actions .btn{background:#ff6b9d;color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px}
+.hint{padding:0 24px 24px 24px;color:#999;font-size:12px}
+@@media (max-width:768px){.line{width:40px}}
+</style>
+

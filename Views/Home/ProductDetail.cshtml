@@ -1,0 +1,156 @@
+@model SportsStore.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="product-detail-container">
+    <div class="breadcrumb-nav">
+        <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+        <span>/</span>
+        <a href="@Url.Action("Ads", "Home", new { category = Model.Category })">@Model.Category</a>
+        <span>/</span>
+        <span>@Model.Name</span>
+    </div>
+
+    <div class="product-detail-content">
+        <div class="product-detail-image">
+            <img src="@Model.ImageUrl" alt="@Model.Name" id="mainProductImage" />
+        </div>
+
+        <div class="product-detail-info">
+            <h1 class="product-detail-name">@Model.SKU @Model.Name</h1>
+            <div class="product-detail-price">@String.Format("{0:N0}đ", Model.Price)</div>
+            
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <div class="product-detail-description">
+                    <h3>Mô tả sản phẩm</h3>
+                    <p>@Model.Description</p>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.Color))
+            {
+                <div class="product-detail-color">
+                    <strong>Màu sắc:</strong> @Model.Color
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.Dimensions))
+            {
+                <div class="product-detail-dimensions">
+                    <strong>Kích thước:</strong> @Model.Dimensions
+                </div>
+            }
+
+            <div class="product-detail-actions">
+                <div class="quantity-selector">
+                    <label>Số lượng:</label>
+                    <div class="quantity-controls">
+                        <button type="button" class="quantity-btn" id="decreaseQty">-</button>
+                        <input type="number" id="productQuantity" value="1" min="1" class="quantity-input" />
+                        <button type="button" class="quantity-btn" id="increaseQty">+</button>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-add-to-cart" data-product-id="@Model.ProductID">
+                    <i class="fas fa-shopping-cart"></i> Thêm vào giỏ hàng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @if (ViewBag.RelatedProducts != null && ((List<SportsStore.Models.Product>)ViewBag.RelatedProducts).Any())
+    {
+        <div class="related-products-section">
+            <h2>Sản phẩm liên quan</h2>
+            <div class="related-products-grid">
+                @foreach (var product in (List<SportsStore.Models.Product>)ViewBag.RelatedProducts)
+                {
+                    <div class="related-product-card">
+                        <a href="@Url.Action("ProductDetail", "Home", new { id = product.ProductID })">
+                            <img src="@product.ImageUrl" alt="@product.Name" />
+                            <h3>@product.SKU @product.Name</h3>
+                            <div class="related-product-price">@String.Format("{0:N0}đ", product.Price)</div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const quantityInput = document.getElementById('productQuantity');
+            const decreaseBtn = document.getElementById('decreaseQty');
+            const increaseBtn = document.getElementById('increaseQty');
+            const addToCartBtn = document.querySelector('.btn-add-to-cart');
+
+            // Tăng giảm số lượng
+            decreaseBtn.addEventListener('click', function() {
+                let qty = parseInt(quantityInput.value);
+                if (qty > 1) {
+                    quantityInput.value = qty - 1;
+                }
+            });
+
+            increaseBtn.addEventListener('click', function() {
+                let qty = parseInt(quantityInput.value);
+                quantityInput.value = qty + 1;
+            });
+
+            // Thêm vào giỏ hàng
+            addToCartBtn.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                const quantity = parseInt(quantityInput.value);
+
+                // Sử dụng hàm addToCart chung từ _Layout.cshtml
+                if (typeof addToCart === 'function') {
+                    addToCart(productId, quantity);
+                } else {
+                    // Fallback nếu hàm chưa được định nghĩa
+                    fetch('@Url.Action("AddToCart", "Home")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: `productId=${productId}&quantity=${quantity}`
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const cartBadge = document.querySelector('.cart-badge');
+                            if (cartBadge) {
+                                cartBadge.textContent = data.cartCount;
+                                cartBadge.style.display = 'block';
+                            }
+                            if (typeof showToast === 'function') {
+                                showToast(data.message || 'Đã thêm vào giỏ hàng', 'success');
+                            } else {
+                                alert(data.message);
+                            }
+                        } else {
+                            if (typeof showToast === 'function') {
+                                showToast(data.message || 'Có lỗi xảy ra', 'error');
+                            } else {
+                                alert('Có lỗi xảy ra: ' + data.message);
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        if (typeof showToast === 'function') {
+                            showToast('Có lỗi xảy ra khi thêm vào giỏ hàng', 'error');
+                        } else {
+                            alert('Có lỗi xảy ra khi thêm vào giỏ hàng');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}
+

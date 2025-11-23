@@ -1,0 +1,365 @@
+@model IEnumerable<SportsStore.Models.Product>
+@{
+    ViewBag.Title = "Giáng sinh 🎄";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .christmas-page {
+        background: linear-gradient(135deg, #fff 0%, #ffebee 50%, #fce4ec 100%);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+    }
+    
+    /* Background decorations */
+    .christmas-page::before {
+        content: '❄️';
+        position: fixed;
+        top: 10%;
+        left: 5%;
+        font-size: 2rem;
+        opacity: 0.3;
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .christmas-page::after {
+        content: '🎄';
+        position: fixed;
+        top: 20%;
+        right: 10%;
+        font-size: 3rem;
+        opacity: 0.2;
+        animation: float 8s ease-in-out infinite reverse;
+    }
+    
+    .snowflake {
+        position: fixed;
+        color: #b3e5fc;
+        font-size: 1rem;
+        opacity: 0.6;
+        animation: fall 10s linear infinite;
+        z-index: 0;
+    }
+    
+    @@keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(10deg); }
+    }
+    
+    @@keyframes fall {
+        0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+    
+    .christmas-header {
+        text-align: center;
+        padding: 3rem 0;
+        background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+        color: white;
+        margin-bottom: 2rem;
+        border-radius: 0 0 30px 30px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .christmas-header::before {
+        content: '🎅 ❄️ 🎄 ❄️ 🎁 ❄️ 🦌 ❄️';
+        position: absolute;
+        top: 10px;
+        left: 0;
+        right: 0;
+        font-size: 1.5rem;
+        opacity: 0.7;
+    }
+    
+    .christmas-header h1 {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .christmas-header p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .christmas-filters {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .filter-item {
+        display: inline-block;
+        margin: 0.5rem;
+    }
+    
+    .christmas-filter-btn {
+        padding: 1rem 2rem;
+        border: 2px solid #a5d6a7;
+        background: white;
+        color: #2e7d32;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .christmas-filter-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transition: left 0.5s;
+    }
+    
+    .christmas-filter-btn:hover::before {
+        left: 100%;
+    }
+    
+    .christmas-filter-btn:hover, .christmas-filter-btn.active {
+        background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+    }
+    
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2.5rem;
+        padding: 0 1rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .christmas-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        transition: all 0.4s ease;
+        position: relative;
+        border: 2px solid transparent;
+    }
+    
+    .christmas-card::before {
+        content: '🎄';
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 2rem;
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 2;
+    }
+    
+    .christmas-card:hover {
+        transform: translateY(-10px) rotate(1deg);
+        box-shadow: 0 12px 30px rgba(46, 125, 50, 0.2);
+        border-color: #a5d6a7;
+    }
+    
+    .christmas-card:hover::before {
+        opacity: 1;
+        transform: rotate(10deg);
+    }
+    
+    .product-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    
+    .christmas-card:hover .product-image {
+        transform: scale(1.1);
+    }
+    
+    .product-info {
+        padding: 2rem;
+    }
+    
+    .product-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1b5e20;
+        margin-bottom: 0.8rem;
+        line-height: 1.4;
+    }
+    
+    .product-price {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #c62828;
+        margin-bottom: 1.5rem;
+    }
+    
+    .christmas-btn {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .christmas-btn::before {
+        content: '🎁';
+        position: absolute;
+        left: -30px;
+        top: 50%;
+        transform: translateY(-50%);
+        transition: left 0.3s ease;
+    }
+    
+    .christmas-btn:hover::before {
+        left: 10px;
+    }
+    
+    .christmas-btn:hover {
+        background: linear-gradient(135deg, #a5d6a7, #81c784);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4);
+        padding-left: 3rem;
+    }
+</style>
+
+<div class="christmas-page">
+    <!-- Snowflake decorations -->
+    <div class="snowflake" style="left: 10%; animation-delay: 0s;">❄️</div>
+    <div class="snowflake" style="left: 20%; animation-delay: 2s;">❄️</div>
+    <div class="snowflake" style="left: 30%; animation-delay: 4s;">❄️</div>
+    <div class="snowflake" style="left: 40%; animation-delay: 6s;">❄️</div>
+    <div class="snowflake" style="left: 50%; animation-delay: 8s;">❄️</div>
+    <div class="snowflake" style="left: 60%; animation-delay: 1s;">❄️</div>
+    <div class="snowflake" style="left: 70%; animation-delay: 3s;">❄️</div>
+    <div class="snowflake" style="left: 80%; animation-delay: 5s;">❄️</div>
+    <div class="snowflake" style="left: 90%; animation-delay: 7s;">❄️</div>
+
+    <div class="christmas-header">
+        <h1>🎄 Giáng Sinh Kỳ Diệu</h1>
+        <p>Trang trí nhanh – đẹp – rực rỡ cho mùa lễ hội</p>
+    </div>
+
+    <div class="container">
+        <div class="christmas-filters">
+            <div class="filter-item">
+                <a href="@Url.Action("GiangSinh", "Home")" 
+                   class="christmas-filter-btn @(string.IsNullOrEmpty(ViewBag.CurrentFilter) ? "active" : "")">
+                    Tất cả Giáng sinh
+                </a>
+            </div>
+            @foreach (string filter in ViewBag.Filters as List<string>)
+            {
+                <div class="filter-item">
+                    <a href="@Url.Action("GiangSinh", "Home", new { filter = filter })" 
+                       class="christmas-filter-btn @(ViewBag.CurrentFilter == filter ? "active" : "")">
+                        @filter
+                    </a>
+                </div>
+            }
+        </div>
+
+        <div class="products-grid">
+            @foreach (var product in Model)
+            {
+                <div class="christmas-card">
+                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/placeholder-christmas.jpg" : product.ImageUrl)" 
+                         alt="@product.Name" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">@product.Name</h3>
+                        <div class="product-price">@product.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</div>
+                        <button class="christmas-btn" onclick="addToCart(@product.ProductID)">
+                            Thêm vào giỏ hàng
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div style="text-align: center; padding: 4rem; color: #1b5e20; position: relative; z-index: 1;">
+                <h2>🎅 Ô không! Chưa có sản phẩm nào</h2>
+                <p style="font-size: 1.1rem; margin-top: 1rem;">Santa đang chuẩn bị thêm nhiều món quà tuyệt vời. Hãy quay lại sau nhé! 🎁</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+function addToCart(productId) {
+    fetch('@Url.Action("AddToCart", "Home")', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: 'productId=' + productId
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Christmas themed success message
+            alert('🎄 ' + data.message + ' 🎁');
+            // Cập nhật số lượng giỏ hàng
+            const cartBadge = document.querySelector('.cart-badge');
+            if (cartBadge) {
+                cartBadge.textContent = data.cartCount;
+                cartBadge.style.display = data.cartCount > 0 ? 'flex' : 'none';
+            }
+        } else {
+            alert('🎅 ' + data.message);
+        }
+    });
+}
+
+// Tạo thêm bông tuyết động
+function createSnowflakes() {
+    for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄️';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.fontSize = (Math.random() * 0.5 + 0.5) + 'rem';
+            snowflake.style.animationDuration = (Math.random() * 3 + 7) + 's';
+            snowflake.style.animationDelay = Math.random() * 2 + 's';
+            document.querySelector('.christmas-page').appendChild(snowflake);
+            
+            // Xóa sau khi animation kết thúc
+            setTimeout(() => {
+                if (snowflake.parentNode) {
+                    snowflake.parentNode.removeChild(snowflake);
+                }
+            }, 12000);
+        }, i * 200);
+    }
+}
+
+// Khởi tạo bông tuyết và lặp lại
+createSnowflakes();
+setInterval(createSnowflakes, 10000);
+</script>

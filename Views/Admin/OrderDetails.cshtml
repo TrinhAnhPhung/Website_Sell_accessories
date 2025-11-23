@@ -1,0 +1,155 @@
+@model SportsStore.Models.Order
+@{
+    ViewData["Title"] = "Chi tiết Đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="admin-card">
+            <h3><i class="fas fa-info-circle"></i> Thông tin Đơn hàng #@Model.OrderID</h3>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <strong>Ngày đặt:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")
+                </div>
+                <div class="col-md-6">
+                    <strong>Trạng thái:</strong>
+                    @if (Model.Status == "Pending")
+                    {
+                        <span class="badge bg-warning">Chờ xử lý</span>
+                    }
+                    else if (Model.Status == "Processing")
+                    {
+                        <span class="badge bg-info">Đang xử lý</span>
+                    }
+                    else if (Model.Status == "Shipped")
+                    {
+                        <span class="badge bg-primary">Đã gửi hàng</span>
+                    }
+                    else if (Model.Status == "Delivered")
+                    {
+                        <span class="badge bg-success">Đã giao</span>
+                    }
+                    else if (Model.Status == "Cancelled")
+                    {
+                        <span class="badge bg-danger">Đã hủy</span>
+                    }
+                </div>
+            </div>
+
+            <hr />
+
+            <h5 class="mb-3">Thông tin Khách hàng</h5>
+            <p><strong>Tên:</strong> @Model.CustomerName</p>
+            <p><strong>Địa chỉ:</strong> @Model.Address</p>
+            <p><strong>Số điện thoại:</strong> @Model.Phone</p>
+            @if (!string.IsNullOrEmpty(Model.Notes))
+            {
+                <p><strong>Ghi chú:</strong> @Model.Notes</p>
+            }
+
+            <hr />
+
+            <h5 class="mb-3">Sản phẩm trong đơn</h5>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Số lượng</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var detail in Model.OrderDetails)
+                        {
+                            <tr>
+                                <td>@detail.Product.Name</td>
+                                <td>@string.Format("{0:N0}", detail.UnitPrice) VNĐ</td>
+                                <td>@detail.Quantity</td>
+                                <td>@string.Format("{0:N0}", detail.SubTotal) VNĐ</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3" class="text-end">Tổng cộng:</th>
+                            <th>@string.Format("{0:N0}", Model.TotalAmount) VNĐ</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="admin-card">
+            <h5><i class="fas fa-cog"></i> Cập nhật Trạng thái</h5>
+            <form method="post" action="@Url.Action("UpdateOrderStatus", "Admin")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.OrderID" />
+                <div class="form-group">
+                    <label class="form-label">Trạng thái mới</label>
+                    <select name="status" class="form-control">
+                        @if (Model.Status == "Pending")
+                        {
+                            <option value="Pending" selected>Chờ xử lý</option>
+                        }
+                        else
+                        {
+                            <option value="Pending">Chờ xử lý</option>
+                        }
+                        
+                        @if (Model.Status == "Processing")
+                        {
+                            <option value="Processing" selected>Đang xử lý</option>
+                        }
+                        else
+                        {
+                            <option value="Processing">Đang xử lý</option>
+                        }
+                        
+                        @if (Model.Status == "Shipped")
+                        {
+                            <option value="Shipped" selected>Đã gửi hàng</option>
+                        }
+                        else
+                        {
+                            <option value="Shipped">Đã gửi hàng</option>
+                        }
+                        
+                        @if (Model.Status == "Delivered")
+                        {
+                            <option value="Delivered" selected>Đã giao</option>
+                        }
+                        else
+                        {
+                            <option value="Delivered">Đã giao</option>
+                        }
+                        
+                        @if (Model.Status == "Cancelled")
+                        {
+                            <option value="Cancelled" selected>Đã hủy</option>
+                        }
+                        else
+                        {
+                            <option value="Cancelled">Đã hủy</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-save"></i> Cập nhật
+                </button>
+            </form>
+
+            <hr />
+
+            <a href="@Url.Action("Orders", "Admin")" class="btn btn-secondary w-100">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+</div>
+

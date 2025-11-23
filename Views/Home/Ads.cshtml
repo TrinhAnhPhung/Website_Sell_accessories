@@ -1,4 +1,8 @@
-﻿<div class="ads-container">
+﻿@{
+    ViewBag.Title = "Trang chủ - Sản phẩm mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="ads-container">
     <!-- Main Slider -->
     <div class="main-slider">
         <div class="slider-wrapper">
@@ -45,9 +49,123 @@
 
 </div>
 
-    <div class="New_product">
 
-        <h1>Sản phẩm mới</h1>
 
+<div class="newproduct_title"><h1>Sản phẩm mới</h1></div>
+<div class="New_product">
+    
+    @foreach (var p in Model)
+    {
+        <div class="product-card">
+
+            @* KHỐI HÌNH ẢNH (chứa hiệu ứng hover) *@
+            <div class="product-image-container">
+
+                @* Link tới trang chi tiết sản phẩm *@
+                <a href="@Url.Action("ProductDetail", "Home", new { id = p.ProductID })">
+
+                    @* Hình ảnh sản phẩm *@
+                    <img src="@p.ImageUrl" alt="@p.Name" class="product-image" />
+
+                    @* Lớp phủ màu hồng khi hover *@
+                    <div class="product-overlay">
+                        <div class="product-actions">
+                            <span class="icon-heart"><i class="far fa-heart"></i></span>
+                            <span class="icon-cart" data-product-id="@p.ProductID" title="Thêm vào giỏ hàng">
+                                <i class="fas fa-shopping-bag"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            @* KHỐI THÔNG TIN SẢN PHẨM *@
+            <div class="product-info">
+                @* Giả sử bạn có thuộc tính SKU trong model *@
+                <h3 class="product-name">@p.SKU @p.Name</h3>
+
+                @* Định dạng giá tiền Việt Nam (ví dụ: 260.000đ) *@
+                <span class="product-price">@String.Format("{0:N0}đ", p.Price)</span>
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<!-- New Themes Section -->
+<div class="new-themes-section">
+    <h2 class="themes-title">Chủ đề mới</h2>
+    <div class="themes-grid">
+        <a href="#" class="theme-card theme-purple">
+            <div class="theme-icon">
+                <i class="fas fa-scarf"></i>
+                <i class="fas fa-scarf"></i>
+                <i class="fas fa-scarf"></i>
+            </div>
+            <div class="theme-text">KHĂN</div>
+        </a>
+        <a href="#" class="theme-card theme-peach">
+            <div class="theme-icon">
+                <i class="fas fa-tint"></i>
+                <i class="fas fa-glass-water"></i>
+                <i class="fas fa-mug-hot"></i>
+            </div>
+            <div class="theme-text">BÌNH NƯỚC</div>
+        </a>
+        <a href="#" class="theme-card theme-blue">
+            <div class="theme-icon">
+                <i class="fas fa-seedling"></i>
+                <i class="fas fa-leaf"></i>
+                <i class="fas fa-flower"></i>
+            </div>
+            <div class="theme-text">HOA</div>
+        </a>
+        <a href="#" class="theme-card theme-pink">
+            <div class="theme-icon">
+                <i class="fas fa-mitten"></i>
+                <i class="fas fa-socks"></i>
+                <i class="fas fa-headphones"></i>
+            </div>
+            <div class="theme-text">ĐỒ GIỮ ẨM</div>
+        </a>
     </div>
+</div>
 
+<!-- View More Button -->
+<div class="view-more-container">
+    <button class="view-more-btn">XEM THÊM</button>
+</div>
+
+<!-- Collections Section -->
+<div class="collections-section">
+    <h2 class="collections-title">Bộ sưu tập</h2>
+    <div class="collections-carousel-container">
+        <button class="carousel-btn prev-collection" id="prevCollection">❮</button>
+        <div class="collections-carousel">
+            <div class="collection-item active">
+                <img src="~/Home/images/collection_shinchan.jpg" alt="Crayon Shin-chan Collection" />
+                <div class="collection-overlay">
+                    <div class="moji-logo">moji</div>
+                    <div class="collection-subtitle shinchan-subtitle">Team Shinchan</div>
+                </div>
+            </div>
+            <div class="collection-item">
+                <img src="~/Home/images/collection_team_nam.jpg" alt="Team đồ nam Collection" />
+                <div class="collection-overlay">
+                    <div class="collection-title-overlay">Team đồ nam</div>
+                    <div class="collection-subtitle">Everyday Carry – Cool Edition</div>
+                    <div class="moji-logo">moji</div>
+                </div>
+            </div>
+            <div class="collection-item">
+                <img src="~/Home/images/collection_moc_khoa.jpg" alt="Móc khoá nhồi bông đáng iu Collection" />
+                <div class="collection-overlay">
+                    <div class="collection-title-overlay">Móc khoá nhồi bông đáng iu</div>
+                    <div class="moji-logo">moji</div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-btn next-collection" id="nextCollection">❯</button>
+    </div>
+</div>

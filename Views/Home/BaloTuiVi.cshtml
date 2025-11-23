@@ -1,0 +1,51 @@
+@model IEnumerable<SportsStore.Models.Product>
+@{
+    ViewBag.Title = "Balo Túi Ví";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bag-page { background: linear-gradient(135deg, #f3e5f5 0%, #e8f5e8 100%); min-height: 100vh; padding: 2rem 0; }
+    .bag-header { text-align: center; padding: 2.5rem 0; background: linear-gradient(135deg, #8e24aa, #4caf50); color: white; margin-bottom: 2rem; border-radius: 0 0 25px 25px; }
+    .bag-card { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.1); transition: all 0.3s ease; }
+    .bag-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(142, 36, 170, 0.2); }
+    .bag-btn { width: 100%; padding: 0.8rem; background: linear-gradient(135deg, #8e24aa, #4caf50); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+</style>
+
+<div class="bag-page">
+    <div class="bag-header">
+        <h1>🎒 Balo Túi Ví</h1>
+        <p>Phụ kiện thời trang cho mọi hoạt động</p>
+    </div>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <a href="@Url.Action("BaloTuiVi", "Home")" style="margin: 0.5rem; padding: 0.8rem 1.5rem; border: 2px solid #8e24aa; background: @(ViewBag.CurrentType == "all" ? "#8e24aa" : "white"); color: @(ViewBag.CurrentType == "all" ? "white" : "#8e24aa"); border-radius: 25px; text-decoration: none; font-weight: 600;">Tất cả</a>
+            @foreach (string type in ViewBag.Types as List<string>)
+            {
+                <a href="@Url.Action("BaloTuiVi", "Home", new { type = type })" style="margin: 0.5rem; padding: 0.8rem 1.5rem; border: 2px solid #8e24aa; background: @(ViewBag.CurrentType == type ? "#8e24aa" : "white"); color: @(ViewBag.CurrentType == type ? "white" : "#8e24aa"); border-radius: 25px; text-decoration: none; font-weight: 600;">@type</a>
+            }
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; padding: 0 1rem;">
+            @foreach (var product in Model)
+            {
+                <div class="bag-card">
+                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/placeholder-bag.jpg" : product.ImageUrl)" alt="@product.Name" style="width: 100%; height: 200px; object-fit: cover;">
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: #6a1b9a; margin-bottom: 0.5rem;">@product.Name</h3>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #2e7d32; margin-bottom: 1rem;">@product.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</div>
+                        <button class="bag-btn" onclick="addToCart(@product.ProductID)">Thêm vào giỏ hàng</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+function addToCart(productId) {
+    fetch('@Url.Action("AddToCart", "Home")', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'productId=' + productId })
+    .then(response => response.json()).then(data => {
+        if (data.success) { alert('🎒 ' + data.message); const cartBadge = document.querySelector('.cart-badge'); if (cartBadge) { cartBadge.textContent = data.cartCount; cartBadge.style.display = data.cartCount > 0 ? 'flex' : 'none'; } } else { alert(data.message); }
+    });
+}
+</script>

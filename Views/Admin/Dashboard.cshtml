@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var stats = ViewBag.Stats as dynamic;
+}
+
+<div class="stats-grid">
+    <div class="stat-card blue">
+        <i class="fas fa-users"></i>
+        <h4>Tổng Người dùng</h4>
+        <div class="stat-value">@stats.TotalUsers</div>
+    </div>
+    <div class="stat-card green">
+        <i class="fas fa-shopping-cart"></i>
+        <h4>Tổng Đơn hàng</h4>
+        <div class="stat-value">@stats.TotalOrders</div>
+    </div>
+    <div class="stat-card orange">
+        <i class="fas fa-box"></i>
+        <h4>Tổng Sản phẩm</h4>
+        <div class="stat-value">@stats.TotalProducts</div>
+    </div>
+    <div class="stat-card purple">
+        <i class="fas fa-clock"></i>
+        <h4>Đơn hàng Chờ xử lý</h4>
+        <div class="stat-value">@stats.PendingOrders</div>
+    </div>
+</div>
+
+<div class="admin-card">
+    <h3><i class="fas fa-chart-line"></i> Tổng Doanh thu</h3>
+    <div class="stat-value" style="color: #2ecc71; font-size: 2.5rem;">
+        @string.Format("{0:N0}", stats.TotalRevenue) VNĐ
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="admin-card">
+            <h3><i class="fas fa-tasks"></i> Quản lý nhanh</h3>
+            <div class="d-grid gap-2">
+                <a href="@Url.Action("Users", "Admin")" class="btn btn-primary">
+                    <i class="fas fa-users"></i> Quản lý Người dùng
+                </a>
+                <a href="@Url.Action("Orders", "Admin")" class="btn btn-success">
+                    <i class="fas fa-shopping-cart"></i> Quản lý Đơn hàng
+                </a>
+                <a href="@Url.Action("Products", "Admin")" class="btn btn-info">
+                    <i class="fas fa-box"></i> Quản lý Sản phẩm
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="admin-card">
+            <h3><i class="fas fa-info-circle"></i> Thông tin hệ thống</h3>
+            <p><strong>Chào mừng,</strong> @Context.Session.GetString("FullName")!</p>
+            <p><strong>Email:</strong> @Context.Session.GetString("Email")</p>
+            <p><strong>Quyền:</strong> <span class="badge bg-danger">@Context.Session.GetString("Role")</span></p>
+            <p class="text-muted mt-3">
+                <small>Hệ thống quản lý cửa hàng phụ kiện thời trang</small>
+            </p>
+        </div>
+    </div>
+</div>
+

@@ -6,34 +6,371 @@
 }
 @section Styles {
     <link rel="stylesheet" href="~/Home/style-register.css" />
-}
-<div class="row justify-content-md-center">
-    <div class="col-md-4 user-wrapper">
-        <div class="register-tabs">
-            @Html.ActionLink("ĐĂNG NHẬP", "Login", "Home", null, new { @class = "active" })
-            @Html.ActionLink("ĐĂNG KÝ", "Register", "Home", null, new {  })
-        </div>
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title">Login</div>
-            </div>
-            <div class="card-body">
-                @using (Html.BeginForm("Login", "Home", FormMethod.Post))
-                {
-                    @Html.AntiForgeryToken()
-                    <div class="form-group">
-                        @Html.LabelFor(m => m.email)
-                        @Html.TextBoxFor(m => m.email, "", new { @class = "form-control", @placeholder = "Email" })
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" />
+    <style>
+        .login-container {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
 
-                    </div>
-                    <div class="form-group">
-                        @Html.LabelFor(m => m.password)
-                        @Html.PasswordFor(m => m.password, new { @class = "form-control", @placeholder = "Password" })
-                    </div>
-                    <div class="form-group">
-                        <input type="submit" name="submit" class="btn" value="Login" />
-                    </div>
-                }
+        .login-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffb3c1 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .login-header h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .login-header p {
+            margin: 8px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .login-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .login-tabs a {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .login-tabs a.active {
+            color: #ff6b9d;
+            border-bottom-color: #ff6b9d;
+            background: #fff;
+        }
+
+        .login-tabs a:hover {
+            color: #ff6b9d;
+            background: #fff5f7;
+        }
+
+        .login-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: #999;
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #ff6b9d;
+        }
+
+        .remember-me span {
+            color: #666;
+            font-size: 14px;
+            user-select: none;
+        }
+
+        .forgot-password-link {
+            color: #ff6b9d;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password-link:hover {
+            color: #ff4d7a;
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffb3c1 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .divider span {
+            padding: 0 15px;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-social {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #fff;
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-social:hover {
+            border-color: #ff6b9d;
+            background: #fff5f7;
+            color: #ff6b9d;
+        }
+
+        .btn-social.google {
+            color: #db4437;
+        }
+
+        .btn-social.google:hover {
+            border-color: #db4437;
+            background: #fff5f5;
+        }
+
+        .btn-social.facebook {
+            color: #4267B2;
+        }
+
+        .btn-social.facebook:hover {
+            border-color: #4267B2;
+            background: #f0f4ff;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-danger {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .alert-success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #ff6b9d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        @@media (max-width: 768px) {
+            .login-container {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+
+            .login-body {
+                padding: 20px;
+            }
+
+            .login-options {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+}
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h2><i class="ri-user-line"></i> Đăng nhập</h2>
+            <p>Chào mừng bạn trở lại!</p>
+        </div>
+
+        <div class="login-tabs">
+            @Html.ActionLink("ĐĂNG NHẬP", "Login", "Home", null, new { @class = "active" })
+            @Html.ActionLink("ĐĂNG KÝ", "Register", "Home", null, new { })
+        </div>
+
+        <div class="login-body">
+                    @if (ViewBag.error != null)
+                    {
+                        <div class="alert alert-danger">
+                    <i class="ri-error-warning-line"></i> @ViewBag.error
+                </div>
+            }
+
+            @if (ViewBag.Success != null)
+            {
+                <div class="alert alert-success">
+                    <i class="ri-checkbox-circle-line"></i> @ViewBag.Success
+                        </div>
+                    }
+
+            @using (Html.BeginForm("Login", "Home", FormMethod.Post, new { @class = "login-form" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="ri-mail-line"></i> Email
+                    </label>
+                    @Html.TextBoxFor(m => m.email, new { @class = "form-control", @placeholder = "Nhập email của bạn", @type = "email", @required = "required" })
+                    @Html.ValidationMessageFor(m => m.email, "", new { @class = "text-danger", @style = "font-size: 12px; color: #c33;" })
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="ri-lock-password-line"></i> Mật khẩu
+                    </label>
+                    @Html.PasswordFor(m => m.password, new { @class = "form-control", @placeholder = "Nhập mật khẩu", @required = "required" })
+                    @Html.ValidationMessageFor(m => m.password, "", new { @class = "text-danger", @style = "font-size: 12px; color: #c33;" })
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="rememberMe" value="true" />
+                        <span>Ghi nhớ đăng nhập</span>
+                    </label>
+                    <a href="@Url.Action("ForgotPassword", "Home")" class="forgot-password-link">
+                        <i class="ri-question-line"></i> Quên mật khẩu?
+                    </a>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="ri-login-box-line"></i> Đăng nhập
+                </button>
+            }
+
+            <div class="divider">
+                <span>Hoặc đăng nhập bằng</span>
+            </div>
+
+            <div class="social-login">
+                <a href="#" class="btn-social google" title="Đăng nhập bằng Google">
+                    <i class="ri-google-fill"></i>
+                    <span>Google</span>
+                </a>
+                <a href="#" class="btn-social facebook" title="Đăng nhập bằng Facebook">
+                    <i class="ri-facebook-fill"></i>
+                    <span>Facebook</span>
+                </a>
+            </div>
+
+            <div class="register-link">
+                Chưa có tài khoản? @Html.ActionLink("Đăng ký ngay", "Register", "Home")
             </div>
         </div>
     </div>

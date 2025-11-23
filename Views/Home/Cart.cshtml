@@ -1,0 +1,352 @@
+@model List<SportsStore.Models.CartItem>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="cart-container">
+    <div class="breadcrumb-nav">
+        <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+        <span>/</span>
+        <span>Giỏ hàng</span>
+    </div>
+
+    <h1 class="cart-title">Giỏ hàng của bạn</h1>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="cart-empty">
+            <i class="fas fa-shopping-cart" style="font-size: 64px; color: #ccc; margin-bottom: 20px;"></i>
+            <p>Giỏ hàng của bạn đang trống</p>
+            <a href="@Url.Action("Index", "Home")" class="btn-continue-shopping">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="cart-content">
+            <div class="cart-items">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Số lượng</th>
+                            <th>Tổng</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="cart-item-row" data-product-id="@item.ProductID">
+                                <td class="cart-item-info">
+                                    <a href="@Url.Action("ProductDetail", "Home", new { id = item.ProductID })">
+                                        <img src="@item.ImageUrl" alt="@item.Name" class="cart-item-image" />
+                                    </a>
+                                    <div class="cart-item-details">
+                                        <a href="@Url.Action("ProductDetail", "Home", new { id = item.ProductID })" class="cart-item-name">
+                                            @item.SKU @item.Name
+                                        </a>
+                                    </div>
+                                </td>
+                                <td class="cart-item-price">@String.Format("{0:N0}đ", item.Price)</td>
+                                <td class="cart-item-quantity">
+                                    <div class="quantity-controls">
+                                        <button type="button" class="quantity-btn decrease" data-product-id="@item.ProductID">-</button>
+                                        <input type="number" class="quantity-input" value="@item.Quantity" min="1" data-product-id="@item.ProductID" />
+                                        <button type="button" class="quantity-btn increase" data-product-id="@item.ProductID">+</button>
+                                    </div>
+                                </td>
+                                <td class="cart-item-subtotal">@String.Format("{0:N0}đ", item.SubTotal)</td>
+                                <td class="cart-item-remove">
+                                    <button type="button" class="btn-remove" data-product-id="@item.ProductID">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cart-summary">
+                <div class="cart-summary-content">
+                    <h2>Tổng kết đơn hàng</h2>
+                    <div class="summary-row">
+                        <span>Tạm tính:</span>
+                        <span id="cartSubtotal">@String.Format("{0:N0}đ", ViewBag.CartTotal)</span>
+                    </div>
+                    
+                    <!-- Mã giảm giá -->
+                    <div class="discount-section">
+                        <div class="discount-input-group">
+                            <input type="text" id="discountCodeInput" placeholder="Nhập mã giảm giá" class="discount-input">
+                            <button type="button" id="applyDiscountBtn" class="btn-apply-discount">Áp dụng</button>
+                        </div>
+                        <div id="discountResult" class="discount-result" style="display: none;">
+                            <div class="summary-row discount-applied">
+                                <span>Mã giảm giá (<span id="appliedDiscountCode"></span>):</span>
+                                <span>
+                                    -<span id="discountAmount">0</span>đ
+                                    <button type="button" id="removeDiscountBtn" class="btn-remove-discount">×</button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Phí vận chuyển:</span>
+                        <span>Miễn phí</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Tổng cộng:</span>
+                        <span id="cartTotal">@String.Format("{0:N0}đ", ViewBag.CartTotal)</span>
+                    </div>
+                    <a href="@Url.Action("Checkout", "Home")" class="btn-checkout">Thanh toán</a>
+                    <a href="@Url.Action("Index", "Home")" class="btn-continue-shopping">Tiếp tục mua sắm</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cập nhật số lượng
+            document.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product-id');
+                    const input = document.querySelector(`.quantity-input[data-product-id="${productId}"]`);
+                    let quantity = parseInt(input.value);
+
+                    if (this.classList.contains('decrease')) {
+                        if (quantity > 1) {
+                            quantity--;
+                        } else {
+                            return; // Không cho giảm xuống dưới 1
+                        }
+                    } else if (this.classList.contains('increase')) {
+                        quantity++;
+                    }
+
+                    updateCart(productId, quantity);
+                });
+            });
+
+            // Cập nhật khi thay đổi input
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('change', function() {
+                    const productId = this.getAttribute('data-product-id');
+                    let quantity = parseInt(this.value);
+                    if (quantity < 1) quantity = 1;
+                    updateCart(productId, quantity);
+                });
+            });
+
+            // Xóa sản phẩm
+            document.querySelectorAll('.btn-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (confirm('Bạn có chắc muốn xóa sản phẩm này?')) {
+                        const productId = this.getAttribute('data-product-id');
+                        removeFromCart(productId);
+                    }
+                });
+            });
+
+            function updateCart(productId, quantity) {
+                fetch('@Url.Action("UpdateCart", "Home")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `productId=${productId}&quantity=${quantity}`
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        if (data.removed) {
+                            // Xóa hàng khỏi bảng
+                            const row = document.querySelector(`.cart-item-row[data-product-id="${productId}"]`);
+                            if (row) {
+                                row.remove();
+                                // Kiểm tra nếu giỏ hàng trống
+                                if (document.querySelectorAll('.cart-item-row').length === 0) {
+                                    location.reload();
+                                }
+                            }
+                        } else {
+                            // Cập nhật số lượng và tổng
+                            const input = document.querySelector(`.quantity-input[data-product-id="${productId}"]`);
+                            const row = document.querySelector(`.cart-item-row[data-product-id="${productId}"]`);
+                            if (input) input.value = data.quantity;
+                            if (row) {
+                                const subtotalCell = row.querySelector('.cart-item-subtotal');
+                                if (subtotalCell) {
+                                    subtotalCell.textContent = formatCurrency(data.subTotal);
+                                }
+                            }
+                        }
+                        
+                        // Cập nhật tổng tiền
+                        document.getElementById('cartSubtotal').textContent = formatCurrency(data.cartTotal);
+                        document.getElementById('cartTotal').textContent = formatCurrency(data.cartTotal);
+
+                        // Cập nhật số lượng trong header
+                        const cartBadge = document.querySelector('.cart-badge');
+                        if (cartBadge) {
+                            cartBadge.textContent = data.cartCount;
+                            if (data.cartCount === 0) {
+                                cartBadge.style.display = 'none';
+                            }
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Có lỗi xảy ra khi cập nhật giỏ hàng');
+                });
+            }
+
+            function removeFromCart(productId) {
+                fetch('@Url.Action("RemoveFromCart", "Home")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `productId=${productId}`
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const row = document.querySelector(`.cart-item-row[data-product-id="${productId}"]`);
+                        if (row) {
+                            row.remove();
+                            // Kiểm tra nếu giỏ hàng trống
+                            if (document.querySelectorAll('.cart-item-row').length === 0) {
+                                location.reload();
+                            }
+                        }
+
+                        // Cập nhật tổng tiền
+                        document.getElementById('cartSubtotal').textContent = formatCurrency(data.cartTotal);
+                        document.getElementById('cartTotal').textContent = formatCurrency(data.cartTotal);
+
+                        // Cập nhật số lượng trong header
+                        const cartBadge = document.querySelector('.cart-badge');
+                        if (cartBadge) {
+                            cartBadge.textContent = data.cartCount;
+                            if (data.cartCount === 0) {
+                                cartBadge.style.display = 'none';
+                            }
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Có lỗi xảy ra khi xóa sản phẩm');
+                });
+            }
+
+            function formatCurrency(amount) {
+                return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
+            }
+
+            // Xử lý mã giảm giá
+            const applyDiscountBtn = document.getElementById('applyDiscountBtn');
+            const discountCodeInput = document.getElementById('discountCodeInput');
+            const discountResult = document.getElementById('discountResult');
+            const removeDiscountBtn = document.getElementById('removeDiscountBtn');
+
+            if (applyDiscountBtn) {
+                applyDiscountBtn.addEventListener('click', function() {
+                    const discountCode = discountCodeInput.value.trim();
+                    if (!discountCode) {
+                        alert('Vui lòng nhập mã giảm giá');
+                        return;
+                    }
+
+                    fetch('@Url.Action("ApplyDiscountCode", "Home")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: `discountCode=${encodeURIComponent(discountCode)}`
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Hiển thị mã giảm giá đã áp dụng
+                            document.getElementById('appliedDiscountCode').textContent = data.discountCode;
+                            document.getElementById('discountAmount').textContent = new Intl.NumberFormat('vi-VN').format(data.discountAmount);
+                            document.getElementById('cartTotal').textContent = formatCurrency(data.finalTotal);
+                            
+                            discountResult.style.display = 'block';
+                            discountCodeInput.value = '';
+                            
+                            alert(data.message);
+                        } else {
+                            alert(data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Có lỗi xảy ra khi áp dụng mã giảm giá');
+                    });
+                });
+            }
+
+            if (removeDiscountBtn) {
+                removeDiscountBtn.addEventListener('click', function() {
+                    fetch('@Url.Action("RemoveDiscountCode", "Home")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            discountResult.style.display = 'none';
+                            document.getElementById('cartTotal').textContent = formatCurrency(data.finalTotal);
+                            alert(data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+                });
+            }
+
+            // Load giỏ hàng đã lưu khi vào trang
+            loadSavedCart();
+
+            // Lưu giỏ hàng khi thoát trang
+            window.addEventListener('beforeunload', function() {
+                saveCartOnExit();
+            });
+
+            function loadSavedCart() {
+                fetch('@Url.Action("LoadSavedCart", "Home")')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.discountCode) {
+                        // Hiển thị mã giảm giá đã lưu
+                        document.getElementById('appliedDiscountCode').textContent = data.discountCode;
+                        document.getElementById('discountAmount').textContent = new Intl.NumberFormat('vi-VN').format(data.discountAmount);
+                        document.getElementById('cartTotal').textContent = formatCurrency(data.finalTotal);
+                        discountResult.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading saved cart:', error);
+                });
+            }
+
+            function saveCartOnExit() {
+                navigator.sendBeacon('@Url.Action("SaveCartOnExit", "Home")', new FormData());
+            }
+        });
+    </script>
+}
+

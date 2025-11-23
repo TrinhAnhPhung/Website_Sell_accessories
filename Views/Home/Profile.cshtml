@@ -1,0 +1,402 @@
+@model SportsStore.Models.Users
+@{
+    ViewBag.Title = "Hồ sơ của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="profile-container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+        <span>></span>
+        <a href="@Url.Action("Profile", "Home")">Thông tin tài khoản</a>
+        <span>></span>
+        <span>Hồ sơ</span>
+    </div>
+
+    <div class="profile-content">
+        <!-- Sidebar -->
+        <div class="profile-sidebar">
+            <div class="user-avatar">
+                <div class="avatar-circle" id="avatarDisplay">
+                    @if (!string.IsNullOrEmpty(Model.AvatarUrl))
+                    {
+                        <img src="@Model.AvatarUrl" alt="Avatar" class="avatar-image" />
+                    }
+                    else
+                    {
+                        <span>@(string.IsNullOrEmpty(Model.FirstName) ? "U" : Model.FirstName.Substring(0, 1).ToUpper())</span>
+                    }
+                </div>
+                <p class="avatar-text">@Model.FullName()</p>
+                
+                <!-- Avatar upload section -->
+                <div class="avatar-upload-section">
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;" />
+                    <button type="button" class="btn-change-avatar" onclick="document.getElementById('avatarInput').click()">
+                        <i class="ri-camera-line"></i> Đổi ảnh
+                    </button>
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <span class="progress-text">Đang tải lên...</span>
+                    </div>
+                </div>
+            </div>
+            <h3 class="user-name">@Model.FullName()</h3>
+            <nav class="profile-nav">
+                <a href="@Url.Action("Profile", "Home")" class="nav-item active">
+                    Thông tin tài khoản
+                </a>
+                <a href="@Url.Action("ChangePassword", "Home")" class="nav-item">
+                    Đổi mật khẩu
+                </a>
+                <a href="@Url.Action("OrderHistory", "Home")" class="nav-item">
+                    Lịch sử đơn hàng
+                </a>
+                <a href="@Url.Action("Favorites", "Home")" class="nav-item">
+                    Sản phẩm yêu thích
+                </a>
+                <a href="@Url.Action("Logout", "Home")" class="nav-item">
+                    Đăng xuất
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="profile-main">
+            <div class="profile-form-container">
+                <h2 class="profile-title">HỒ SƠ CỦA TÔI</h2>
+                <p class="profile-subtitle">Quản lý thông tin hồ sơ để bảo mật tài khoản</p>
+
+                @if (ViewBag.Success != null)
+                {
+                    <div class="alert alert-success">
+                        @ViewBag.Success
+                    </div>
+                }
+
+                @using (Html.BeginForm("Profile", "Home", FormMethod.Post, new { @class = "profile-form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.idUser)
+                    @Html.HiddenFor(m => m.email)
+                    @Html.HiddenFor(m => m.password)
+
+                    <div class="form-group">
+                        <label class="form-label">Họ tên <span class="required">*</span></label>
+                        <div class="form-input-wrapper">
+                            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-input", placeholder = "Họ" })
+                            @Html.TextBoxFor(m => m.LastName, new { @class = "form-input", placeholder = "Tên" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+                        @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Ngày sinh <span class="required">*</span></label>
+                        <div class="form-input-wrapper date-input-wrapper">
+                            @Html.TextBoxFor(m => m.DateOfBirth, "{0:dd/MM/yyyy}", new { @class = "form-input", placeholder = "dd/mm/yyyy", type = "date" })
+                            <i class="ri-calendar-line date-icon"></i>
+                        </div>
+                        @Html.ValidationMessageFor(m => m.DateOfBirth, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Điện thoại <span class="required">*</span></label>
+                        <div class="form-input-wrapper">
+                            @Html.TextBoxFor(m => m.Phone, new { @class = "form-input", placeholder = "Điện thoại" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <div class="form-input-wrapper">
+                            @Html.TextBoxFor(m => m.email, new { @class = "form-input", @readonly = "readonly", disabled = "disabled" })
+                        </div>
+                        <small class="form-help">Email không thể thay đổi</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tỉnh/Thành phố <span class="required">*</span></label>
+                        <div class="form-input-wrapper select-wrapper">
+                            @{
+                                var provinceList = new SelectList(new[] { 
+                                    "", "Hà Nội", "Hồ Chí Minh", "Đà Nẵng", "Hải Phòng", 
+                                    "Cần Thơ", "An Giang", "Bà Rịa - Vũng Tàu", "Bắc Giang", 
+                                    "Bắc Kạn", "Bạc Liêu", "Bắc Ninh", "Bến Tre", "Bình Định", 
+                                    "Bình Dương", "Bình Phước", "Bình Thuận", "Cà Mau", 
+                                    "Cao Bằng", "Đắk Lắk", "Đắk Nông", "Điện Biên", "Đồng Nai", 
+                                    "Đồng Tháp", "Gia Lai", "Hà Giang", "Hà Nam", "Hà Tĩnh", 
+                                    "Hải Dương", "Hậu Giang", "Hòa Bình", "Hưng Yên", "Khánh Hòa", 
+                                    "Kiên Giang", "Kon Tum", "Lai Châu", "Lâm Đồng", "Lạng Sơn", 
+                                    "Lào Cai", "Long An", "Nam Định", "Nghệ An", "Ninh Bình", 
+                                    "Ninh Thuận", "Phú Thọ", "Phú Yên", "Quảng Bình", "Quảng Nam", 
+                                    "Quảng Ngãi", "Quảng Ninh", "Quảng Trị", "Sóc Trăng", "Sơn La", 
+                                    "Tây Ninh", "Thái Bình", "Thái Nguyên", "Thanh Hóa", "Thừa Thiên Huế", 
+                                    "Tiền Giang", "Trà Vinh", "Tuyên Quang", "Vĩnh Long", "Vĩnh Phúc", 
+                                    "Yên Bái" 
+                                }, Model.Province);
+                            }
+                            @Html.DropDownListFor(m => m.Province, provinceList, new { @class = "form-input form-select" })
+                            <i class="ri-arrow-down-s-line select-icon"></i>
+                        </div>
+                        @Html.ValidationMessageFor(m => m.Province, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Quận/Huyện <span class="required">*</span></label>
+                        <div class="form-input-wrapper select-wrapper">
+                            @Html.TextBoxFor(m => m.District, new { @class = "form-input form-select", placeholder = "Quận/ Huyện *" })
+                            <i class="ri-arrow-down-s-line select-icon"></i>
+                        </div>
+                        @Html.ValidationMessageFor(m => m.District, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Địa chỉ chi tiết <span class="required">*</span></label>
+                        <div class="form-input-wrapper">
+                            @Html.TextAreaFor(m => m.Address, new { @class = "form-input", placeholder = "Địa chỉ chi tiết", rows = "3" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-update">Cập nhật</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Format date input
+        document.addEventListener('DOMContentLoaded', function() {
+            var dateInput = document.querySelector('input[type="date"]');
+            if (dateInput && dateInput.value) {
+                // Date input sẽ tự động format
+            }
+        });
+
+        // Avatar upload functionality
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    alert('Vui lòng chọn file ảnh hợp lệ!');
+                    return;
+                }
+
+                // Validate file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Kích thước file không được vượt quá 5MB!');
+                    return;
+                }
+
+                // Show upload progress
+                document.getElementById('uploadProgress').style.display = 'block';
+                
+                // Create FormData for upload
+                const formData = new FormData();
+                formData.append('avatarFile', file);
+                
+                // Add anti-forgery token
+                const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                formData.append('__RequestVerificationToken', token);
+
+                // Upload file
+                fetch('@Url.Action("UploadAvatar", "Home")', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('uploadProgress').style.display = 'none';
+                    
+                    if (data.success) {
+                        // Update avatar display
+                        const avatarDisplay = document.getElementById('avatarDisplay');
+                        avatarDisplay.innerHTML = `<img src="${data.avatarUrl}" alt="Avatar" class="avatar-image" />`;
+                        
+                        // Show success message
+                        showMessage('Cập nhật ảnh đại diện thành công!', 'success');
+                    } else {
+                        showMessage(data.message || 'Có lỗi xảy ra khi tải ảnh!', 'error');
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('uploadProgress').style.display = 'none';
+                    showMessage('Có lỗi xảy ra khi tải ảnh!', 'error');
+                    console.error('Error:', error);
+                });
+            }
+        });
+
+        // Show message function
+        function showMessage(message, type) {
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `alert alert-${type === 'success' ? 'success' : 'danger'} avatar-message`;
+            messageDiv.innerHTML = `
+                <i class="ri-${type === 'success' ? 'check-circle' : 'error-warning'}-line"></i>
+                <span>${message}</span>
+            `;
+            
+            // Insert message
+            const container = document.querySelector('.profile-form-container');
+            const title = container.querySelector('.profile-title');
+            container.insertBefore(messageDiv, title.nextSibling);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 3000);
+        }
+    </script>
+
+    <style>
+        /* Avatar styles */
+        .avatar-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .avatar-circle:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .avatar-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .avatar-upload-section {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .btn-change-avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-change-avatar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .upload-progress {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+            animation: progressAnimation 1.5s ease-in-out infinite;
+        }
+
+        @@keyframes progressAnimation {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .avatar-message {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        @@keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .avatar-circle {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+            
+            .btn-change-avatar {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+}
+

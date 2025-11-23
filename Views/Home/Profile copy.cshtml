@@ -1,0 +1,151 @@
+@model SportsStore.Models.UserProfileViewModel
+
+@{
+    ViewBag.Title = "Hồ sơ của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="profile-container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+        <span>></span>
+        <a href="@Url.Action("Profile", "Home")">Thông tin tài khoản</a>
+    </div>
+
+    <div class="profile-content">
+        <!-- Sidebar -->
+        <div class="profile-sidebar">
+            <div class="user-avatar">
+                <div class="avatar-circle">
+                    <span>@Model.FullName</span>
+                </div>
+                <p class="avatar-text">@Model.FullName</p>
+            </div>
+            <h3 class="user-name">@Model.FullName</h3>
+            <nav class="profile-nav">
+                <a href="@Url.Action("Profile", "Home")" class="nav-item active">Thông tin tài khoản</a>
+                <a href="@Url.Action("ChangePassword", "Home")" class="nav-item">Đổi mật khẩu</a>
+                <a href="@Url.Action("OrderHistory", "Home")" class="nav-item">Lịch sử đơn hàng</a>
+                <a href="@Url.Action("Favorites", "Home")" class="nav-item">Sản phẩm yêu thích</a>
+                <a href="@Url.Action("Logout", "Home")" class="nav-item">Đăng xuất</a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="profile-main">
+            <div class="profile-form-container">
+                <h2 class="profile-title">HỒ SƠ CỦA TÔI</h2>
+                <p class="profile-subtitle">Quản lý thông tin hồ sơ để bảo mật tài khoản</p>
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success popup-message">
+                        @TempData["SuccessMessage"]
+                    </div>
+                }
+
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger popup-message">
+                        @TempData["ErrorMessage"]
+                    </div>
+                }
+
+                @using (Html.BeginForm("Profile", "Home", FormMethod.Post, new { @class = "profile-form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.idUser)
+                    @Html.HiddenFor(m => m.email) <!-- gửi email về server -->
+
+                    <div class="form-group">
+                        <label class="form-label">Họ tên <span class="required">*</span></label>
+                        <div class="form-input-wrapper">
+                            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-input", placeholder = "Họ" })
+                            @Html.TextBoxFor(m => m.LastName, new { @class = "form-input", placeholder = "Tên" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+                        @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Ngày sinh <span class="required">*</span></label>
+                        <div class="form-input-wrapper date-input-wrapper">
+                            @Html.TextBoxFor(m => m.DateOfBirth, "{0:yyyy-MM-dd}", new { @class = "form-input", type = "date" })
+                            <i class="ri-calendar-line date-icon"></i>
+                        </div>
+                        @Html.ValidationMessageFor(m => m.DateOfBirth, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Điện thoại <span class="required">*</span></label>
+                        <div class="form-input-wrapper">
+                            @Html.TextBoxFor(m => m.Phone, new { @class = "form-input", placeholder = "Điện thoại" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <div class="form-input-wrapper">
+                            @Html.TextBoxFor(m => m.email, new { @class = "form-input", @readonly = "readonly" })
+                        </div>
+                        <small class="form-help">Email không thể thay đổi</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tỉnh/Thành phố <span class="required">*</span></label>
+                        <div class="form-input-wrapper select-wrapper">
+                            @Html.DropDownListFor(m => m.Province, new SelectList(new[] {
+                                "", "Hà Nội", "Hồ Chí Minh", "Đà Nẵng", "Hải Phòng",
+                                "Cần Thơ", "An Giang", "Bà Rịa - Vũng Tàu", "Bắc Giang",
+                                "Bắc Kạn", "Bạc Liêu", "Bắc Ninh", "Bến Tre", "Bình Định",
+                                "Bình Dương", "Bình Phước", "Bình Thuận", "Cà Mau",
+                                "Cao Bằng", "Đắk Lắk", "Đắk Nông", "Điện Biên", "Đồng Nai",
+                                "Đồng Tháp", "Gia Lai", "Hà Giang", "Hà Nam", "Hà Tĩnh",
+                                "Hải Dương", "Hậu Giang", "Hòa Bình", "Hưng Yên", "Khánh Hòa",
+                                "Kiên Giang", "Kon Tum", "Lai Châu", "Lâm Đồng", "Lạng Sơn",
+                                "Lào Cai", "Long An", "Nam Định", "Nghệ An", "Ninh Bình",
+                                "Ninh Thuận", "Phú Thọ", "Phú Yên", "Quảng Bình", "Quảng Nam",
+                                "Quảng Ngãi", "Quảng Ninh", "Quảng Trị", "Sóc Trăng", "Sơn La",
+                                "Tây Ninh", "Thái Bình", "Thái Nguyên", "Thanh Hóa", "Thừa Thiên Huế",
+                                "Tiền Giang", "Trà Vinh", "Tuyên Quang", "Vĩnh Long", "Vĩnh Phúc",
+                                "Yên Bái"
+                            }, Model.Province), new { @class = "form-input form-select" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.Province, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Quận/Huyện <span class="required">*</span></label>
+                        <div class="form-input-wrapper">
+                            @Html.TextBoxFor(m => m.District, new { @class = "form-input", placeholder = "Quận/ Huyện *" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.District, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Địa chỉ chi tiết <span class="required">*</span></label>
+                        <div class="form-input-wrapper">
+                            @Html.TextAreaFor(m => m.Address, new { @class = "form-input", placeholder = "Địa chỉ chi tiết", rows = "3" })
+                        </div>
+                        @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-update">Cập nhật</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        setTimeout(() => {
+            const popup = document.querySelectorAll('.popup-message');
+            popup.forEach(p => p.style.display = 'none');
+        }, 4000);
+    </script>
+}

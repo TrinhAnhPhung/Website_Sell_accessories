@@ -1,0 +1,135 @@
+@model IEnumerable<SportsStore.Models.Product>
+@{
+    ViewBag.Title = "Gia dụng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .household-page { background: linear-gradient(135deg, #fff3e0 0%, #f3e5f5 100%); min-height: 100vh; padding: 2rem 0; }
+    .household-header { text-align: center; padding: 2.5rem 0; background: linear-gradient(135deg, #ff9800, #e91e63); color: white; margin-bottom: 2rem; border-radius: 0 0 25px 25px; position: relative; overflow: hidden; }
+    .household-header::before { content: "🏠"; position: absolute; top: -20px; left: 10%; font-size: 8rem; opacity: 0.1; animation: float 6s ease-in-out infinite; }
+    .household-header::after { content: "🍽️"; position: absolute; top: -10px; right: 15%; font-size: 6rem; opacity: 0.1; animation: float 8s ease-in-out infinite reverse; }
+    .household-card { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.1); transition: all 0.3s ease; position: relative; }
+    .household-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(255, 152, 0, 0.2); }
+    .household-btn { width: 100%; padding: 0.8rem; background: linear-gradient(135deg, #ff9800, #e91e63); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .household-btn::before { content: ""; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s ease; }
+    .household-btn:hover::before { left: 100%; }
+    
+    @@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+    @@keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
+    
+    .room-filter { background: rgba(255,255,255,0.9); border: 2px solid #ff9800; padding: 0.8rem 1.5rem; border-radius: 25px; margin: 0.5rem; text-decoration: none; font-weight: 600; transition: all 0.3s ease; display: inline-block; position: relative; }
+    .room-filter.active { background: linear-gradient(135deg, #ff9800, #e91e63); color: white; transform: translateY(-3px); }
+    .room-filter:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(255, 152, 0, 0.3); }
+</style>
+
+<div class="household-page">
+    <div class="household-header">
+        <h1>🏠 Gia Dụng</h1>
+        <p>Tiện ích cho ngôi nhà của bạn</p>
+    </div>
+    
+    <div class="container">
+        <!-- Intro Section -->
+        <div style="text-align: center; background: rgba(255,255,255,0.8); padding: 2rem; border-radius: 20px; margin-bottom: 2rem;">
+            <h3 style="color: #e65100; margin-bottom: 1rem;">🌟 Khám phá thế giới gia dụng tiện ích</h3>
+            <p style="color: #666; font-size: 1.1rem;">Từ phòng bếp đến phòng ngủ, chúng tôi có mọi thứ để làm cho ngôi nhà của bạn trở nên hoàn hảo</p>
+        </div>
+
+        <!-- Room Filter -->
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h4 style="color: #e65100; margin-bottom: 1rem;">Chọn theo phòng:</h4>
+            <a href="@Url.Action("GiaDung", "Home")" class="room-filter @(ViewBag.CurrentRoom == "all" ? "active" : "")">🏠 Tất cả</a>
+            @foreach (string room in ViewBag.Rooms as List<string>)
+            {
+                <a href="@Url.Action("GiaDung", "Home", new { room = room })" class="room-filter @(ViewBag.CurrentRoom == room ? "active" : "")">
+                    @switch(room.ToLower())
+                    {
+                        case "phòng bếp":
+                            @:🍳 @room
+                            break;
+                        case "phòng ngủ":
+                            @:🛏️ @room
+                            break;
+                        case "phòng khách":
+                            @:🛋️ @room
+                            break;
+                        case "phòng tắm":
+                            @:🚿 @room
+                            break;
+                        default:
+                            @:🏠 @room
+                            break;
+                    }
+                </a>
+            }
+        </div>
+
+        <!-- Products Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; padding: 0 1rem;">
+            @foreach (var product in Model)
+            {
+                <div class="household-card">
+                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/placeholder-household.jpg" : product.ImageUrl)" alt="@product.Name" style="width: 100%; height: 200px; object-fit: cover;">
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: #e65100; margin-bottom: 0.5rem; font-size: 1.2rem;">@product.Name</h3>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">@product.Description</p>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #c2185b; margin-bottom: 1rem;">@product.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</div>
+                        <button class="household-btn" onclick="addToCart(@product.ProductID)">
+                            🛒 Thêm vào giỏ hàng
+                        </button>
+                    </div>
+                    <!-- Decorative elements -->
+                    <div style="position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; background: #ffeb3b; border-radius: 50%; animation: sparkle 3s infinite;"></div>
+                    <div style="position: absolute; bottom: 80px; left: 15px; width: 6px; height: 6px; background: #4caf50; border-radius: 50%; animation: sparkle 4s infinite 1s;"></div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div style="text-align: center; padding: 3rem; background: rgba(255,255,255,0.8); border-radius: 20px; margin: 2rem auto;">
+                <h3 style="color: #e65100;">🔍 Không tìm thấy sản phẩm nào</h3>
+                <p style="color: #666;">Hãy thử chọn phòng khác hoặc quay lại trang tất cả sản phẩm</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+function addToCart(productId) {
+    fetch('@Url.Action("AddToCart", "Home")', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'productId=' + productId
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('🏠 ' + data.message);
+            // Update cart badge
+            const cartBadge = document.querySelector('.cart-badge');
+            if (cartBadge) {
+                cartBadge.textContent = data.cartCount;
+                cartBadge.style.display = data.cartCount > 0 ? 'flex' : 'none';
+            }
+        } else {
+            alert(data.message);
+        }
+    });
+}
+
+// Add floating animation to cards on scroll
+window.addEventListener('scroll', function() {
+    const cards = document.querySelectorAll('.household-card');
+    cards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        
+        if (isVisible) {
+            card.style.animationDelay = (index * 0.1) + 's';
+            card.style.animation = 'float 6s ease-in-out infinite';
+        }
+    });
+});
+</script>

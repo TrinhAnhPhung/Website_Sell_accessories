@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\anhph\\Downloads\\Website_Phu_Kien_Thoi_Trang-Phung - Copy\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj": {}
+    "D:\\Dự Án\\WebNC\\project_Sell_accesories\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj": {}
   },
   "projects": {
-    "C:\\Users\\anhph\\Downloads\\Website_Phu_Kien_Thoi_Trang-Phung - Copy\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj": {
+    "D:\\Dự Án\\WebNC\\project_Sell_accesories\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\anhph\\Downloads\\Website_Phu_Kien_Thoi_Trang-Phung - Copy\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj",
+        "projectUniqueName": "D:\\Dự Án\\WebNC\\project_Sell_accesories\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj",
         "projectName": "SportsStore",
-        "projectPath": "C:\\Users\\anhph\\Downloads\\Website_Phu_Kien_Thoi_Trang-Phung - Copy\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj",
-        "packagesPath": "C:\\Users\\anhph\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\anhph\\Downloads\\Website_Phu_Kien_Thoi_Trang-Phung - Copy\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\obj\\",
+        "projectPath": "D:\\Dự Án\\WebNC\\project_Sell_accesories\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\SportsStore.csproj",
+        "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
+        "outputPath": "D:\\Dự Án\\WebNC\\project_Sell_accesories\\Website_Phu_Kien_Thoi_Trang-Tuan\\SportsStore\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\anhph\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -50,6 +50,10 @@
         "net6.0": {
           "targetAlias": "net6.0",
           "dependencies": {
+            "CloudinaryDotNet": {
+              "target": "Package",
+              "version": "[1.27.8, )"
+            },
             "EntityFramework": {
               "target": "Package",
               "version": "[6.5.1, )"
@@ -90,7 +94,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306\\RuntimeIdentifierGraph.json"
         }
       }
     }

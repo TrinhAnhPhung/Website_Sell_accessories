@@ -1,0 +1,260 @@
+@model SportsStore.Models.Order
+@{
+    ViewData["Title"] = "Đặt hàng thành công - Moji Gift Store";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="order-success-container">
+    <div class="success-content">
+        <div class="success-animation">
+            <div class="checkmark-container">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+            <h1>Đặt hàng thành công!</h1>
+            <p class="success-message">Cảm ơn bạn đã mua sắm tại Moji Gift Store</p>
+        </div>
+
+        <div class="order-details">
+            <div class="order-info">
+                <h3><i class="fas fa-receipt"></i> Thông tin đơn hàng</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Mã đơn hàng:</span>
+                        <span class="value">MOJI-@Model.OrderID</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Ngày đặt:</span>
+                        <span class="value">@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Tổng tiền:</span>
+                        <span class="value total">@Model.TotalAmount.ToString("C", new System.Globalization.CultureInfo("vi-VN"))</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Trạng thái:</span>
+                        <span class="value status">@Model.Status</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="delivery-info">
+                <h3><i class="fas fa-map-marker-alt"></i> Thông tin giao hàng</h3>
+                <div class="delivery-details">
+                    <div class="recipient">
+                        <strong>@Model.CustomerName</strong>
+                        <span>@Model.Phone</span>
+                    </div>
+                    <div class="address">
+                        <i class="fas fa-location-arrow"></i>
+                        @Model.Address
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.Notes))
+                    {
+                        <div class="notes">
+                            <i class="fas fa-sticky-note"></i>
+                            <strong>Ghi chú:</strong> @Model.Notes
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="tracking-section">
+            <h3><i class="fas fa-truck"></i> Theo dõi đơn hàng</h3>
+            <div class="tracking-steps">
+                <div class="step active">
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Đặt hàng thành công</h4>
+                        <p>@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Thanh toán</h4>
+                        <p>Chờ xác nhận</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Đang chuẩn bị</h4>
+                        <p>Sẽ cập nhật sớm</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Đang vận chuyển</h4>
+                        <p>Sẽ cập nhật sớm</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="step-content">
+                        <h4>Đã giao hàng</h4>
+                        <p>Sẽ cập nhật sớm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification-setup">
+            <div class="notification-card">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>Nhận thông báo cập nhật đơn hàng</h4>
+                    <p>Chúng tôi sẽ gửi thông báo đến thiết bị của bạn khi có cập nhật về đơn hàng</p>
+                    <button class="btn-enable-notifications" onclick="enableNotifications()">
+                        <i class="fas fa-bell"></i>
+                        Bật thông báo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="next-steps">
+            <h3><i class="fas fa-info-circle"></i> Bước tiếp theo</h3>
+            <div class="steps-grid">
+                <div class="next-step">
+                    <div class="step-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4>Theo dõi đơn hàng</h4>
+                    <p>Kiểm tra trạng thái giao hàng mọi lúc</p>
+                    <a href="@Url.Action("ShippingStatus", new { orderId = Model.OrderID })" class="btn-step">
+                        Theo dõi ngay
+                    </a>
+                </div>
+                <div class="next-step">
+                    <div class="step-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h4>Thanh toán QR</h4>
+                    <p>Thanh toán bằng mã QR tiện lợi</p>
+                    <a href="@Url.Action("PayWithQr", new { orderId = Model.OrderID })" class="btn-step">
+                        Thanh toán ngay
+                    </a>
+                </div>
+                <div class="next-step">
+                    <div class="step-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h4>Tiếp tục mua sắm</h4>
+                    <p>Khám phá thêm sản phẩm hot</p>
+                    <a href="@Url.Action("AllProducts")" class="btn-step">
+                        Mua sắm ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="support-section">
+            <div class="support-card">
+                <h4><i class="fas fa-headset"></i> Cần hỗ trợ?</h4>
+                <p>Liên hệ với chúng tôi nếu bạn có bất kỳ câu hỏi nào về đơn hàng</p>
+                <div class="support-options">
+                    <a href="tel:1900123456" class="support-option">
+                        <i class="fas fa-phone"></i>
+                        <span>Hotline: 1900 123 456</span>
+                    </a>
+                    <a href="mailto:support@mojistore.com" class="support-option">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email: support@mojistore.com</span>
+                    </a>
+                </div>
+            </div>
+    </div>
+</div>
+
+<script>
+// Enable push notifications
+function enableNotifications() {
+    if ('Notification' in window) {
+        Notification.requestPermission().then(function(permission) {
+            if (permission === 'granted') {
+                // Show success message
+                document.querySelector('.btn-enable-notifications').innerHTML = 
+                    '<i class="fas fa-check"></i> Đã bật thông báo';
+                document.querySelector('.btn-enable-notifications').disabled = true;
+                
+                // Show demo notification
+                setTimeout(() => {
+                    new Notification('Moji Gift Store', {
+                        body: 'Bạn sẽ nhận được thông báo khi đơn hàng có cập nhật!',
+                        icon: '/favicon.ico',
+                        badge: '/favicon.ico'
+                    });
+                }, 1000);
+            } else {
+                alert('Vui lòng cho phép thông báo trong cài đặt trình duyệt để nhận cập nhật đơn hàng.');
+            }
+        });
+    } else {
+        alert('Trình duyệt của bạn không hỗ trợ thông báo.');
+    }
+}
+
+// Auto-prompt for notifications after 3 seconds
+setTimeout(() => {
+    if ('Notification' in window && Notification.permission === 'default') {
+        const notificationCard = document.querySelector('.notification-card');
+        if (notificationCard) {
+            notificationCard.style.animation = 'pulse 2s infinite';
+        }
+    }
+}, 3000);
+
+// Simple confetti effect
+function showConfetti() {
+    console.log('Confetti effect would be shown here');
+}
+
+// Show confetti on page load
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(showConfetti, 1000);
+});
+</script>
+                    <th>Sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var detail in Model.OrderDetails)
+                {
+                    <tr>
+                        <td>
+                            <div class="order-item-name">@detail.Product?.SKU @detail.Product?.Name</div>
+                        </td>
+                        <td>@detail.Quantity</td>
+                        <td>@String.Format("{0:N0}đ", detail.UnitPrice)</td>
+                        <td>@String.Format("{0:N0}đ", detail.SubTotal)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="success-actions">
+        <a href="@Url.Action("Index", "Home")" class="btn-continue-shopping">Tiếp tục mua sắm</a>
+    </div>
+</div>
+

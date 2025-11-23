@@ -1,0 +1,150 @@
+@model SportsStore.Models.Order
+@{
+    ViewData["Title"] = "Theo dõi đơn hàng - Moji Gift Store";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="tracking-container">
+    <div class="tracking-header">
+        <h1><i class="fas fa-truck"></i> Theo dõi đơn hàng</h1>
+        <div class="order-code">Mã đơn hàng: <strong>MOJI-@Model.OrderID</strong></div>
+    </div>
+
+    <div class="tracking-content">
+        <div class="order-summary-card">
+            <h3>Thông tin đơn hàng</h3>
+            <div class="order-info">
+                <div class="info-row">
+                    <span>Ngày đặt:</span>
+                    <span>@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+                <div class="info-row">
+                    <span>Người nhận:</span>
+                    <span>@Model.CustomerName</span>
+                </div>
+                <div class="info-row">
+                    <span>Địa chỉ:</span>
+                    <span>@Model.Address</span>
+                </div>
+                <div class="info-row">
+                    <span>Tổng tiền:</span>
+                    <span class="total">@String.Format("{0:N0}đ", Model.TotalAmount)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tracking-timeline">
+            <h3>Trạng thái đơn hàng</h3>
+            <div class="timeline">
+                <div class="timeline-item completed">
+                    <div class="timeline-marker">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Đặt hàng thành công</h4>
+                        <p>Đơn hàng đã được tạo</p>
+                        <time>@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</time>
+                    </div>
+                </div>
+                
+                <div class="timeline-item @(Model.Status != "Pending" ? "completed" : "current")">
+                    <div class="timeline-marker">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Xác nhận thanh toán</h4>
+                        <p>@(Model.Status == "Pending" ? "Đang chờ xác nhận thanh toán" : "Thanh toán đã được xác nhận")</p>
+                        <time>@(Model.Status != "Pending" ? DateTime.Now.ToString("dd/MM/yyyy HH:mm") : "")</time>
+                    </div>
+                </div>
+                
+                <div class="timeline-item @(Model.Status == "Processing" ? "current" : "pending")">
+                    <div class="timeline-marker">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Đang chuẩn bị hàng</h4>
+                        <p>Nhân viên đang chuẩn bị sản phẩm</p>
+                        <time></time>
+                    </div>
+                </div>
+                
+                <div class="timeline-item pending">
+                    <div class="timeline-marker">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Đang giao hàng</h4>
+                        <p>Đơn hàng đang được vận chuyển</p>
+                        <time></time>
+                    </div>
+                </div>
+                
+                <div class="timeline-item pending">
+                    <div class="timeline-marker">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Đã giao hàng</h4>
+                        <p>Đơn hàng đã được giao thành công</p>
+                        <time></time>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions-card">
+            <h3>Thao tác</h3>
+            <div class="action-buttons">
+                @if (Model.Status == "Pending")
+                {
+                    <a href="@Url.Action("PayWithQr", new { orderId = Model.OrderID })" class="action-btn primary">
+                        <i class="fas fa-qrcode"></i>
+                        Thanh toán ngay
+                    </a>
+                }
+                <a href="@Url.Action("OrderDetails", new { orderId = Model.OrderID })" class="action-btn secondary">
+                    <i class="fas fa-eye"></i>
+                    Xem chi tiết
+                </a>
+                <a href="tel:1900123456" class="action-btn secondary">
+                    <i class="fas fa-phone"></i>
+                    Liên hệ hỗ trợ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto refresh every 30 seconds
+let refreshInterval;
+
+function startAutoRefresh() {
+    refreshInterval = setInterval(() => {
+        location.reload();
+    }, 30000); // 30 seconds
+}
+
+// Start auto refresh when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    // Only auto-refresh if order is not completed
+    const currentStatus = '@Model.Status';
+    if (currentStatus !== 'Completed' && currentStatus !== 'Cancelled') {
+        startAutoRefresh();
+    }
+});
+
+// Stop auto refresh when page is not visible
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        clearInterval(refreshInterval);
+    } else {
+        // Restart when page becomes visible again
+        const currentStatus = '@Model.Status';
+        if (currentStatus !== 'Completed' && currentStatus !== 'Cancelled') {
+            startAutoRefresh();
+        }
+    }
+});
+</script>

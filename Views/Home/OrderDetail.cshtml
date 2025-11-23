@@ -1,0 +1,85 @@
+@model SportsStore.Models.Order
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string Badge(string status) {
+        status = (status ?? "").ToLower();
+        if (status.Contains("pending")) return "background:#fff3cd;color:#856404;border:1px solid #ffeeba;";
+        if (status.Contains("processing")) return "background:#e7f1ff;color:#084298;border:1px solid #b6d4fe;";
+        if (status.Contains("shipped")) return "background:#e2f7e2;color:#0f5132;border:1px solid #badbcc;";
+        if (status.Contains("delivered")) return "background:#e2f7e2;color:#0f5132;border:1px solid #badbcc;";
+        if (status.Contains("cancel")) return "background:#fde2e1;color:#842029;border:1px solid #f5c2c7;";
+        return "background:#f0f0f0;color:#333;border:1px solid #e0e0e0;";
+    }
+}
+
+<div class="container" style="max-width:1024px;margin:20px auto;">
+    <a href="@Url.Action("OrderHistory","Home")" style="text-decoration:none;">← Quay lại lịch sử đơn hàng</a>
+
+    <div style="margin-top:12px;">
+        <h2>Đơn hàng #@Model.OrderID</h2>
+        <div style="color:#666;font-size:13px;margin-bottom:8px;">
+            Ngày đặt: @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")
+        </div>
+        <span style="padding:6px 12px;border-radius:999px; font-size:12px; @(Badge(Model.Status))">
+            @Model.Status
+        </span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+        <div class="card" style="padding:16px;">
+            <h4>Thông tin nhận hàng</h4>
+            <div><strong>Họ tên:</strong> @Model.CustomerName</div>
+            <div><strong>Điện thoại:</strong> @Model.Phone</div>
+            <div><strong>Địa chỉ:</strong> @Model.Address</div>
+            @if (!string.IsNullOrWhiteSpace(Model.Notes))
+            {
+                <div><strong>Ghi chú:</strong> @Model.Notes</div>
+            }
+        </div>
+
+        <div class="card" style="padding:16px;">
+            <h4>Thanh toán</h4>
+            <div><strong>Tổng tiền:</strong> @String.Format("{0:N0}đ", Model.TotalAmount)</div>
+            <div><strong>Trạng thái:</strong> @Model.Status</div>
+        </div>
+    </div>
+
+    <div class="card" style="padding:16px;margin-top:16px;">
+        <h4>Sản phẩm</h4>
+        @if (Model.OrderDetails == null || !Model.OrderDetails.Any())
+        {
+            <div class="alert alert-info">Không có sản phẩm trong đơn.</div>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th style="width:120px;">SKU</th>
+                        <th style="width:90px;">SL</th>
+                        <th style="width:150px;">Đơn giá</th>
+                        <th style="width:150px;">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var d in Model.OrderDetails)
+                {
+                    <tr>
+                        <td>@d?.Product?.Name</td>
+                        <td>@d?.Product?.SKU</td>
+                        <td>@d.Quantity</td>
+                        <td>@String.Format("{0:N0}đ", d.UnitPrice)</td>
+                        <td>@String.Format("{0:N0}đ", d.SubTotal)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    <div style="margin-top:16px;">
+        <a class="btn btn-primary" href="@Url.Action("Products","Home")">Tiếp tục mua sắm</a>
+    </div>
+</div>

@@ -1,34 +1,120 @@
-﻿@{
-    ViewBag.Title = "Index";
+﻿@model IEnumerable<SportsStore.Models.ViewModels.ProductItemViewModel>
+@{
+    ViewBag.Title = "Trang chủ";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<div class="row justify-content-md-start">
-    <div class="col-md-4">
-        <div class="card-body">
-            @*
-        Đầu tiên, chúng ta lấy các giá trị từ Session ra các biến.
-        Việc này giúp code sạch sẽ và dễ kiểm tra hơn.
-            *@
-            @{
-                var fullName = Context.Session.GetString("FullName");
-                var email = Context.Session.GetString("Email");
-            }
 
-            @* Kiểm tra xem biến fullName có giá trị hay không.
-        Nếu có, tức là người dùng đã đăng nhập.
-            *@
-            @if (!string.IsNullOrEmpty(fullName))
+<!-- Main Slider và các phần khác giữ nguyên -->
+<div class="ads-container">
+    <!-- ... Slider và quảng cáo phụ ... -->
+</div>
+
+<!-- New Themes Section -->
+<div class="new-themes-section">
+    <div class="theme-products-section" id="themeProducts">
+        <div class="newproduct_title">
+            <h1>Sản phẩm mới</h1>
+        </div>
+        <div class="New_product">
+            @if (Model != null && Model.Any())
             {
-                <p>Name: @fullName</p>
-                <p>Email: @email</p>
-                <a href="@Url.Action("Logout", "Home")" class="btn btn-warning">Logout</a>
-            }
-            else
-            {
-                @* Nếu không có session, bạn có thể hiển thị một thông báo khác *@
-                <p>Please log in to see your information.</p>
+                @foreach (var p in Model.Take(8))
+                {
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <a href="@Url.Action("ProductDetail", "Home", new { id = p.ProductID })">
+                                <img src="@p.ImageUrl" alt="@p.Name" class="product-image" />
+                                <div class="product-overlay">
+                                    <div class="product-actions">
+                                        <!-- Icon trái tim với data-product-id -->
+                                        <span class="icon-heart @(p.IsFavorite ? "favorited" : "")" data-product-id="@p.ProductID" title="Yêu thích">
+                                            <i class="@(p.IsFavorite ? "fas fa-heart" : "far fa-heart")"></i>
+                                        </span>
+                                        <!-- Icon giỏ hàng với data-product-id -->
+                                        <span class="icon-cart" data-product-id="@p.ProductID" title="Thêm vào giỏ hàng">
+                                            <i class="fas fa-shopping-bag"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">@p.SKU @p.Name</h3>
+                            <span class="product-price">@String.Format("{0:N0}đ", p.Price)</span>
+                        </div>
+                    </div>
+                }
             }
         </div>
-
     </div>
+    
+    <!-- ... Các phần còn lại của trang chủ ... -->
 </div>
+
+
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // --- XỬ LÝ CHỨC NĂNG YÊU THÍCH ---
+            document.querySelectorAll(".icon-heart").forEach(btn => {
+                btn.addEventListener("click", function (e) {
+                    e.preventDefault(); // Ngăn chuyển trang khi click
+                    e.stopPropagation(); // Ngăn sự kiện nổi bọt lên thẻ <a> cha
+                    
+                    const productId = this.getAttribute("data-product-id");
+                    fetch('@Url.Action("ToggleFavorite", "Home")', {
+                        method: "POST",
+                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                        body: `productId=${productId}`
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            const icon = this.querySelector("i");
+                            let toast;
+                            if (data.isFavorite) {
+                                icon.classList.replace("far", "fas");
+                                this.classList.add("favorited");
+                                toast = new bootstrap.Toast(document.getElementById('addToFavoritesToast'));
+                            } else {
+                                icon.classList.replace("fas", "far");
+                                this.classList.remove("favorited");
+                                toast = new bootstrap.Toast(document.getElementById('removeFromFavoritesToast'));
+                            }
+                            toast.show();
+                        } else {
+                            alert(data.message || "Đã xảy ra lỗi. Vui lòng thử lại.");
+                        }
+                    });
+                });
+            });
+
+            // --- XỬ LÝ CHỨC NĂNG THÊM VÀO GIỎ HÀNG ---
+            document.querySelectorAll(".icon-cart").forEach(btn => {
+                btn.addEventListener("click", function (e) {
+                    e.preventDefault(); // Ngăn chuyển trang
+                    e.stopPropagation(); // Ngăn sự kiện nổi bọt
+                    
+                    const productId = this.getAttribute("data-product-id");
+                    fetch('@Url.Action("AddToCart", "Home")', {
+                        method: "POST",
+                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                        body: `productId=${productId}`
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Hiển thị thông báo toast
+                            var toast = new bootstrap.Toast(document.getElementById('addToCartToast'));
+                            toast.show();
+                            // Tùy chọn: Cập nhật số lượng sản phẩm trên icon giỏ hàng ở header
+                        } else {
+                            alert(data.message || "Không thể thêm sản phẩm vào giỏ hàng.");
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+}

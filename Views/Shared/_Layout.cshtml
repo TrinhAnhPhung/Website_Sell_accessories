@@ -1,12 +1,16 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
     @*Remix icon*@
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Home/Moji/newproducts.css">
     <link rel="stylesheet" href="~/Home/slider.css">
     <script src="~/Home/script/slider.js"></script>
+    <script src="~/Home/script/site.js"></script>
     <meta name="viewport" content="width=device-width" />
     <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
     <title>@(ViewBag.Title ?? $"{ViewContext.RouteData.Values["controller"]} - My Website")</title>
     @RenderSection("Styles", required: false)
 </head>
@@ -22,35 +26,121 @@
     <header class="header">
         <div class="header-content">
             <div class="logo">
-                <a href="/Home/ads">
+                <a href="@Url.Action("Index", "Home")">
                     <img src="~/Home/images/moji.png" alt="Moji" />
                 </a>
             </div>
 
             <div class="search-and-nav-container">
-                <div class="search-container">
-                    <input type="text" class="search-box" placeholder="Tìm kiếm sản phẩm" />
-                    <button class="search-button"><i class="ri-search-line"></i></button>
-                </div>
+                <form method="get" action="@Url.Action("Products", "Home")" class="search-container search-form-header">
+    <input type="text" name="search" class="search-box" placeholder="Tìm kiếm sản phẩm" />
+    <button type="submit" class="search-button"><i class="ri-search-line"></i></button>
+</form>
 
                 <nav class="main-nav">
-                    <a href="#">Hoa</a>
-                    <a href="#">Quà tặng 20/10</a>
-                    <a href="#">Gấu bông</a>
-                    <a href="#">Scrunchies</a>
-                    <a href="#">Ly cốc sứ</a>
-                    <a href="#">Nến thơm</a>
-                    <a href="#">Tomato</a>
+                    <div class="main-nav-item">
+                        <a href="@Url.Action("Products", "Home")">TẤT CẢ <i class="ri-layout-grid-2-fill"></i></a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-content">
+                                <div class="dropdown-column">
+                                    <a href="@Url.Action("Products", "Home")">Tất cả sản phẩm</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Hot Sale" })">Hot Sale <span class="hot-badge">HOT</span></a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Mới nhất" })">Sản phẩm mới</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Bán chạy" })">Bán chạy nhất</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-nav-item">
+                        <a href="@Url.Action("Ads", "Home", new { category = "Hot Sale" })">HOT SALE ⚡</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-content">
+                                <div class="dropdown-column">
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Hot Sale" })">Tất cả Hot Sale</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Hot Sale" })">Giảm 50%+ <span class="hot-badge">HOT</span></a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Hot Sale" })">Giảm 30-50%</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Hot Sale" })">Flash Sale</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-nav-item">
+                        <a href="@Url.Action("QuaTang", "Home")">Quà tặng 🎁</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-content">
+                                <div class="dropdown-column">
+                                    <a href="@Url.Action("QuaTang", "Home")">Tất cả quà tặng</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng sinh nhật" })">Quà sinh nhật</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng Valentine" })">Quà Valentine</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng 8/3" })">Quà 8/3</a>
+                                </div>
+                                <div class="dropdown-column">
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng Giáng sinh" })">Quà Giáng sinh</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng Tết" })">Quà Tết</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng đặc biệt" })">Quà đặc biệt</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-nav-item">
+                        <a href="@Url.Action("GiangSinh", "Home")">Giáng sinh 🎄</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-content">
+                                <div class="dropdown-column">
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Giáng sinh" })">Tất cả Giáng sinh</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Trang trí cây" })">Trang trí cây</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Đèn LED" })">Đèn LED</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Quả châu" })">Quả châu</a>
+                                </div>
+                                <div class="dropdown-column">
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Vòng nguyệt quế" })">Vòng nguyệt quế</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Set trang trí" })">Set trang trí</a>
+                                    <a href="@Url.Action("Ads", "Home", new { category = "Quà Giáng sinh" })">Quà Giáng sinh</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </nav>
             </div>
 
             <div class="header-right">
-                <a href="/Home/index" class="auth-link">Đăng nhập</a>
+                @{
+                    var fullName = Context.Session.GetString("FullName");
+                    var role = Context.Session.GetString("Role");
+                }
+                @if (!string.IsNullOrEmpty(fullName))
+                {
+                    @if (role == "Admin")
+                    {
+                        <span class="user-name">@fullName</span>
+                        <a href="@Url.Action("Dashboard", "Admin")" class="auth-link">Admin</a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Profile", "Home")" class="auth-link user-name">@fullName</a>
+                    }
+                    <span class="separator">|</span>
+                    <a href="@Url.Action("Logout", "Home")" class="auth-link">Thoát</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Home")" class="auth-link">Đăng nhập</a>
                 <span class="separator">|</span>
-                <a href="/Home/register" class="auth-link">Đăng ký</a>
-                <a href="#" class="cart-icon">
+                    <a href="@Url.Action("Register", "Home")" class="auth-link">Đăng ký</a>
+                }
+                <a href="@Url.Action("Cart", "Home")" class="cart-icon">
                     <i class="ri-shopping-cart-line"></i>
-                    <span class="cart-badge">0</span>
+                    @{
+                        var cartCount = SportsStore.Models.Cart.GetCartCount(Context);
+                    }
+                    @if (cartCount > 0)
+                    {
+                        <span class="cart-badge">@cartCount</span>
+                    }
+                    else
+                    {
+                        <span class="cart-badge" style="display: none;">0</span>
+                    }
                 </a>
             </div>
         </div>
@@ -60,57 +150,305 @@
 
     <nav class="category-nav">
         <div class="nav-item">
-            <a href="#">TẤT CẢ <i class="fa-solid fa-caret-down"></i></a>
-            <div class="dropdown-menu">
-                <a href="#">Cây thông và phụ kiện treo</a>
-                <a href="#">Trang trí các loại</a>
-                <a href="#">Hộp quà & Phụ kiện gói quà</a>
-                <a href="#">Gấu bông & Đồ chơi</a>
-                <a href="#">Bình nước & Ly cốc & Đồ bếp</a>
-                <a href="#">Phụ kiện & Trang sức</a>
-                <a href="#">Văn phòng phẩm Xmas</a>
-            </div>
-        </div>
-
-
-        <div class="nav-item">
-            <a href="#">Quà tặng <i class="fa-solid fa-caret-down"></i></a>
-
+            <a href="@Url.Action("Products", "Home")">TẤT CẢ <i class="ri-layout-grid-2-fill"></i></a>
             <div class="dropdown-menu">
                 <div class="dropdown-content">
                     <div class="dropdown-column">
-                        <a href="#" class="has-arrow">
-                            Combo ưu đãi 20/10
-                            <span class="hot-badge">HOT</span>
-                        </a>
-                        <a href="#">Set quà yêu thương</a>
-                        <a href="#">Hoa</a>
-                        <a href="#" class="has-arrow">Phụ kiện gói quà</a>
+                        <a href="@Url.Action("Products", "Home")">Tất cả sản phẩm</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Hot Sale" })">Hot Sale <span class="hot-badge">HOT</span></a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Mới nhất" })">Sản phẩm mới</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Bán chạy" })">Bán chạy nhất</a>
                     </div>
+                </div>
+            </div>
+        </div>
 
+        <div class="nav-item">
+            <a href="@Url.Action("QuaTang", "Home")">Quà tặng </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
                     <div class="dropdown-column">
-                        <a href="#">Combo 99K</a>
-                        <a href="#">Combo 139k</a>
-                        <a href="#">Combo 199K</a>
+                        <a href="@Url.Action("QuaTang", "Home")">Tất cả quà tặng</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng sinh nhật" })">Quà sinh nhật</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng Valentine" })">Quà Valentine</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng 8/3" })">Quà 8/3</a>
+                    </div>
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng Giáng sinh" })">Quà Giáng sinh</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng Tết" })">Quà Tết</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Quà tặng đặc biệt" })">Quà đặc biệt</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-item has-mega">
+            <a href="@Url.Action("GiangSinh", "Home")">Giáng sinh </a>
+
+            <div class="mega-menu">
+                <div class="mega-col">
+                    <h4>Trang trí cây</h4>
+                    <ul class="mega-list">
+                        <li><a href="#">Dây đèn LED</a></li>
+                        <li><a href="#">Quả châu</a></li>
+                        <li><a href="#">Ngôi sao đỉnh</a></li>
+                        <li><a href="#">Dây ruy băng</a></li>
+                        <li><a href="#">Toppers</a></li>
+                        <li><a href="#">Móc treo</a></li>
+                    </ul>
+                </div>
+                <div class="mega-col">
+                    <h4>Không gian sống</h4>
+                    <ul class="mega-list">
+                        <li><a href="#">Vòng nguyệt quế</a></li>
+                        <li><a href="#">Decal cửa kính</a></li>
+                        <li><a href="#">Khăn trải bàn</a></li>
+                        <li><a href="#">Nến thơm</a></li>
+                        <li><a href="#">Gối & chăn</a></li>
+                        <li><a href="#">Set trang trí</a></li>
+                    </ul>
+                </div>
+                <div class="mega-col mega-banner">
+                    <div class="mega-hero">
+                        <span class="mega-badge">XMAS 2025</span>
+                        <h3>Không khí lễ hội</h3>
+                        <p>Trang trí nhanh – đẹp – rực rỡ</p>
+                        <a href="#" class="mega-cta">Khám phá ngay</a>
                     </div>
                 </div>
             </div>
         </div>
         
+        <div class="nav-item has-mega">
+            <a href="@Url.Action("GauBong", "Home")">Gấu bông <i class="fa-solid fa-teddy-bear"></i></a>
 
+            <div class="mega-menu">
+                <div class="mega-col">
+                    <h4>Kích thước</h4>
+                    <ul class="mega-list">
+                        <li><a href="#">Nhỏ (15–25cm)</a></li>
+                        <li><a href="#">Vừa (30–45cm)</a></li>
+                        <li><a href="#">Lớn (50–80cm)</a></li>
+                        <li><a href="#">Khổng lồ (1m+)</a></li>
+                    </ul>
+                </div>
+                <div class="mega-col">
+                    <h4>Chủ đề</h4>
+                    <ul class="mega-list">
+                        <li><a href="#">Bear & Friends</a></li>
+                        <li><a href="#">Anime / Cartoon</a></li>
+                        <li><a href="#">Thú cưng đáng yêu</a></li>
+                        <li><a href="#">Bộ sưu tập theo mùa</a></li>
+                    </ul>
+                </div>
+                <div class="mega-col mega-banner">
+                    <div class="mega-hero mega-hero-blue">
+                        <span class="mega-badge">HOT</span>
+                        <h3>Gấu ôm siêu mềm</h3>
+                        <p>Giảm thêm 10% khi mua 2</p>
+                        <a href="#" class="mega-cta">Mua ngay</a>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <div class="nav-item"><a href="#">Giáng sinh</a></div>
-        <div class="nav-item"><a href="#">Gấu bông</a></div>
-        <div class="nav-item"><a href="#">Balo Túi Ví</a></div>
-        <div class="nav-item"><a href="#">Văn phòng phẩm</a></div>
-        <div class="nav-item"><a href="#">Điện tử Điện thoại</a></div>
-        <div class="nav-item"><a href="#">Gia dụng</a></div>
-        <div class="nav-item"><a href="#">Phụ kiện thời trang</a></div>
-        <div class="nav-item"><a href="#">Trang điểm</a></div>
-        <div class="nav-item"><a href="#">Đồ chơi</a></div>
-        <div class="nav-item"><a href="#">Trang trí</a></div>
-        <div class="nav-item"><a href="#">Du lịch</a></div>
+        <div class="nav-item">
+            <a href="@Url.Action("Lich2026", "Home")">Lịch 2026 </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("Lich2026", "Home")">Tất cả lịch 2026</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Lịch treo tường" })">Lịch treo tường</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Lịch để bàn" })">Lịch để bàn</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Lịch bloc" })">Lịch bloc</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("TatVo", "Home")">Tất vớ </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("TatVo", "Home")">Tất cả tất vớ</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Tất cổ ngắn" })">Tất cổ ngắn</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Tất cổ dài" })">Tất cổ dài</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Tất quai" })">Tất quai</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("Ads", "Home", new { category = "Găng tay" })">Găng tay </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("Ads", "Home", new { category = "Găng tay" })">Tất cả găng tay</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Găng tay len" })">Găng tay len</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Găng tay da" })">Găng tay da</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Găng tay không ngón" })">Găng tay không ngón</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("NenThom", "Home")">Nến thơm </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("NenThom", "Home")">Tất cả nến thơm</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Nến thơm hộp thiếc" })">Nến thơm hộp thiếc</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Nến thơm thủy tinh" })">Nến thơm thủy tinh</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Nến thơm đậu nành" })">Nến thơm đậu nành</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("Ads", "Home", new { category = "Đồ đi mưa" })">Đồ đi mưa </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ đi mưa" })">Tất cả đồ đi mưa</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Áo mưa" })">Áo mưa</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Ô dù" })">Ô dù</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Ủng đi mưa" })">Ủng đi mưa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("MoHinhDIY", "Home")">Mô hình DIY </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("MoHinhDIY", "Home")">Tất cả mô hình DIY</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Mô hình giấy" })">Mô hình giấy</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Mô hình gỗ" })">Mô hình gỗ</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Mô hình nhựa" })">Mô hình nhựa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("BaloTuiVi", "Home")">Balo Túi Ví </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("BaloTuiVi", "Home")">Tất cả balo túi ví</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Balo" })">Balo</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Túi xách" })">Túi xách</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Ví" })">Ví</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("VanPhongPham", "Home")">Văn phòng phẩm </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("VanPhongPham", "Home")">Tất cả văn phòng phẩm</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Bút viết" })">Bút viết</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Sổ tay" })">Sổ tay</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Bìa hồ sơ" })">Bìa hồ sơ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("DienTuDienThoai", "Home")">Diện tử Diện thoại </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("DienTuDienThoai", "Home")">Tất cả diện tử</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Ốp lưng điện thoại" })">Ốp lưng điện thoại</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Tai nghe" })">Tai nghe</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Sạc dự phòng" })">Sạc dự phòng</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("GiaDung", "Home")">Gia dụng </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("GiaDung", "Home")">Tất cả gia dụng</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ dùng nhà bếp" })">Đồ dùng nhà bếp</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ dùng phòng tắm" })">Đồ dùng phòng tắm</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ trang trí nhà" })">Đồ trang trí nhà</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("Ads", "Home", new { category = "Phụ kiện thời trang" })">Phụ kiện thời trang </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("Ads", "Home", new { category = "Phụ kiện thời trang" })">Tất cả phụ kiện</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Kính mắt" })">Kính mắt</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Vòng cổ" })">Vòng cổ</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Nhẫn" })">Nhẫn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("Ads", "Home", new { category = "Trang điểm" })">Trang điểm </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("Ads", "Home", new { category = "Trang điểm" })">Tất cả trang điểm</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Son môi" })">Son môi</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Kem nền" })">Kem nền</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Phấn má" })">Phấn má</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("Ads", "Home", new { category = "Đồ chơi" })">Đồ chơi </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ chơi" })">Tất cả đồ chơi</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ chơi trẻ em" })">Đồ chơi trẻ em</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ chơi giải trí" })">Đồ chơi giải trí</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ chơi mô hình" })">Đồ chơi mô hình</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("Ads", "Home", new { category = "Trang trí" })">Trang trí </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("Ads", "Home", new { category = "Trang trí" })">Tất cả trang trí</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ trang trí tường" })">Đồ trang trí tường</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ trang trí bàn" })">Đồ trang trí bàn</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Đồ trang trí cửa sổ" })">Đồ trang trí cửa sổ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <a href="@Url.Action("Ads", "Home", new { category = "Du lịch" })">Du lịch </a>
+            <div class="dropdown-menu">
+                <div class="dropdown-content">
+                    <div class="dropdown-column">
+                        <a href="@Url.Action("Ads", "Home", new { category = "Du lịch" })">Tất cả đồ du lịch</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Vali" })">Vali</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Túi du lịch" })">Túi du lịch</a>
+                        <a href="@Url.Action("Ads", "Home", new { category = "Phụ kiện du lịch" })">Phụ kiện du lịch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </nav>
+
 
     <main role="main" class="container">
         @RenderBody()
@@ -121,10 +459,10 @@
         <div class="footer-content">
             <div class="footer-column">
                 <h3>Hotline</h3>
-                <p class="phone">📞 0247.303.3579</p>
+                <p class="phone"><i class="ri-phone-fill"></i> 0247.303.3579</p>
 
                 <h3>Email</h3>
-                <p>✉️ cskh@moji.vn</p>
+                <p><i class="ri-mail-fill"></i> cskh@moji.vn</p>
 
                 <p class="footer-link"><a href="#">CHÍNH SÁCH BÁN HÀNG</a></p>
                 <p class="footer-link"><a href="#">HƯỚNG DẪN MUA HÀNG</a></p>
@@ -144,9 +482,9 @@
             <div class="footer-column">
                 <h3>TP. HỒ CHÍ MINH (9h30 - 22h)</h3>
                 <ul>
-                    <li>92 Hồ Tùng Mậu, P.Bến Nghé, Q.1</li>
+                    <li>92 Hồ Tùng Mậu, P.Bến Nghé, Q1</li>
                     <li>459E Nguyễn Đình Chiểu, P.5, Q.3 (ngã tư Cao Thắng)</li>
-                    <li>708 Sư Vạn Hạnh, P.12, Q.10 (đối diện chợ Vạn Hạnh Mall)</li>
+                    <li>708 Sư Vạn Hạnh, P.12, Q.10 (đối diện chéo Vạn Hạnh Mall)</li>
                     <li>87 Bàu Cát, P.14, Q.Tân Bình (khúc giao Nguyễn Hồng Đào)</li>
                     <li>232 Phan Xích Long, P.7, Q.Phú Nhuận</li>
                 </ul>
@@ -158,10 +496,10 @@
                 </div>
                 <p class="connect-text">Hãy kết nối với<br />chúng mình</p>
                 <div class="social-icons">
-                    <a href="#" class="social-icon instagram">📷</a>
-                    <a href="#" class="social-icon facebook">f</a>
-                    <a href="#" class="social-icon youtube">▶️</a>
-                    <a href="#" class="social-icon tiktok">🎵</a>
+                    <a href="#" class="social-icon instagram"><i class="ri-instagram-fill"></i></a>
+                    <a href="#" class="social-icon facebook"><i class="ri-facebook-circle-fill"></i></a>
+                    <a href="#" class="social-icon youtube"><i class="ri-youtube-fill"></i></a>
+                    <a href="#" class="social-icon tiktok"><i class="ri-tiktok-fill"></i></a>
                 </div>
                 <img src="/Home/images/bocongthuong.png" alt="Đã thông báo Bộ Công Thương" class="verified-badge" />
             </div>
@@ -172,6 +510,203 @@
         </div>
     </footer>
 
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+    
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="toast-notification">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script>
+        // Hàm hiển thị toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast-notification');
+            const toastIcon = toast.querySelector('.toast-icon');
+            const toastMessage = toast.querySelector('.toast-message');
+            
+            toastMessage.textContent = message;
+            
+            // Xóa class cũ
+            toast.className = 'toast-notification';
+            toastIcon.className = 'toast-icon';
+            
+            // Thêm class và icon theo type
+            if (type === 'success') {
+                toast.classList.add('toast-success');
+                toastIcon.classList.add('fas', 'fa-check-circle');
+            } else if (type === 'error') {
+                toast.classList.add('toast-error');
+                toastIcon.classList.add('fas', 'fa-exclamation-circle');
+            }
+            
+            // Hiển thị toast
+            toast.classList.add('show');
+            
+            // Tự động ẩn sau 3 giây
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Xử lý click vào icon giỏ hàng trên trang danh sách sản phẩm
+        document.addEventListener('DOMContentLoaded', function() {
+            // Xử lý click vào icon giỏ hàng (ngăn chặn navigate đến trang chi tiết)
+            document.querySelectorAll('.icon-cart').forEach(icon => {
+                icon.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const productId = this.getAttribute('data-product-id');
+                    if (!productId) return;
+                    
+                    // Thêm vào giỏ hàng với số lượng 1
+                    addToCart(productId, 1);
+                });
+            });
+        });
+
+        // Hàm thêm vào giỏ hàng (dùng chung cho cả trang danh sách và trang chi tiết)
+        function addToCart(productId, quantity = 1) {
+            fetch('@Url.Action("AddToCart", "Home")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `productId=${productId}&quantity=${quantity}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Cập nhật số lượng trong giỏ hàng trên header
+                    const cartBadge = document.querySelector('.cart-badge');
+                    if (cartBadge) {
+                        cartBadge.textContent = data.cartCount;
+                        cartBadge.style.display = 'block';
+                    } else {
+                        // Nếu chưa có badge, tạo mới
+                        const cartIcon = document.querySelector('.cart-icon');
+                        if (cartIcon && !cartIcon.querySelector('.cart-badge')) {
+                            const badge = document.createElement('span');
+                            badge.className = 'cart-badge';
+                            badge.textContent = data.cartCount;
+                            cartIcon.appendChild(badge);
+                        }
+                    }
+
+                    // Hiển thị thông báo thành công
+                    showToast(data.message || 'Đã thêm vào giỏ hàng', 'success');
+                } else {
+                    showToast(data.message || 'Có lỗi xảy ra', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('Có lỗi xảy ra khi thêm vào giỏ hàng', 'error');
+            });
+        }
+
+        // Chức năng lưu giỏ hàng khi thoát trang
+        window.addEventListener('beforeunload', function(event) {
+            // Lưu giỏ hàng vào localStorage
+            saveCartToLocalStorage();
+            
+            // Gửi request lưu cart lên server (nếu cần)
+            if (navigator.sendBeacon) {
+                navigator.sendBeacon('@Url.Action("SaveCartOnExit", "Home")', new FormData());
+            }
+        });
+
+        // Load giỏ hàng khi vào trang
+        window.addEventListener('DOMContentLoaded', function() {
+            loadCartFromLocalStorage();
+            loadSavedCartFromServer();
+        });
+
+        function saveCartToLocalStorage() {
+            try {
+                const cartData = {
+                    timestamp: new Date().getTime(),
+                    url: window.location.href,
+                    cartCount: document.querySelector('.cart-badge')?.textContent || 0
+                };
+                localStorage.setItem('mojicart_backup', JSON.stringify(cartData));
+            } catch (error) {
+                console.log('Cannot save to localStorage:', error);
+            }
+        }
+
+        function loadCartFromLocalStorage() {
+            try {
+                const savedData = localStorage.getItem('mojicart_backup');
+                if (savedData) {
+                    const cartData = JSON.parse(savedData);
+                    // Chỉ load nếu data không quá cũ (24 giờ)
+                    const now = new Date().getTime();
+                    const dayInMs = 24 * 60 * 60 * 1000;
+                    if (now - cartData.timestamp < dayInMs) {
+                        console.log('Found saved cart data:', cartData);
+                    }
+                }
+            } catch (error) {
+                console.log('Cannot load from localStorage:', error);
+            }
+        }
+
+        function loadSavedCartFromServer() {
+            fetch('@Url.Action("LoadSavedCart", "Home")')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.cartCount > 0) {
+                    // Cập nhật badge cart nếu có
+                    const cartBadge = document.querySelector('.cart-badge');
+                    if (cartBadge) {
+                        cartBadge.textContent = data.cartCount;
+                        cartBadge.style.display = 'inline-block';
+                    } else if (data.cartCount > 0) {
+                        // Tạo badge mới nếu chưa có
+                        const cartIcon = document.querySelector('.cart-icon');
+                        if (cartIcon) {
+                            const badge = document.createElement('span');
+                            badge.className = 'cart-badge';
+                            badge.textContent = data.cartCount;
+                            cartIcon.appendChild(badge);
+                        }
+                    }
+                    
+                    // Hiển thị thông báo
+                    showNotification('Đã khôi phục giỏ hàng của bạn! 🛍️');
+                }
+            })
+            .catch(error => {
+                console.log('Error loading saved cart:', error);
+            });
+        }
+
+        function showNotification(message) {
+            // Tạo notification element
+            const notification = document.createElement('div');
+            notification.className = 'cart-save-notification show';
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-check-circle" style="color: #28a745;"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto hide after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
 </body>
 </html>
