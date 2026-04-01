@@ -643,13 +643,11 @@ D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\rjs
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\scopedcss\bundle\SportsStore.styles.css
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\ujfpjyaixz-pxmuydio4a.gz
-D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\3srk89efki-ake88tdf3b.gz
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\45e1jsyw5i-ayfj052jjt.gz
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\c4jcy20o8c-xcxfp45jgc.gz
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\troxnsoer0-nkcqr5fm47.gz
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\sjod16oc29-tapfout1aq.gz
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\7d296awyo7-396hy2b0v9.gz
-D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\sjp3aknq2p-398qfyu6pv.gz
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\fqq4p9w3it-szkejg5b4z.gz
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.build.json
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.build.json.cache
@@ -661,3 +659,6 @@ D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\ref
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.pdb
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.genruntimeconfig.cache
 D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\ref\SportsStore.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\otqmksk5tg-mcwffh3nrp.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\sjp3aknq2p-zg43uixgbi.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\3srk89efki-vtwl7vkx93.gz

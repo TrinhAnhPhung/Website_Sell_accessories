@@ -247,9 +247,11 @@
                     <input type="hidden" id="appliedCouponsInput" name="appliedCoupons" />
                     
                     <button type="submit" class="btn-order-now" id="btnPlaceOrder" disabled>
-                        <i class="fas fa-lock"></i>
-                        <span>Đặt hàng</span>
-                        <div class="order-total" id="orderTotalBtn">@cartTotal.ToString("C", new System.Globalization.CultureInfo("vi-VN"))</div>
+                        <span class="btn-order-main">
+                            <i class="fas fa-lock"></i>
+                            <span class="btn-order-label">Đặt hàng</span>
+                        </span>
+                        <span class="order-total" id="orderTotalBtn">@cartTotal.ToString("C", new System.Globalization.CultureInfo("vi-VN"))</span>
                     </button>
                 </form>
 
@@ -1401,18 +1403,18 @@ function deleteAddress(addressId) {
 }
 
 .payment-detail-panel {
-    background: #f9fbff;
-    border: 1px solid #e0e7ff;
+    background: linear-gradient(180deg, #fff9fb 0%, #fff4f7 100%);
+    border: 1px solid rgba(255, 179, 193, 0.35);
     border-radius: 12px;
     padding: 16px;
     margin-top: 12px;
-    box-shadow: 0 10px 25px rgba(31, 41, 55, 0.08);
+    box-shadow: 0 14px 30px rgba(255, 107, 157, 0.12);
     transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .payment-detail-panel:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(31, 41, 55, 0.12);
+    box-shadow: 0 18px 36px rgba(255, 107, 157, 0.18);
 }
 
 .card-terminal {
@@ -1445,7 +1447,7 @@ function deleteAddress(addressId) {
 .terminal-amount {
     font-size: 22px;
     font-weight: 700;
-    color: #c7d2fe;
+    color: #ffd7e2;
 }
 
 .terminal-hint {
@@ -1563,11 +1565,11 @@ function deleteAddress(addressId) {
 }
 
 .ewallet-box {
-    background: #f2f8ff;
-    border: 1px dashed #8cb4ff;
+    background: #fff5f7;
+    border: 1px dashed #ffb3c1;
     border-radius: 12px;
     padding: 14px;
-    color: #0f172a;
+    color: #7a3149;
 }
 
 .no-extra-box {
@@ -1584,14 +1586,14 @@ function deleteAddress(addressId) {
 /* Order summary refresh */
 .order-summary {
     background: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid rgba(255, 179, 193, 0.35);
     border-radius: 16px;
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 22px 44px rgba(255, 107, 157, 0.12);
     overflow: hidden;
 }
 
 .summary-header {
-    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    background: linear-gradient(135deg, #ff6b9d, #ffb3c1);
     color: #fff;
     padding: 16px 18px;
     display: flex;
@@ -1607,7 +1609,7 @@ function deleteAddress(addressId) {
 }
 
 .summary-header .item-count {
-    background: rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.22);
     padding: 6px 10px;
     border-radius: 999px;
     font-weight: 700;
@@ -1618,10 +1620,11 @@ function deleteAddress(addressId) {
 }
 
 .summary-item {
-    border: 1px dashed #e5e7eb;
+    border: 1px dashed #ffd3df;
     border-radius: 12px;
     padding: 10px;
     margin-bottom: 10px;
+    background: #fffafb;
 }
 
 .price-breakdown {
@@ -1629,17 +1632,17 @@ function deleteAddress(addressId) {
 }
 
 .price-row.total-row {
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #ffdbe5;
     margin-top: 8px;
     padding-top: 10px;
     font-size: 16px;
     font-weight: 800;
-    color: #111827;
+    color: #7a3149;
 }
 
 .btn-order-now {
-    background: linear-gradient(90deg, #7c3aed, #6366f1);
-    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35);
+    background: linear-gradient(135deg, #ff6b9d, #f7a2b2);
+    box-shadow: 0 14px 30px rgba(255, 107, 157, 0.3);
     border: none;
     border-radius: 12px;
     padding: 14px 18px;
@@ -1647,8 +1650,93 @@ function deleteAddress(addressId) {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 14px;
     color: #fff;
     font-weight: 800;
+    overflow: hidden;
+}
+
+.btn-order-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.btn-order-label,
+.order-total {
+    white-space: nowrap;
+}
+
+.order-total {
+    position: static;
+    margin-left: auto;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.btn-order-now:hover:not(:disabled) {
+    box-shadow: 0 18px 36px rgba(255, 107, 157, 0.36);
+}
+
+.btn-order-now:disabled {
+    background: linear-gradient(135deg, #ffd0dc, #ffbfd0);
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+#addressModal .modal-content,
+#confirmOrderModal .modal-content {
+    border: 1px solid rgba(255, 179, 193, 0.3);
+    box-shadow: 0 24px 50px rgba(255, 107, 157, 0.18);
+}
+
+#addressModal .modal-header,
+#confirmOrderModal .modal-header {
+    justify-content: space-between;
+    background: linear-gradient(180deg, #fff9fb 0%, #ffffff 100%);
+}
+
+#addressModal .modal-header i,
+#confirmOrderModal .modal-header i {
+    color: var(--checkout-primary);
+}
+
+#addressModal .btn-primary,
+#confirmOrderModal .btn-primary {
+    background: linear-gradient(135deg, #ff6b9d, #f7a2b2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+#addressModal .btn-primary:hover,
+#confirmOrderModal .btn-primary:hover {
+    box-shadow: 0 10px 20px rgba(255, 107, 157, 0.24);
+}
+
+@@media (max-width: 576px) {
+    .summary-header {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-order-now {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .btn-order-main {
+        justify-content: center;
+    }
+
+    .order-total {
+        margin-left: 0;
+        text-align: center;
+    }
 }
 </style>
 

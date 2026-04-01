@@ -1090,3 +1090,109 @@
     color: #f5222d;
     font-size: 14px;
 }
+
+/* Checkout palette alignment */
+:root {
+    --checkout-primary: #ff6b9d;
+    --checkout-primary-dark: #ff4d7a;
+    --checkout-primary-soft: #ffb3c1;
+    --checkout-secondary: #f7a2b2;
+    --checkout-surface: #fff5f7;
+    --checkout-surface-strong: #ffe8ef;
+    --checkout-border: #ffd3df;
+    --checkout-shadow: rgba(255, 107, 157, 0.18);
+    --checkout-shadow-strong: rgba(255, 107, 157, 0.28);
+}
+
+.checkout-container {
+    background: linear-gradient(180deg, #fff9fb 0%, #ffffff 100%);
+}
+
+.checkout-container .checkout-progress,
+.checkout-container .checkout-section {
+    border: 1px solid rgba(255, 179, 193, 0.25);
+    box-shadow: 0 18px 40px rgba(255, 107, 157, 0.08);
+}
+
+.checkout-container .progress-step.active .step-number {
+    background: linear-gradient(135deg, var(--checkout-primary) 0%, var(--checkout-secondary) 100%);
+    box-shadow: 0 12px 24px rgba(255, 107, 157, 0.22);
+}
+
+.checkout-container .progress-step.active .step-title,
+.checkout-container .section-header i,
+.checkout-container .shipping-fee,
+.checkout-container .item-price {
+    color: var(--checkout-primary);
+}
+
+.checkout-container .btn-add-address,
+.checkout-container .btn-apply,
+.checkout-container .btn-add-first {
+    background: linear-gradient(135deg, var(--checkout-primary) 0%, var(--checkout-secondary) 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.checkout-container .btn-add-address:hover,
+.checkout-container .btn-apply:hover,
+.checkout-container .btn-add-first:hover {
+    box-shadow: 0 10px 20px var(--checkout-shadow);
+}
+
+.checkout-container .address-option:hover,
+.checkout-container .shipping-option:hover,
+.checkout-container .payment-option:hover,
+.checkout-container .btn-edit:hover {
+    border-color: var(--checkout-primary);
+    color: var(--checkout-primary);
+}
+
+.checkout-container .address-option.selected,
+.checkout-container .shipping-option.selected,
+.checkout-container .payment-option.selected {
+    border-color: var(--checkout-primary);
+    background: var(--checkout-surface);
+    box-shadow: 0 14px 28px rgba(255, 107, 157, 0.12);
+}
+
+.checkout-container .address-option.selected .radio-checkmark {
+    border-color: var(--checkout-primary);
+    background: var(--checkout-primary);
+}
+
+.checkout-container .payment-icon {
+    background: linear-gradient(135deg, var(--checkout-primary) 0%, var(--checkout-secondary) 100%);
+}
+
+.checkout-container .coupon-section {
+    background: linear-gradient(180deg, #fff9fb 0%, var(--checkout-surface) 100%);
+    border: 1px solid rgba(255, 179, 193, 0.2);
+}
+
+.checkout-container .coupon-input input:focus,
+.checkout-container .form-group input:focus,
+.checkout-container .notes-section textarea:focus {
+    border-color: var(--checkout-primary);
+    box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.12);
+}
+
+.checkout-container .price-row,
+.checkout-container .shipping-header {
+    justify-content: space-between;
+}
+
+.checkout-container input[type="radio"] {
+    accent-color: var(--checkout-primary);
+}
+
+.checkout-container .spinner {
+    border-top-color: var(--checkout-primary);
+}
+
+.checkout-container .price-row.total-row span:last-child {
+    color: var(--checkout-primary-dark);
+}

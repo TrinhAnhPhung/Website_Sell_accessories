@@ -163,18 +163,15 @@ main.container {
 }
 
 .search-container {
-    flex: 1 1 auto;
-    width: 80%;
-    max-width: 100%;
-    min-width: 300px;
-    border: 2px solid #e0e0e0;
-    border-radius: 30px;
-    overflow: hidden; 
-    transition: all 0.3s ease;
-    background-color: #fafafa;
-    display: flex; 
-    padding: 0; 
-    height: 45px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px; /* Bạn có thể chỉnh độ rộng tùy ý */
+    height: 40px;      /* Chiều cao cố định để cân đối */
+    border: 1.5px solid #ffb3c1; /* Màu viền hồng đặc trưng của Moji */
+    border-radius: 25px;       /* Bo tròn cực đại tạo hình viên thuốc */
+    overflow: hidden;          /* Quan trọng: Để nút bấm không tràn ra ngoài góc bo tròn */
+    background-color: #fff;
 }
 
 .search-container:focus-within {
@@ -187,41 +184,58 @@ main.container {
     flex: 1;
     border: none;
     outline: none;
-    padding: 12px 20px;
+    padding: 0 20px;
     font-size: 14px;
-    background-color: transparent;
     color: #333;
+    background-color: transparent;
+    height: 100%;
+}
+.search-container.search-form-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    height: 45px;             /* Tăng lên 45px cho sang trọng như hình 2 */
+    border: 1.5px solid #ffb3c1;
+    border-radius: 25px;      /* Bo tròn viên thuốc */
+    overflow: hidden;
+    background-color: #fff;
+    margin: 0;                /* Đảm bảo không bị dính margin lạ */
     transition: all 0.3s ease;
 }
-
+.search-container.search-form-header:focus-within {
+    border-color: #ff8ba0;
+    box-shadow: 0 0 0 3px rgba(255, 179, 193, 0.2);
+}
 .search-box::placeholder {
-    color: #999;
+    color: #ccc;
+    font-weight: 300;
 }
 
 .search-button {
     border: none;
     background-color: #ffb3c1;
     color: white;
-    padding: 0 25px;
+    width: 65px;             /* Độ rộng nút rộng hơn một chút cho cân đối */
+    height: 100%;            /* Cao bằng form */
     cursor: pointer;
-    font-size: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    min-width: 50px;
-    height: 100%; 
-    border-radius: 0; 
-    margin: 0;
+    font-size: 20px;         /* Icon to rõ hơn */
 }
 
 .search-button:hover {
     background-color: #f7a2b2;
-    transform: scale(1.05);
+    opacity: 0.9;
 }
 
 .search-button:active {
     transform: scale(0.98);
+}
+.search-button i {
+    font-weight: bold;
 }
 
 
@@ -237,11 +251,11 @@ main.container {
     flex: 1;
     border: none;
     outline: none;
-    padding: 0 20px; 
-    font-size: 14px;
-    background-color: transparent;
+    padding: 0 25px;         /* Tăng padding trái để chữ không sát mép cong */
+    font-size: 15px;         /* Tăng nhẹ font size cho dễ đọc */
     color: #333;
-    height: 100%; 
+    background-color: transparent;
+    height: 100%;            /* Ăn theo 45px của cha */
 }
 
 .header-right {
@@ -2470,24 +2484,33 @@ main.container {
     display: flex;
     align-items: center;
     gap: 8px;
+    justify-content: center;
 }
 
 .cart-item-quantity .quantity-btn {
-    width: 32px;
-    height: 32px;
-    border: 1px solid #ddd;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #d8dbe2;
     background: #fff;
-    border-radius: 4px;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
 }
 
 .cart-item-quantity .quantity-input {
-    width: 60px;
-    height: 32px;
+    width: 74px;
+    height: 40px;
     text-align: center;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    border: 1px solid #d8dbe2;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .cart-item-subtotal {
@@ -2497,18 +2520,25 @@ main.container {
 }
 
 .btn-remove {
-    background: none;
-    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #fff1f3;
+    border: 1px solid #ffd1d9;
     color: #dc3545;
     cursor: pointer;
     font-size: 18px;
-    padding: 5px 10px;
+    padding: 0;
+    border-radius: 10px;
     transition: all 0.3s ease;
 }
 
 .btn-remove:hover {
     color: #c82333;
-    transform: scale(1.1);
+    background: #ffe5ea;
+    transform: translateY(-1px);
 }
 
 .cart-summary {
@@ -2520,9 +2550,15 @@ main.container {
     top: 20px;
 }
 
+.cart-summary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
 .cart-summary h2 {
     font-size: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 0;
     color: #333;
 }
 
@@ -2543,22 +2579,46 @@ main.container {
 }
 
 .btn-checkout {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    padding: 15px;
+    min-height: 56px;
+    padding: 15px 20px;
     background: #ffb3c1;
     color: #fff;
     text-align: center;
     text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-    margin-top: 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    margin-top: 0;
     transition: all 0.3s ease;
 }
 
 .btn-checkout:hover {
     background: #f7a2b2;
     transform: translateY(-2px);
+}
+
+.cart-summary .btn-continue-shopping {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    padding: 15px 20px;
+    border: 1px solid #ffccd6;
+    border-radius: 14px;
+    background: #fff;
+    color: #ef7f97;
+    font-weight: 700;
+    margin-top: 0;
+    box-shadow: 0 8px 20px rgba(255, 179, 193, 0.12);
+}
+
+.cart-summary .btn-continue-shopping:hover {
+    background: #fff5f7;
+    border-color: #ffb3c1;
 }
 
 /* --- CSS CHO CHECKOUT PAGE --- */
@@ -2807,6 +2867,24 @@ main.container {
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .cart-container {
+        padding: 20px 16px 48px;
+    }
+
+    .cart-summary {
+        padding: 20px;
+    }
+
+    .discount-input-group {
+        flex-direction: column;
+    }
+
+    .btn-apply-discount,
+    .cart-summary .btn-continue-shopping,
+    .btn-checkout {
+        width: 100%;
+    }
 }
 
 /* --- CSS CHO TOAST NOTIFICATION --- */
@@ -2892,11 +2970,14 @@ main.container {
     display: flex;
     gap: var(--spacing-sm);
     margin-bottom: var(--spacing-md);
+    align-items: stretch;
 }
 
 .discount-input {
     flex: 1;
-    padding: var(--spacing-sm) var(--spacing-md);
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 var(--spacing-md);
     border: 2px solid var(--primary-pink);
     border-radius: var(--radius-sm);
     font-size: 14px;
@@ -2916,7 +2997,9 @@ main.container {
 }
 
 .btn-apply-discount {
-    padding: var(--spacing-sm) var(--spacing-lg);
+    min-width: 110px;
+    min-height: 48px;
+    padding: 0 var(--spacing-lg);
     background: linear-gradient(135deg, var(--primary-pink), var(--coral));
     color: var(--white);
     border: none;
@@ -2924,6 +3007,9 @@ main.container {
     font-weight: 600;
     font-size: 14px;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition: all 0.3s ease;
     white-space: nowrap;
 }
