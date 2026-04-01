@@ -83,6 +83,13 @@ namespace SportsStore.Models
         Returned = 7,
         
         [Display(Name = "Hoàn tiền")]
-        Refunded = 8
+        Refunded = 8,
+
+        // Bổ sung cho State Pattern
+        [Display(Name = "Đang xử lý")]
+        Processing = 9,
+
+        [Display(Name = "Đang giao (last-mile)")]
+        OutForDelivery = 10
     }
 }

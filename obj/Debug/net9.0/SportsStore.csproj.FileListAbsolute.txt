@@ -1,0 +1,663 @@
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\web.config
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\appsettings.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\global.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\appsettings.Development.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\appsettings.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\global.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\SportsStore.deps.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\SportsStore.runtimeconfig.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\SportsStore.staticwebassets.endpoints.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.staticwebassets.runtime.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.staticwebassets.endpoints.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.exe
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.deps.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.runtimeconfig.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.pdb
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Azure.Core.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Azure.Identity.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\CloudinaryDotNet.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\EntityFramework.SqlServer.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\EntityFramework.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Humanizer.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Data.SqlClient.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Identity.Client.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.SqlServer.Server.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Mono.TextTemplating.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Newtonsoft.Json.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.CodeDom.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.Convention.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.Hosting.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.Runtime.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.TypedParts.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Configuration.ConfigurationManager.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Data.SqlClient.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Drawing.Common.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Memory.Data.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Runtime.Caching.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Security.Permissions.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Windows.Extensions.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-arm64\native\sni.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-x64\native\sni.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-x86\native\sni.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.csproj.AssemblyReference.cache
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.RazorAssemblyInfo.cache
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.RazorAssemblyInfo.cs
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.sourcelink.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\scopedcss\bundle\SportsStore.styles.css
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\ujfpjyaixz-pxmuydio4a.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\raexfj0waq-6n2alv80s3.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\3srk89efki-ake88tdf3b.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\45e1jsyw5i-ayfj052jjt.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\c4jcy20o8c-xcxfp45jgc.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\troxnsoer0-nkcqr5fm47.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\sjod16oc29-tapfout1aq.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\7d296awyo7-396hy2b0v9.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\f246lh30wz-saro5qcly2.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\sjp3aknq2p-gm1h9qn1o0.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\fqq4p9w3it-kwhjkl0of0.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\piajxyrtw2-g7cgr6lycs.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\48xt02xqg8-33mf5cao40.gz
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsSt.D81B86A7.Up2Date
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\refint\SportsStore.dll
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.pdb
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.genruntimeconfig.cache
+C:\Users\ASUS\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\ref\SportsStore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\web.config
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\appsettings.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\global.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\appsettings.Development.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\appsettings.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\global.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\SportsStore.deps.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\SportsStore.runtimeconfig.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\publish\SportsStore.staticwebassets.endpoints.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.staticwebassets.endpoints.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.staticwebassets.runtime.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.exe
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.deps.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.runtimeconfig.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\SportsStore.pdb
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Azure.Core.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Azure.Identity.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\CloudinaryDotNet.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\EntityFramework.SqlServer.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\EntityFramework.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Humanizer.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Identity.Client.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.SqlServer.Server.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Mono.TextTemplating.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\Newtonsoft.Json.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.CodeDom.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.Convention.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.Hosting.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.Runtime.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Composition.TypedParts.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Configuration.ConfigurationManager.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Drawing.Common.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Memory.Data.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Runtime.Caching.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Security.Permissions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\System.Windows.Extensions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-arm64\native\sni.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-x64\native\sni.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win-x86\native\sni.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.csproj.AssemblyReference.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.AssemblyInfoInputs.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.AssemblyInfo.cs
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.RazorAssemblyInfo.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.RazorAssemblyInfo.cs
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.sourcelink.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\scopedcss\bundle\SportsStore.styles.css
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\ujfpjyaixz-pxmuydio4a.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\raexfj0waq-6n2alv80s3.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\3srk89efki-ake88tdf3b.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\45e1jsyw5i-ayfj052jjt.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\c4jcy20o8c-xcxfp45jgc.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\troxnsoer0-nkcqr5fm47.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\sjod16oc29-tapfout1aq.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\7d296awyo7-396hy2b0v9.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\f246lh30wz-saro5qcly2.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\sjp3aknq2p-gm1h9qn1o0.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\fqq4p9w3it-kwhjkl0of0.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\piajxyrtw2-g7cgr6lycs.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\compressed\48xt02xqg8-33mf5cao40.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsSt.D81B86A7.Up2Date
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\refint\SportsStore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.pdb
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\SportsStore.genruntimeconfig.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories\obj\Debug\net9.0\ref\SportsStore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.csproj.AssemblyReference.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.AssemblyInfoInputs.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.AssemblyInfo.cs
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.RazorAssemblyInfo.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.RazorAssemblyInfo.cs
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.sourcelink.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\refint\SportsStore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.pdb
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\publish\web.config
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\appsettings.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\global.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\publish\appsettings.Development.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\publish\appsettings.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\publish\global.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\publish\SportsStore.deps.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\publish\SportsStore.runtimeconfig.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\publish\SportsStore.staticwebassets.endpoints.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.staticwebassets.endpoints.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.staticwebassets.runtime.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.exe
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.deps.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.runtimeconfig.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.pdb
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Azure.Core.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Azure.Identity.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\CloudinaryDotNet.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\EntityFramework.SqlServer.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\EntityFramework.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Humanizer.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Identity.Client.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.SqlServer.Server.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Mono.TextTemplating.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\Newtonsoft.Json.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.CodeDom.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.Convention.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.Hosting.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.Runtime.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.TypedParts.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Configuration.ConfigurationManager.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Drawing.Common.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Memory.Data.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Runtime.Caching.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Security.Permissions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Windows.Extensions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-arm64\native\sni.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-x64\native\sni.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-x86\native\sni.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\scopedcss\bundle\SportsStore.styles.css
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\ujfpjyaixz-pxmuydio4a.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\raexfj0waq-6n2alv80s3.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\3srk89efki-ake88tdf3b.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\45e1jsyw5i-ayfj052jjt.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\c4jcy20o8c-xcxfp45jgc.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\troxnsoer0-nkcqr5fm47.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\sjod16oc29-tapfout1aq.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\7d296awyo7-396hy2b0v9.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\f246lh30wz-saro5qcly2.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\sjp3aknq2p-gm1h9qn1o0.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\fqq4p9w3it-kwhjkl0of0.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\piajxyrtw2-g7cgr6lycs.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\48xt02xqg8-33mf5cao40.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsSt.D81B86A7.Up2Date
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.genruntimeconfig.cache
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\ref\SportsStore.dll
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\sjp3aknq2p-398qfyu6pv.gz
+C:\Users\ASUS\OneDrive\Desktop\WebNC\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\fqq4p9w3it-szkejg5b4z.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\appsettings.Development.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\appsettings.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\global.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.staticwebassets.runtime.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.staticwebassets.endpoints.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.exe
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.deps.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.runtimeconfig.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\SportsStore.pdb
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Azure.Core.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Azure.Identity.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\CloudinaryDotNet.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\EntityFramework.SqlServer.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\EntityFramework.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Humanizer.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Data.SqlClient.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Identity.Client.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.SqlServer.Server.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Mono.TextTemplating.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\Newtonsoft.Json.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.CodeDom.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.Convention.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.Hosting.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.Runtime.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Composition.TypedParts.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Configuration.ConfigurationManager.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Data.SqlClient.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Drawing.Common.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Memory.Data.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Runtime.Caching.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Security.Cryptography.ProtectedData.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Security.Permissions.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\System.Windows.Extensions.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-arm64\native\sni.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-x64\native\sni.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win-x86\native\sni.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\unix\lib\netcoreapp2.1\System.Data.SqlClient.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.csproj.AssemblyReference.cache
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\rpswa.dswa.cache.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.GeneratedMSBuildEditorConfig.editorconfig
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.AssemblyInfoInputs.cache
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.AssemblyInfo.cs
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.csproj.CoreCompileInputs.cache
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.MvcApplicationPartsAssemblyInfo.cache
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.RazorAssemblyInfo.cache
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.RazorAssemblyInfo.cs
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.sourcelink.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\rjimswa.dswa.cache.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\scopedcss\bundle\SportsStore.styles.css
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\ujfpjyaixz-pxmuydio4a.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\3srk89efki-ake88tdf3b.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\45e1jsyw5i-ayfj052jjt.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\c4jcy20o8c-xcxfp45jgc.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\troxnsoer0-nkcqr5fm47.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\sjod16oc29-tapfout1aq.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\7d296awyo7-396hy2b0v9.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\sjp3aknq2p-398qfyu6pv.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\compressed\fqq4p9w3it-szkejg5b4z.gz
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.build.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.build.json.cache
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.development.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsSt.D81B86A7.Up2Date
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\refint\SportsStore.dll
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.pdb
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\SportsStore.genruntimeconfig.cache
+D:\Mau thiet ke cho phan mem\Website_Sell_accessories_proxy\obj\Debug\net9.0\ref\SportsStore.dll

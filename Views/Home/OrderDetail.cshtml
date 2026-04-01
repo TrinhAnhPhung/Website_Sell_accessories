@@ -1,33 +1,96 @@
-@model SportsStore.Models.Order
+﻿@model SportsStore.Models.Order
 @{
     ViewBag.Title = "Chi tiết đơn hàng";
     Layout = "~/Views/Shared/_Layout.cshtml";
     string Badge(string status) {
         status = (status ?? "").ToLower();
-        if (status.Contains("pending")) return "background:#fff3cd;color:#856404;border:1px solid #ffeeba;";
-        if (status.Contains("processing")) return "background:#e7f1ff;color:#084298;border:1px solid #b6d4fe;";
-        if (status.Contains("shipped")) return "background:#e2f7e2;color:#0f5132;border:1px solid #badbcc;";
+        if (status.Contains("pending")) return "background:#fff6e6;color:#b26b00;border:1px solid #ffe0b3;";
+        if (status.Contains("processing") || status.Contains("prepar")) return "background:#e7f1ff;color:#084298;border:1px solid #b6d4fe;";
+        if (status.Contains("shipped") || status.Contains("intransit")) return "background:#e8f7ff;color:#0b567d;border:1px solid #b9e6ff;";
         if (status.Contains("delivered")) return "background:#e2f7e2;color:#0f5132;border:1px solid #badbcc;";
         if (status.Contains("cancel")) return "background:#fde2e1;color:#842029;border:1px solid #f5c2c7;";
         return "background:#f0f0f0;color:#333;border:1px solid #e0e0e0;";
     }
+
+    bool CanCancel(string status)
+    {
+        var s = (status ?? "").ToLower();
+        return s.Contains("pending") || s.Contains("processing") || s.Contains("confirmed") || s.Contains("prepar");
+    }
 }
 
-<div class="container" style="max-width:1024px;margin:20px auto;">
-    <a href="@Url.Action("OrderHistory","Home")" style="text-decoration:none;">← Quay lại lịch sử đơn hàng</a>
+<style>
+    .order-hero {
+        background: linear-gradient(135deg, #fff5ff 0%, #e8f0ff 100%);
+        padding: 20px 24px;
+        border-radius: 20px;
+        border: 1px solid #f2e8ff;
+        box-shadow: 0 12px 30px rgba(86, 63, 141, 0.12);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .order-cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;}
+    .card-soft {
+        background: #fff;
+        border-radius: 16px;
+        padding: 16px 18px;
+        box-shadow: 0 10px 28px rgba(24,39,75,0.08);
+        border:1px solid #eef0f6;
+    }
+    .table-clean thead { background:#f8f9fb; }
+    .table-clean th, .table-clean td { padding:12px 10px; border-bottom:1px solid #eef0f6; }
+    .pill-btn {
+        border-radius: 12px;
+        padding: 12px 18px;
+        border: none;
+        font-weight: 600;
+        letter-spacing: 0.1px;
+        cursor: pointer;
+    }
+    .btn-primary-soft { background: linear-gradient(135deg, #6c5dd3, #9c8df2); color:#fff; }
+    .btn-ghost { background:#fff; border:1px solid #dfe3ec; color:#3c4260; }
+    .cancel-note { width:100%; border:1px solid #e2e6ed; border-radius:10px; padding:10px 12px; resize:vertical; }
+    @@media(max-width:768px){
+        .order-cards{grid-template-columns:1fr;}
+        .order-hero{flex-direction:column;}
+    }
+</style>
 
-    <div style="margin-top:12px;">
-        <h2>Đơn hàng #@Model.OrderID</h2>
-        <div style="color:#666;font-size:13px;margin-bottom:8px;">
-            Ngày đặt: @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")
+<div class="container" style="max-width:1120px;margin:20px auto 40px;">
+    <a href="@Url.Action("OrderHistory","Home")" style="text-decoration:none;color:#6c5dd3;font-weight:600;">← Quay lại lịch sử đơn hàng</a>
+
+    <div class="order-hero" style="margin-top:12px;">
+        <div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <h2 style="margin:0;">Đơn hàng #@Model.OrderID</h2>
+                <span style="padding:6px 12px;border-radius:999px; font-size:12px; @(Badge(Model.Status))">
+                    @Model.Status
+                </span>
+            </div>
+            <div style="color:#666;font-size:13px;margin-top:6px;">
+                Ngày đặt: @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")
+            </div>
         </div>
-        <span style="padding:6px 12px;border-radius:999px; font-size:12px; @(Badge(Model.Status))">
-            @Model.Status
-        </span>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            @if (CanCancel(Model.Status))
+            {
+                <form asp-action="CancelOrder" asp-controller="Home" method="post" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="orderId" value="@Model.OrderID" />
+                    <input class="cancel-note" name="reason" placeholder="Lý do hủy (tuỳ chọn)" style="width:220px;" />
+                    <button type="submit" class="pill-btn btn-ghost" onclick="return confirm('Bạn chắc chắn muốn hủy đơn này?');">
+                        Hủy đơn
+                    </button>
+                </form>
+            }
+            <a class="pill-btn btn-primary-soft" href="@Url.Action("Products","Home")">Tiếp tục mua sắm</a>
+        </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
-        <div class="card" style="padding:16px;">
+    <div class="order-cards">
+        <div class="card-soft">
             <h4>Thông tin nhận hàng</h4>
             <div><strong>Họ tên:</strong> @Model.CustomerName</div>
             <div><strong>Điện thoại:</strong> @Model.Phone</div>
@@ -38,14 +101,14 @@
             }
         </div>
 
-        <div class="card" style="padding:16px;">
+        <div class="card-soft">
             <h4>Thanh toán</h4>
             <div><strong>Tổng tiền:</strong> @String.Format("{0:N0}đ", Model.TotalAmount)</div>
             <div><strong>Trạng thái:</strong> @Model.Status</div>
         </div>
     </div>
 
-    <div class="card" style="padding:16px;margin-top:16px;">
+    <div class="card-soft" style="margin-top:16px;">
         <h4>Sản phẩm</h4>
         @if (Model.OrderDetails == null || !Model.OrderDetails.Any())
         {
@@ -53,7 +116,7 @@
         }
         else
         {
-            <table class="table">
+            <table class="table-clean" style="width:100%;border-collapse:collapse;">
                 <thead>
                     <tr>
                         <th>Sản phẩm</th>
@@ -77,9 +140,5 @@
                 </tbody>
             </table>
         }
-    </div>
-
-    <div style="margin-top:16px;">
-        <a class="btn btn-primary" href="@Url.Action("Products","Home")">Tiếp tục mua sắm</a>
     </div>
 </div>

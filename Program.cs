@@ -2,6 +2,10 @@
 using Microsoft.EntityFrameworkCore; // Add this for UseSqlServer and DbContext
 using SportsStore.Models;
 using SportsStore.Services;
+using SportsStore.Services.Interfaces;
+using SportsStore.Services.PaymentProcessors;
+using SportsStore.Services.Commands;
+using SportsStore.Services.Commands.Orders;
 using System;
 using System.IO;
 
@@ -64,8 +68,26 @@ builder.Services.AddDbContext<StoreDbContext>(opts => {
 builder.Services.AddScoped<IStoreRepository, EFStoreRepository>();
 builder.Services.AddScoped<ICloudinaryService, CloudinaryService>();
 
-// Thêm các services mới cho hệ thống thanh toán & vận chuyển
+// Proxy Pattern: Đăng ký LoginService
+// RealLoginService là Real Subject, LoginProxyService là Proxy
+builder.Services.AddScoped<RealLoginService>();
+builder.Services.AddScoped<ILoginService, LoginProxyService>();
+
+// Factory Pattern: Đăng ký Payment Processors
+builder.Services.AddScoped<CodPaymentProcessor>();
+builder.Services.AddScoped<BankCardPaymentProcessor>();
+builder.Services.AddScoped<EWalletPaymentProcessor>();
+builder.Services.AddScoped<InternetBankingPaymentProcessor>();
+builder.Services.AddScoped<QRCodePaymentProcessor>();
+builder.Services.AddScoped<PaymentProcessorFactory>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
+builder.Services.AddScoped<ICommandDispatcher, CommandDispatcher>();
+builder.Services.AddScoped<ICommandHandler<UpdateOrderStatusCommand, CommandResult>, UpdateOrderStatusCommandHandler>();
+builder.Services.AddScoped<ICommandHandler<CancelOrderCommand, CommandResult>, CancelOrderCommandHandler>();
+builder.Services.AddScoped<ICommandHandler<RefundOrderCommand, CommandResult>, RefundOrderCommandHandler>();
+builder.Services.AddScoped<IOrderStateService, OrderStateService>();
+
+// Thêm các services mới cho hệ thống thanh toán & vận chuyển
 builder.Services.AddScoped<IShippingService, ShippingService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<IGoogleMapsService, GoogleMapsService>();
@@ -76,7 +98,7 @@ builder.Services.AddScoped<IAddressService, AddressService>();
 builder.Services.AddHttpClient<IAddressService, AddressService>();
 
 // Tạm thời comment background service cho đến khi database được setup đầy đủ
-// builder.Services.AddHostedService<NotificationBackgroundService>();
+builder.Services.AddHostedService<NotificationBackgroundService>();
 
 // Thêm configuration cho external services
 builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>

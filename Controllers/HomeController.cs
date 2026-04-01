@@ -8,7 +8,11 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic; // Added for List
 using System.IO; // For Path, Directory, FileStream
+using System.Text.Json;
 using SportsStore.Services;
+using SportsStore.Services.Interfaces;
+using SportsStore.Services.Commands;
+using SportsStore.Services.Commands.Orders;
 
 namespace SportsStore.Controllers
 {
@@ -18,14 +22,29 @@ namespace SportsStore.Controllers
         private readonly DB_Entities _db;
         private readonly IStoreRepository repository; // ĐÃ THÊM 'readonly' CHO CẢ IStoreRepository
         private readonly ICloudinaryService _cloudinaryService;
+        private readonly ILoginService _loginService; // Proxy Pattern
+        private readonly IPaymentService _paymentService;
+        private readonly IOrderStateService _orderStateService;
+        private readonly ICommandDispatcher _dispatcher;
 
-        
+
         // Hệ thống DI sẽ tiêm cả hai DbContext và Repository vào đây.
-        public HomeController(DB_Entities db, IStoreRepository repo, ICloudinaryService cloudinaryService)
+        public HomeController(
+            DB_Entities db,
+            IStoreRepository repo,
+            ICloudinaryService cloudinaryService,
+            ILoginService loginService,
+            IPaymentService paymentService,
+            IOrderStateService orderStateService,
+            ICommandDispatcher dispatcher)
         {
             _db = db;
             repository = repo;
             _cloudinaryService = cloudinaryService;
+            _loginService = loginService;
+            _paymentService = paymentService;
+            _orderStateService = orderStateService;
+            _dispatcher = dispatcher;
             
             // Tạo bảng DiscountCodes nếu chưa có
             EnsureDiscountTableExists();
@@ -392,29 +411,33 @@ namespace SportsStore.Controllers
             return View();
         }
 
-        // Xử lý Đăng nhập: Kiểm tra thông tin, lưu Session/Cookie và điều hướng theo Role
+        // Xử lý Đăng nhập: Sử dụng Proxy Pattern để kiểm soát số lần đăng nhập thất bại
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Login(string email, string password, bool rememberMe = false)
         {
             if (ModelState.IsValid && !string.IsNullOrEmpty(email) && !string.IsNullOrEmpty(password))
             {
-                var f_password = GetMD5(password);
-                // Sử dụng == thay vì .Equals() để tránh SqlNullValueException
-                var user = _db.Users.FirstOrDefault(s => s.email == email && s.password == f_password);
-                
-                if (user != null)
+                // Gọi LoginService (Proxy) thay vì truy vấn DB trực tiếp
+                var result = _loginService.Login(email, password);
+
+                // Nếu tài khoản đang bị khóa do nhập sai nhiều lần
+                if (result.IsLockedOut)
                 {
-                    // Lấy Role và xử lý null/whitespace
-                    var userRole = string.IsNullOrWhiteSpace(user.Role) ? "User" : user.Role.Trim();
-                    
+                    ViewBag.error = result.Message;
+                    ViewBag.isLockedOut = true;
+                    ViewBag.remainingSeconds = result.RemainingSeconds;
+                    return View();
+                }
+
+                if (result.Success)
+                {
                     // Lưu thông tin vào Session
-                    var fullName = (user.FirstName ?? "") + " " + (user.LastName ?? "");
-                    HttpContext.Session.SetString("FullName", fullName.Trim());
-                    HttpContext.Session.SetString("Email", user.email ?? "");
-                    HttpContext.Session.SetInt32("idUser", user.idUser);
-                    HttpContext.Session.SetString("Role", userRole);
-                    
+                    HttpContext.Session.SetString("FullName", result.FullName);
+                    HttpContext.Session.SetString("Email", result.Email);
+                    HttpContext.Session.SetInt32("idUser", result.UserId);
+                    HttpContext.Session.SetString("Role", result.Role);
+
                     // Đăng nhập nhanh (Remember Me) - Lưu Cookie
                     if (rememberMe)
                     {
@@ -422,49 +445,36 @@ namespace SportsStore.Controllers
                         {
                             Expires = DateTime.Now.AddDays(30),
                             HttpOnly = true,
-                            Secure = false, // Đặt true nếu dùng HTTPS
+                            Secure = false,
                             SameSite = SameSiteMode.Lax
                         };
-                        HttpContext.Response.Cookies.Append("RememberMe", user.idUser.ToString(), cookieOptions);
+                        HttpContext.Response.Cookies.Append("RememberMe", result.UserId.ToString(), cookieOptions);
                     }
-                    
+
                     // Đảm bảo Session được lưu trước khi redirect
                     try
                     {
                         HttpContext.Session.CommitAsync().Wait();
                     }
-                    catch
-                    {
-                        // Nếu commit lỗi, vẫn tiếp tục (session sẽ được lưu tự động)
-                    }
-                    
+                    catch { }
+
                     // Kiểm tra và chuyển hướng theo Role
-                    // Nếu Role là Admin, chuyển đến Admin Dashboard
-                    if (string.Equals(userRole, "Admin", StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(result.Role, "Admin", StringComparison.OrdinalIgnoreCase))
                     {
-                        // Chuyển hướng đến Admin Dashboard
                         return RedirectToAction("Dashboard", "Admin");
                     }
-                    
-                    // Nếu không phải Admin, chuyển đến trang chủ
+
                     return RedirectToAction("Index", "Home");
                 }
                 else
                 {
-                    // Kiểm tra xem email có tồn tại không (để debug)
-                    var emailExists = _db.Users.Any(u => u.email == email);
-                    if (emailExists)
-                    {
-                        ViewBag.error = "Mật khẩu không đúng!";
-                }
-                else
-                {
-                        ViewBag.error = "Email không tồn tại trong hệ thống!";
-                    }
+                    // Đăng nhập thất bại (chưa bị khóa)
+                    ViewBag.error = result.Message;
+                    ViewBag.failedAttempts = result.FailedAttempts;
                     return View();
                 }
             }
-            
+
             // Nếu ModelState không hợp lệ
             ViewBag.error = "Vui lòng nhập đầy đủ email và mật khẩu!";
             return View();
@@ -1462,7 +1472,7 @@ namespace SportsStore.Controllers
         // Xử lý Đặt hàng: Tạo đơn hàng mới và lưu vào database
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult PlaceOrder(int? selectedAddressId, string orderNotes, string customerName, string address, string phone)
+        public async Task<IActionResult> PlaceOrder(int? selectedAddressId, int? selectedPaymentId, string orderNotes, string customerName, string address, string phone, string paymentData)
         {
             var userId = HttpContext.Session.GetInt32("idUser");
             if (userId == null)
@@ -1470,15 +1480,54 @@ namespace SportsStore.Controllers
                 return RedirectToAction("Login", "Home");
             }
 
-            // Nếu người dùng chọn địa chỉ từ danh sách
+            var user = _db.Users.Find(userId);
+            DeliveryAddress deliveryAddress = null;
+
+            // Ưu tiên địa chỉ được chọn từ giao diện
             if (selectedAddressId.HasValue)
             {
-                var deliveryAddress = _db.DeliveryAddresses.FirstOrDefault(da => da.Id == selectedAddressId.Value && da.UserId == userId.Value);
-                if (deliveryAddress != null)
+                deliveryAddress = _db.DeliveryAddresses
+                    .FirstOrDefault(da => da.Id == selectedAddressId.Value && da.UserId == userId.Value);
+            }
+
+            // Nếu không tìm thấy (hoặc chưa chọn), lấy địa chỉ mặc định gần nhất
+            if (deliveryAddress == null)
+            {
+                deliveryAddress = _db.DeliveryAddresses
+                    .Where(da => da.UserId == userId.Value)
+                    .OrderByDescending(da => da.IsDefault)
+                    .ThenByDescending(da => da.CreatedDate)
+                    .FirstOrDefault();
+            }
+
+            // Điền thông tin liên hệ từ địa chỉ đã chọn / mặc định
+            if (deliveryAddress != null)
+            {
+                customerName = string.IsNullOrWhiteSpace(customerName) ? deliveryAddress.RecipientName : customerName;
+                address = string.IsNullOrWhiteSpace(address) ? deliveryAddress.GetDisplayAddress() : address;
+                phone = string.IsNullOrWhiteSpace(phone) ? deliveryAddress.PhoneNumber : phone;
+            }
+
+            // Fallback: dùng thông tin hồ sơ người dùng nếu vẫn thiếu
+            if (user != null)
+            {
+                if (string.IsNullOrWhiteSpace(customerName))
                 {
-                    customerName = deliveryAddress.RecipientName;
-                    address = deliveryAddress.GetDisplayAddress(); // Sử dụng hàm helper để lấy địa chỉ đầy đủ
-                    phone = deliveryAddress.PhoneNumber;
+                    var fullName = user.FullName();
+                    if (!string.IsNullOrWhiteSpace(fullName))
+                    {
+                        customerName = fullName;
+                    }
+                }
+
+                if (string.IsNullOrWhiteSpace(phone) && !string.IsNullOrWhiteSpace(user.Phone))
+                {
+                    phone = user.Phone;
+                }
+
+                if (string.IsNullOrWhiteSpace(address) && !string.IsNullOrWhiteSpace(user.Address))
+                {
+                    address = user.Address;
                 }
             }
 
@@ -1490,16 +1539,34 @@ namespace SportsStore.Controllers
 
             if (string.IsNullOrEmpty(customerName) || string.IsNullOrEmpty(address) || string.IsNullOrEmpty(phone))
             {
-                ViewBag.Error = "Vui lòng điền đầy đủ thông tin";
+                ViewBag.Error = "Vui lòng chọn địa chỉ giao hàng hoặc cập nhật thông tin liên hệ.";
                 ViewBag.Cart = cart;
                 ViewBag.CartTotal = Models.Cart.GetCartTotal(HttpContext);
-                var user = _db.Users.Find(userId);
+                ViewBag.User = user;
+                return View("Checkout");
+            }
+
+            if (!selectedPaymentId.HasValue || selectedPaymentId.Value <= 0)
+            {
+                ViewBag.Error = "Vui lòng chọn phương thức thanh toán.";
+                ViewBag.Cart = cart;
+                ViewBag.CartTotal = Models.Cart.GetCartTotal(HttpContext);
                 ViewBag.User = user;
                 return View("Checkout");
             }
 
             try
             {
+                var paymentMethod = _db.PaymentMethods.FirstOrDefault(pm => pm.Id == selectedPaymentId.Value && pm.IsActive);
+                if (paymentMethod == null)
+                {
+                    ViewBag.Error = "Phương thức thanh toán không hợp lệ.";
+                    ViewBag.Cart = cart;
+                    ViewBag.CartTotal = Models.Cart.GetCartTotal(HttpContext);
+                    ViewBag.User = user;
+                    return View("Checkout");
+                }
+
                 var order = new Order
                 {
                     UserID = userId.Value,
@@ -1530,12 +1597,90 @@ namespace SportsStore.Controllers
                 }
 
                 _db.SaveChanges();
+                await _orderStateService.ChangeStatusAsync(
+                    order,
+                    OrderStatus.Pending,
+                    "Order created",
+                    user?.FullName() ?? customerName ?? "customer");
 
                 // Xóa giỏ hàng sau khi đặt hàng thành công
                 Models.Cart.ClearCart(HttpContext);
 
-                // Điều hướng sang trang thanh toán bằng QR
-                return RedirectToAction("PayWithQr", new { orderId = order.OrderID });
+                // Gọi Payment Service + Factory để xử lý đúng processor
+                var paymentDataDict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                if (!string.IsNullOrWhiteSpace(paymentData))
+                {
+                    try
+                    {
+                        paymentDataDict = JsonSerializer.Deserialize<Dictionary<string, string>>(paymentData) 
+                                          ?? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                    }
+                    catch { /* Ignore malformed JSON */ }
+                }
+
+                paymentDataDict.TryGetValue("cardNumber", out var cardNumber);
+                paymentDataDict.TryGetValue("cardholderName", out var cardholderName);
+                paymentDataDict.TryGetValue("expiryMonth", out var expiryMonth);
+                paymentDataDict.TryGetValue("expiryYear", out var expiryYear);
+                paymentDataDict.TryGetValue("cvv", out var cvv);
+
+                var paymentRequest = new PaymentRequest
+                {
+                    OrderId = order.OrderID,
+                    PaymentMethodId = paymentMethod.Id,
+                    Amount = order.TotalAmount,
+                    Currency = "VND",
+                    UserId = userId.Value,
+                    ReturnUrl = Url.Action("OrderSuccess", "Home", new { orderId = order.OrderID }, Request.Scheme),
+                    Description = orderNotes,
+                    CardNumber = cardNumber,
+                    CardholderName = cardholderName,
+                    ExpiryMonth = expiryMonth,
+                    ExpiryYear = expiryYear,
+                    CVV = cvv
+                };
+
+                var paymentResult = await _paymentService.ProcessPaymentAsync(paymentRequest);
+
+                // Cập nhật trạng thái đơn theo kết quả thanh toán
+                if (paymentResult != null)
+                {
+                    var targetStatus = MapPaymentToOrderStatus(paymentResult);
+                    await _orderStateService.ChangeStatusAsync(
+                        order,
+                        targetStatus,
+                        $"Payment status: {paymentResult.PaymentStatus ?? "Pending"}",
+                        user?.FullName() ?? "system");
+                }
+
+                // Điều hướng theo loại payment
+                switch (paymentMethod.PaymentType)
+                {
+                    case PaymentType.COD:
+                    case PaymentType.BankCard:
+                        // BankCard mock xử lý tại backend (90% thành công). Hiển thị trang thành công/ thất bại.
+                        if (!paymentResult.Success)
+                        {
+                            TempData["PaymentError"] = paymentResult.Message;
+                            return RedirectToAction("OrderTracking", new { orderId = order.OrderID });
+                        }
+                        return RedirectToAction("OrderSuccess", new { orderId = order.OrderID });
+
+                    case PaymentType.QRCode:
+                        return RedirectToAction("PayWithQr", new { orderId = order.OrderID });
+
+                    case PaymentType.EWallet:
+                    case PaymentType.InternetBanking:
+                        if (!string.IsNullOrWhiteSpace(paymentResult.RedirectUrl))
+                        {
+                            return Redirect(paymentResult.RedirectUrl);
+                        }
+                        // Fallback nếu chưa có redirect cụ thể
+                        return RedirectToAction("OrderTracking", new { orderId = order.OrderID });
+
+                    default:
+                        return RedirectToAction("OrderTracking", new { orderId = order.OrderID });
+                }
             }
             catch (Exception ex)
             {
@@ -1543,7 +1688,6 @@ namespace SportsStore.Controllers
                 ViewBag.Error = "Có lỗi xảy ra khi đặt hàng: " + fullMessage;
                 ViewBag.Cart = cart;
                 ViewBag.CartTotal = Models.Cart.GetCartTotal(HttpContext);
-                var user = _db.Users.Find(userId);
                 ViewBag.User = user;
                 return View("Checkout");
             }
@@ -1571,6 +1715,26 @@ namespace SportsStore.Controllers
             return string.Join(" | ", messages);
         }
 
+        private OrderStatus MapPaymentToOrderStatus(PaymentResult paymentResult)
+        {
+            if (paymentResult == null)
+            {
+                return OrderStatus.Pending;
+            }
+
+            if (string.Equals(paymentResult.PaymentStatus, "Paid", StringComparison.OrdinalIgnoreCase))
+            {
+                return OrderStatus.Confirmed;
+            }
+
+            if (string.Equals(paymentResult.PaymentStatus, "Failed", StringComparison.OrdinalIgnoreCase))
+            {
+                return OrderStatus.Cancelled;
+            }
+
+            return OrderStatus.Pending;
+        }
+
         // Trang Thanh toán QR: Hiển thị mã QR để chuyển khoản
         public IActionResult PayWithQr(int orderId)
         {
@@ -1593,7 +1757,7 @@ namespace SportsStore.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult ConfirmPayment(int orderId)
+        public async Task<IActionResult> ConfirmPayment(int orderId)
         {
             var userId = HttpContext.Session.GetInt32("idUser");
             if (userId == null) return RedirectToAction("Login", "Home");
@@ -1601,9 +1765,16 @@ namespace SportsStore.Controllers
             var order = _db.Orders.FirstOrDefault(o => o.OrderID == orderId && o.UserID == userId.Value);
             if (order == null) return NotFound();
 
-            // Đánh dấu đã thanh toán và chuyển sang trạng thái xử lý
-            order.Status = "Processing"; // giả định đã nhận được thanh toán
-            _db.SaveChanges();
+            var result = await _orderStateService.ChangeStatusAsync(
+                order,
+                OrderStatus.Processing,
+                "Payment confirmed manually",
+                order.CustomerName);
+
+            if (!result.Success)
+            {
+                TempData["PaymentError"] = result.Message;
+            }
 
             return RedirectToAction("ShippingStatus", new { orderId = orderId });
         }
@@ -1621,6 +1792,57 @@ namespace SportsStore.Controllers
             if (order == null) return NotFound();
 
             return View(order);
+        }
+
+        // Hủy đơn (user chỉ được hủy trước khi shop giao hàng)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CancelOrder(int orderId, string reason = "")
+        {
+            var userId = HttpContext.Session.GetInt32("idUser");
+            if (userId == null) return RedirectToAction("Login", "Home");
+
+            var order = _db.Orders.FirstOrDefault(o => o.OrderID == orderId && o.UserID == userId.Value);
+            if (order == null) return RedirectToAction("OrderHistory");
+
+            // Chỉ cho hủy nếu chưa giao cho đơn vị vận chuyển
+            if (!Enum.TryParse<OrderStatus>(order.Status, true, out var currentStatus))
+            {
+                currentStatus = OrderStatus.Pending;
+            }
+
+            var lockedStatuses = new[]
+            {
+                OrderStatus.Shipped,
+                OrderStatus.InTransit,
+                OrderStatus.OutForDelivery,
+                OrderStatus.Delivered,
+                OrderStatus.Returned,
+                OrderStatus.Refunded
+            };
+
+            if (lockedStatuses.Contains(currentStatus))
+            {
+                TempData["ErrorMessage"] = "Đơn đã được gửi/đang giao, không thể hủy.";
+                return RedirectToAction("OrderTracking", new { orderId });
+            }
+
+            var fullName = _db.Users.Find(userId.Value)?.FullName() ?? "user";
+            var cmd = new CancelOrderCommand(
+                orderId,
+                string.IsNullOrWhiteSpace(reason) ? "Người dùng yêu cầu hủy trước khi giao" : reason,
+                fullName);
+
+            var result = await _dispatcher.SendAsync<CancelOrderCommand, CommandResult>(cmd);
+
+            if (!result.Success)
+            {
+                TempData["ErrorMessage"] = result.Message;
+                return RedirectToAction("OrderTracking", new { orderId });
+            }
+
+            TempData["SuccessMessage"] = "Đã hủy đơn hàng.";
+            return RedirectToAction("OrderHistory");
         }
 
         // Trang Đặt hàng thành công: Thông báo kết quả

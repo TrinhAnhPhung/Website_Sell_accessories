@@ -1,3 +1,9 @@
+@using System;
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    var antiForgeryTokens = Antiforgery.GetAndStoreTokens(Context);
+}
+
 ﻿<!DOCTYPE html>
 <html>
 <head>
@@ -9,6 +15,7 @@
     <script src="~/Home/script/slider.js"></script>
     <script src="~/Home/script/site.js"></script>
     <meta name="viewport" content="width=device-width" />
+    <meta name="request-verification-token" content="@antiForgeryTokens.RequestToken" />
     <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
     <title>@(ViewBag.Title ?? $"{ViewContext.RouteData.Values["controller"]} - My Website")</title>
@@ -107,10 +114,11 @@
                 @{
                     var fullName = Context.Session.GetString("FullName");
                     var role = Context.Session.GetString("Role");
+                    var isCustomer = !string.IsNullOrEmpty(fullName) && !string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
                 }
                 @if (!string.IsNullOrEmpty(fullName))
                 {
-                    @if (role == "Admin")
+                    if (role == "Admin")
                     {
                         <span class="user-name">@fullName</span>
                         <a href="@Url.Action("Dashboard", "Admin")" class="auth-link">Admin</a>
@@ -118,14 +126,53 @@
                     else
                     {
                         <a href="@Url.Action("Profile", "Home")" class="auth-link user-name">@fullName</a>
+
+                        @if (isCustomer)
+                        {
+                            <div class="notification-center"
+                                 data-notification-root
+                                 data-latest-url="@Url.Action("Latest", "Notification")"
+                                 data-unread-url="@Url.Action("UnreadCount", "Notification")"
+                                 data-mark-read-url="@Url.Action("MarkAsRead", "Notification")"
+                                 data-mark-all-url="@Url.Action("MarkAllAsRead", "Notification")">
+                                <button class="notification-bell" type="button" data-notification-bell aria-label="Thông báo">
+                                    <i class="ri-notification-3-line"></i>
+                                    <span class="notification-badge is-hidden" data-notification-count>0</span>
+                                </button>
+                                <div class="notification-dropdown" data-notification-dropdown>
+                                    <div class="notification-dropdown__header">
+                                        <div>
+                                            <p class="notification-title">Thông báo</p>
+                                            <span class="notification-subtitle">Cập nhật đơn hàng & ưu đãi</span>
+                                        </div>
+                                        <button type="button" class="notification-mark-all" data-notification-mark-all>Đánh dấu đã đọc</button>
+                                    </div>
+                                    <div class="notification-loader" data-notification-loader>
+                                        <span class="loader-dot"></span>
+                                        <span class="loader-dot"></span>
+                                        <span class="loader-dot"></span>
+                                    </div>
+                                    <div class="notification-list" data-notification-list>
+                                        <div class="notification-empty" data-notification-empty>
+                                            <i class="ri-inbox-line"></i>
+                                            <p>Chưa có thông báo</p>
+                                        </div>
+                                    </div>
+                                    <div class="notification-footer">
+                                        <a href="@Url.Action("OrderHistory", "Home")">Xem lịch sử đơn hàng</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
                     }
+
                     <span class="separator">|</span>
                     <a href="@Url.Action("Logout", "Home")" class="auth-link">Thoát</a>
                 }
                 else
                 {
                     <a href="@Url.Action("Login", "Home")" class="auth-link">Đăng nhập</a>
-                <span class="separator">|</span>
+                    <span class="separator">|</span>
                     <a href="@Url.Action("Register", "Home")" class="auth-link">Đăng ký</a>
                 }
                 <a href="@Url.Action("Cart", "Home")" class="cart-icon">

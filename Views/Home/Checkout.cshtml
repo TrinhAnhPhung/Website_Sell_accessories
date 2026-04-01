@@ -76,31 +76,89 @@
 
                 <!-- Chi tiết thanh toán -->
                 <div class="payment-details" id="paymentDetails" style="display: none;">
-                    <div class="card-payment-form">
-                        <div class="form-group">
-                            <label>Số thẻ</label>
-                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+                    <!-- Panel: Thẻ ngân hàng (quẹt thẻ) -->
+                    <div id="bankCardPanel" class="payment-detail-panel" style="display: none;">
+                        <div class="card-terminal">
+                            <div class="terminal-screen">
+                                <span class="terminal-amount-label">Số tiền</span>
+                                <span class="terminal-amount" id="terminalAmount">0 ₫</span>
+                                <span class="terminal-hint">Đưa thẻ vào khe hoặc nhập thông tin bên dưới</span>
+                            </div>
+                            <div class="terminal-slot"></div>
                         </div>
-                        <div class="form-row">
+                        <div class="card-payment-form">
                             <div class="form-group">
-                                <label>MM/YY</label>
-                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" />
+                                <label>Số thẻ</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>MM/YY</label>
+                                    <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" />
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" id="cardCVV" placeholder="123" maxlength="4" />
+                                </div>
                             </div>
                             <div class="form-group">
-                                <label>CVV</label>
-                                <input type="text" id="cardCVV" placeholder="123" maxlength="4" />
+                                <label>Tên chủ thẻ</label>
+                                <input type="text" id="cardholderName" placeholder="NGUYEN VAN A" />
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="saveCard" />
+                                    <span class="checkmark"></span>
+                                    Lưu thẻ cho lần mua tiếp theo
+                                </label>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label>Tên chủ thẻ</label>
-                            <input type="text" id="cardholderName" placeholder="NGUYEN VAN A" />
+                    </div>
+
+                    <!-- Panel: MoMo -->
+                    <div id="momoPanel" class="payment-detail-panel" style="display: none;">
+                        <div class="momo-card">
+                            <div class="momo-header">
+                                <img src="/images/payment/momo.png" alt="MoMo" />
+                                <div>
+                                    <p class="momo-title">Thanh toán qua MoMo</p>
+                                    <p class="momo-sub">Quét mã hoặc nhập mã giao dịch</p>
+                                </div>
+                            </div>
+                            <div class="momo-code-box">
+                                <span class="code-label">Mã MoMo</span>
+                                <span class="momo-code" id="momoDynamicCode">MOJI-MOMO-0000</span>
+                                <p class="momo-hint">Mã sẽ hiển thị lại ở bước xác nhận và trong callback.</p>
+                            </div>
+                            <div class="momo-actions">
+                                <button type="button" class="momo-btn" onclick="copyMomoCode()">
+                                    <i class="fas fa-copy"></i> Sao chép mã
+                                </button>
+                                <button type="button" class="momo-btn ghost" onclick="showMomoGuide()">
+                                    <i class="fas fa-mobile-alt"></i> Hướng dẫn quét
+                                </button>
+                            </div>
+                            <ol class="momo-steps">
+                                <li>Mở app MoMo → Chọn Quét mã.</li>
+                                <li>Dán / nhập mã ở trên hoặc quét QR tại bước tiếp theo.</li>
+                                <li>Xác nhận thanh toán và quay lại trang để hoàn tất.</li>
+                            </ol>
                         </div>
-                        <div class="form-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="saveCard" />
-                                <span class="checkmark"></span>
-                                Lưu thẻ cho lần mua tiếp theo
-                            </label>
+                    </div>
+
+                    <!-- Panel: Ví điện tử khác -->
+                    <div id="ewalletPanel" class="payment-detail-panel" style="display: none;">
+                        <div class="ewallet-box">
+                            <p><strong>Ví điện tử</strong></p>
+                            <p>Hệ thống sẽ chuyển bạn đến trang thanh toán của ví sau khi xác nhận.</p>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Không cần nhập thêm -->
+                    <div id="noExtraPanel" class="payment-detail-panel" style="display: none;">
+                        <div class="no-extra-box">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Phương thức này không cần thêm thông tin. Nhấn "Đặt hàng" để tiếp tục.</p>
                         </div>
                     </div>
                 </div>
@@ -181,6 +239,9 @@
                     <input type="hidden" id="selectedAddressId" name="selectedAddressId" />
                     <input type="hidden" id="selectedShippingId" name="selectedShippingId" />
                     <input type="hidden" id="selectedPaymentId" name="selectedPaymentId" />
+                    <input type="hidden" id="customerNameInput" name="customerName" />
+                    <input type="hidden" id="customerPhoneInput" name="phone" />
+                    <input type="hidden" id="customerAddressInput" name="address" />
                     <input type="hidden" id="orderNotesInput" name="orderNotes" />
                     <input type="hidden" id="paymentDataInput" name="paymentData" />
                     <input type="hidden" id="appliedCouponsInput" name="appliedCoupons" />
@@ -344,8 +405,10 @@
 let selectedAddress = null;
 let selectedShipping = null;
 let selectedPayment = null;
+let paymentMethods = [];
 let appliedCoupons = [];
 let currentCartTotal = @cartTotal;
+let addressCache = [];
 
 // Khởi tạo khi trang load
 document.addEventListener('DOMContentLoaded', function() {
@@ -513,11 +576,14 @@ async function loadUserAddresses() {
     try {
         const response = await fetch('/Home/GetUserAddresses');
         const addresses = await response.json();
+        addressCache = Array.isArray(addresses) ? addresses : [];
         
         const container = document.getElementById('addressSelection');
         if (!container) return;
         
         if (!addresses || addresses.length === 0) {
+            selectedAddress = null;
+            updateCustomerInfoInputs(null);
             container.innerHTML = `
                 <div class="no-address">
                     <i class="fas fa-map-marker-alt"></i>
@@ -640,6 +706,7 @@ async function loadPaymentMethods() {
     try {
         const response = await fetch('/Home/GetPaymentMethods');
         const methods = await response.json();
+        paymentMethods = methods || [];
         
         const container = document.getElementById('paymentOptions');
         if (!container || !methods || methods.length === 0) return;
@@ -652,7 +719,8 @@ async function loadPaymentMethods() {
                 
             html += `
                 <div class="payment-option ${index === 0 ? 'selected' : ''}" 
-                     onclick="selectPayment(${method.id})" data-payment-id="${method.id}">
+                     onclick="selectPayment(${method.id})" data-payment-id="${method.id}"
+                     data-payment-type="${method.type}" data-payment-name="${method.name}">
                     <div class="payment-radio">
                         <input type="radio" name="payment" value="${method.id}" 
                                ${index === 0 ? 'checked' : ''} />
@@ -710,6 +778,9 @@ function selectAddress(addressId) {
     selectedAddress = addressId;
     document.getElementById('selectedAddressId').value = addressId;
     
+    const selectedAddressData = addressCache.find(a => a.id === addressId);
+    updateCustomerInfoInputs(selectedAddressData);
+    
     // Update UI
     document.querySelectorAll('.address-option').forEach(option => {
         option.classList.remove('selected');
@@ -725,6 +796,20 @@ function selectAddress(addressId) {
     }
     
     validateForm();
+}
+
+function updateCustomerInfoInputs(address) {
+    const nameInput = document.getElementById('customerNameInput');
+    const phoneInput = document.getElementById('customerPhoneInput');
+    const addressInput = document.getElementById('customerAddressInput');
+
+    const recipientName = address ? (address.recipientName || address.name || '') : '';
+    const phone = address ? (address.recipientPhone || '') : '';
+    const fullAddress = address ? (address.fullAddress || '') : '';
+
+    if (nameInput) nameInput.value = recipientName;
+    if (phoneInput) phoneInput.value = phone;
+    if (addressInput) addressInput.value = fullAddress;
 }
 
 // Select shipping
@@ -769,8 +854,125 @@ function selectPayment(paymentId) {
         if (radio) radio.checked = true;
     }
     
+    const method = paymentMethods.find(m => m.id == paymentId);
+    renderPaymentDetails(method);
+
     updatePricing();
     validateForm();
+}
+
+function renderPaymentDetails(method) {
+    const paymentDetails = document.getElementById('paymentDetails');
+    const bankPanel = document.getElementById('bankCardPanel');
+    const momoPanel = document.getElementById('momoPanel');
+    const ewalletPanel = document.getElementById('ewalletPanel');
+    const noExtraPanel = document.getElementById('noExtraPanel');
+
+    // Hide all panels first
+    [bankPanel, momoPanel, ewalletPanel, noExtraPanel].forEach(panel => {
+        if (panel) panel.style.display = 'none';
+    });
+
+    if (!paymentDetails || !method) {
+        if (paymentDetails) paymentDetails.style.display = 'none';
+        return;
+    }
+
+    paymentDetails.style.display = 'block';
+    const type = (method.type || '').toLowerCase();
+    const name = (method.name || '').toLowerCase();
+
+    if (type === 'bankcard') {
+        if (bankPanel) bankPanel.style.display = 'block';
+        return;
+    }
+
+    if (type === 'ewallet') {
+        if (name.includes('momo')) {
+            const codeEl = document.getElementById('momoDynamicCode');
+            if (codeEl) codeEl.textContent = generateMomoCode();
+            if (momoPanel) momoPanel.style.display = 'block';
+        } else {
+            if (ewalletPanel) ewalletPanel.style.display = 'block';
+        }
+        return;
+    }
+
+    // Các loại còn lại (COD, QR, InternetBanking) không cần nhập thêm thông tin
+    if (noExtraPanel) noExtraPanel.style.display = 'block';
+}
+
+function generateMomoCode() {
+    const now = new Date();
+    const datePart = `${now.getFullYear().toString().slice(-2)}${(now.getMonth() + 1).toString().padStart(2, '0')}${now.getDate().toString().padStart(2, '0')}`;
+    const tail = now.getTime().toString().slice(-4);
+    return `MOJI-MOMO-${datePart}-${tail}`;
+}
+
+function buildPaymentDataPayload() {
+    const payload = {};
+    const method = paymentMethods.find(m => m.id == selectedPayment);
+    if (!method) return payload;
+
+    const type = (method.type || '').toLowerCase();
+    const name = (method.name || '').toLowerCase();
+
+    if (type === 'bankcard') {
+        const cardNumber = document.getElementById('cardNumber')?.value?.replace(/\s+/g, '');
+        const cardholderName = document.getElementById('cardholderName')?.value;
+        const cardExpiry = document.getElementById('cardExpiry')?.value;
+        const cardCVV = document.getElementById('cardCVV')?.value;
+
+        if (cardNumber) payload.cardNumber = cardNumber;
+        if (cardholderName) payload.cardholderName = cardholderName;
+        if (cardExpiry && cardExpiry.includes('/')) {
+            const parts = cardExpiry.split('/');
+            payload.expiryMonth = parts[0];
+            payload.expiryYear = parts[1]?.length === 2 ? `20${parts[1]}` : parts[1];
+        }
+        if (cardCVV) payload.cvv = cardCVV;
+    }
+
+    if (type === 'ewallet' && name.includes('momo')) {
+        const momoCode = document.getElementById('momoDynamicCode')?.textContent;
+        if (momoCode) payload.momoCode = momoCode;
+    }
+
+    return payload;
+}
+
+function copyMomoCode() {
+    const codeEl = document.getElementById('momoDynamicCode');
+    if (!codeEl) return;
+    const code = codeEl.textContent.trim();
+    navigator.clipboard?.writeText(code).then(() => {
+        showAlert('Đã sao chép mã MoMo', 'success');
+    }).catch(() => {
+        showAlert('Không sao chép được. Vui lòng thử lại.', 'error');
+    });
+}
+
+function showMomoGuide() {
+    showAlert('Mở MoMo → Quét mã → Dán mã nếu được yêu cầu → Xác nhận thanh toán.', 'info');
+}
+
+function isBankCardSelected() {
+    const method = paymentMethods.find(m => m.id == selectedPayment);
+    return method && (method.type || '').toLowerCase() === 'bankcard';
+}
+
+function isValidCardForm() {
+    const cardNumber = document.getElementById('cardNumber')?.value?.replace(/\s+/g, '') || '';
+    const cardholderName = document.getElementById('cardholderName')?.value?.trim() || '';
+    const cardExpiry = document.getElementById('cardExpiry')?.value?.trim() || '';
+    const cardCVV = document.getElementById('cardCVV')?.value?.trim() || '';
+
+    const numOk = /^\d{16,19}$/.test(cardNumber);
+    const cvvOk = /^\d{3,4}$/.test(cardCVV);
+    const expiryOk = /^([0][1-9]|1[0-2])\/\d{2}$/.test(cardExpiry);
+    const nameOk = cardholderName.length > 3;
+
+    return numOk && cvvOk && expiryOk && nameOk;
 }
 
 // Update pricing
@@ -815,6 +1017,8 @@ function updatePricing() {
     document.getElementById('paymentFee').textContent = formatCurrency(paymentFee);
     document.getElementById('totalAmount').textContent = formatCurrency(total);
     document.getElementById('orderTotalBtn').textContent = formatCurrency(total);
+    const terminalAmountEl = document.getElementById('terminalAmount');
+    if (terminalAmountEl) terminalAmountEl.textContent = formatCurrency(total);
     
     // Show/hide discount row
     const discountRow = document.querySelector('.discount-row');
@@ -990,6 +1194,12 @@ function validateAndSubmitOrder() {
         showAlert('Vui lòng chọn phương thức thanh toán', 'warning');
         return false;
     }
+
+    // Nếu chọn thẻ ngân hàng, bắt buộc nhập thông tin thẻ hợp lệ
+    if (isBankCardSelected() && !isValidCardForm()) {
+        showAlert('Vui lòng nhập đầy đủ thông tin thẻ (số thẻ, MM/YY, CVV, tên chủ thẻ).', 'warning');
+        return false;
+    }
     
     // Show confirmation modal
     showConfirmOrderModal();
@@ -1037,6 +1247,19 @@ async function processPayment() {
     if (!form) return;
     
     try {
+        // Kiểm tra lần nữa trước khi submit
+        if (isBankCardSelected() && !isValidCardForm()) {
+            showAlert('Thông tin thẻ chưa hợp lệ. Vui lòng kiểm tra lại.', 'error');
+            return;
+        }
+
+        // Build payment data payload and set hidden input
+        const paymentDataInput = document.getElementById('paymentDataInput');
+        if (paymentDataInput) {
+            const payload = buildPaymentDataPayload();
+            paymentDataInput.value = JSON.stringify(payload);
+        }
+
         // Show processing animation
         const processingElement = document.getElementById('paymentProcessing');
         const confirmDetails = document.getElementById('confirmDetails');
@@ -1175,6 +1398,257 @@ function deleteAddress(addressId) {
 
 .address-search {
     position: relative;
+}
+
+.payment-detail-panel {
+    background: #f9fbff;
+    border: 1px solid #e0e7ff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+    box-shadow: 0 10px 25px rgba(31, 41, 55, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.payment-detail-panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(31, 41, 55, 0.12);
+}
+
+.card-terminal {
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: #e5e7eb;
+    border-radius: 14px;
+    padding: 14px;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    margin-bottom: 14px;
+}
+
+.terminal-screen {
+    background: #0f172a;
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #1f2937;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.terminal-amount-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #9ca3af;
+}
+
+.terminal-amount {
+    font-size: 22px;
+    font-weight: 700;
+    color: #c7d2fe;
+}
+
+.terminal-hint {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.terminal-slot {
+    margin-top: 12px;
+    height: 10px;
+    background: linear-gradient(90deg, #0f172a, #1f2937, #0f172a);
+    border-radius: 6px;
+}
+
+.momo-card {
+    background: linear-gradient(135deg, #8724ff, #ff2d74);
+    color: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 10px 26px rgba(255,45,116,0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.momo-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.momo-header img {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #fff;
+    padding: 6px;
+}
+
+.momo-title {
+    font-weight: 700;
+    margin: 0;
+}
+
+.momo-sub {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.momo-actions {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0 6px;
+}
+
+.momo-btn {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.momo-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    background: rgba(255,255,255,0.28);
+}
+
+.momo-btn.ghost {
+    background: rgba(255,255,255,0.08);
+}
+
+.momo-code-box {
+    background: rgba(255,255,255,0.12);
+    border: 1px dashed rgba(255,255,255,0.4);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.code-label {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.momo-code {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin: 6px 0;
+}
+
+.momo-hint {
+    font-size: 12px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.momo-steps {
+    margin: 10px 0 0;
+    padding-left: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #f8fafc;
+    opacity: 0.92;
+}
+
+.ewallet-box {
+    background: #f2f8ff;
+    border: 1px dashed #8cb4ff;
+    border-radius: 12px;
+    padding: 14px;
+    color: #0f172a;
+}
+
+.no-extra-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f3f4f6;
+    border-radius: 10px;
+    padding: 12px;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+}
+
+/* Order summary refresh */
+.order-summary {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.summary-header {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    color: #fff;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.summary-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+.summary-header .item-count {
+    background: rgba(255,255,255,0.18);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.summary-items {
+    padding: 14px 16px 4px;
+}
+
+.summary-item {
+    border: 1px dashed #e5e7eb;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.price-breakdown {
+    padding: 0 16px 12px;
+}
+
+.price-row.total-row {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 8px;
+    padding-top: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.btn-order-now {
+    background: linear-gradient(90deg, #7c3aed, #6366f1);
+    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35);
+    border: none;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 0 16px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    font-weight: 800;
 }
 </style>
 

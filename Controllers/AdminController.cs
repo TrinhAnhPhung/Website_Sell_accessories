@@ -1,8 +1,13 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using SportsStore.Filters;
 using SportsStore.Models;
+using SportsStore.Services.Commands;
+using SportsStore.Services.Commands.Orders;
+using SportsStore.Services.Interfaces;
+using System;
 using System.Linq;
 
 namespace SportsStore.Controllers
@@ -12,11 +17,13 @@ namespace SportsStore.Controllers
     {
         private readonly DB_Entities _db;
         private readonly IStoreRepository _productRepository;
+        private readonly ICommandDispatcher _dispatcher;
 
-        public AdminController(DB_Entities db, IStoreRepository productRepository)
+        public AdminController(DB_Entities db, IStoreRepository productRepository, ICommandDispatcher dispatcher)
         {
             _db = db;
             _productRepository = productRepository;
+            _dispatcher = dispatcher;
         }
 
         // Dashboard: Trang tổng quan thống kê (User, Đơn hàng, Doanh thu)
@@ -158,10 +165,9 @@ namespace SportsStore.Controllers
 
             ViewBag.StatusFilter = statusFilter;
             ViewBag.SearchString = searchString;
-            ViewBag.Statuses = new SelectList(new[] 
-            { 
-                "All", "Pending", "Processing", "Shipped", "Delivered", "Cancelled" 
-            }, statusFilter ?? "All");
+            var statusNames = Enum.GetNames(typeof(OrderStatus)).ToList();
+            statusNames.Insert(0, "All");
+            ViewBag.Statuses = new SelectList(statusNames, statusFilter ?? "All");
 
             return View(orders.ToList());
         }
@@ -187,17 +193,32 @@ namespace SportsStore.Controllers
         // Cập nhật trạng thái Đơn hàng: Thay đổi trạng thái (Pending, Shipped, etc.)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult UpdateOrderStatus(int id, string status)
+        public async Task<IActionResult> UpdateOrderStatus(int id, string status)
         {
-            var order = _db.Orders.Find(id);
-            if (order == null)
+            if (!Enum.TryParse<OrderStatus>(status, true, out var targetStatus))
             {
-                return NotFound();
+                TempData["ErrorMessage"] = "Trạng thái không hợp lệ.";
+                return RedirectToAction("Orders");
             }
 
-            order.Status = status;
-            _db.SaveChanges();
-            TempData["SuccessMessage"] = "Cập nhật trạng thái đơn hàng thành công!";
+            var updatedBy = HttpContext.Session.GetString("FullName") ?? "admin";
+            var command = new UpdateOrderStatusCommand(
+                id,
+                targetStatus,
+                $"Admin set status to {targetStatus}",
+                updatedBy);
+
+            var result = await _dispatcher.SendAsync<UpdateOrderStatusCommand, CommandResult>(command);
+
+            if (!result.Success)
+            {
+                TempData["ErrorMessage"] = result.Message;
+            }
+            else
+            {
+                TempData["SuccessMessage"] = "Cập nhật trạng thái đơn hàng thành công!";
+            }
+
             return RedirectToAction("Orders");
         }
 

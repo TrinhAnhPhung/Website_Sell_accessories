@@ -8,16 +8,16 @@ namespace SportsStore.Models
     {
         [Key]
         public int idUser { get; set; }
-        public string email { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public string password { get; set; }
+        public string? email { get; set; }
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }
+        public string? password { get; set; }
         [NotMapped]
-        public string confirmPassword { get; set; }
+        public string? confirmPassword { get; set; }
         
         // Cột Role trong database (nếu có)
         [Column("Role")]
-        public string Role { get; set; } = "User"; // Mặc định là User, có thể là Admin, User, Manager
+        public string? Role { get; set; } = "User"; // Mặc định là User, có thể là Admin, User, Manager
         
         // RoleID từ database (nếu có, không dùng trong code)
         [NotMapped]
@@ -28,20 +28,20 @@ namespace SportsStore.Models
         public DateTime? DateOfBirth { get; set; }
         
         [StringLength(20)]
-        public string Phone { get; set; }
+        public string? Phone { get; set; }
         
         [StringLength(100)]
-        public string Province { get; set; }
+        public string? Province { get; set; }
         
         [StringLength(100)]
-        public string District { get; set; }
+        public string? District { get; set; }
         
         [StringLength(500)]
-        public string Address { get; set; }
+        public string? Address { get; set; }
 
         // Ảnh đại diện
         [StringLength(500)]
-        public string AvatarUrl { get; set; }
+        public string? AvatarUrl { get; set; }
 
         public string FullName()
         {

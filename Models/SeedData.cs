@@ -22,6 +22,27 @@ namespace SportsStore.Models
             StoreDbContext context = app.ApplicationServices
                 .CreateScope().ServiceProvider.GetRequiredService<StoreDbContext>();
 
+            // Đảm bảo các cột mới (SKU, Color, Dimensions, ImageUrl) tồn tại trước khi truy vấn Products
+            // Điều này giúp tránh lỗi "Invalid column name 'SKU'" khi database đã có sẵn nhưng schema chưa cập nhật.
+            try
+            {
+                context.Database.ExecuteSqlRaw(@"
+                    IF COL_LENGTH('dbo.Products', 'SKU') IS NULL
+                        ALTER TABLE [dbo].[Products] ADD [SKU] nvarchar(50) NULL;
+                    IF COL_LENGTH('dbo.Products', 'Color') IS NULL
+                        ALTER TABLE [dbo].[Products] ADD [Color] nvarchar(50) NULL;
+                    IF COL_LENGTH('dbo.Products', 'Dimensions') IS NULL
+                        ALTER TABLE [dbo].[Products] ADD [Dimensions] nvarchar(100) NULL;
+                    IF COL_LENGTH('dbo.Products', 'ImageUrl') IS NULL
+                        ALTER TABLE [dbo].[Products] ADD [ImageUrl] nvarchar(500) NULL;
+                ");
+            }
+            catch (Exception ex)
+            {
+                // Log và tiếp tục để không làm sập ứng dụng
+                System.Diagnostics.Debug.WriteLine($"Schema check warning: {ex.Message}");
+            }
+
             // Chỉ chạy migrations nếu có pending migrations
             // Nếu bảng đã tồn tại, bỏ qua lỗi và tiếp tục
             try
@@ -539,7 +560,26 @@ namespace SportsStore.Models
                         Description = "Thanh toán bằng tiền mặt khi nhận hàng",
                         PaymentType = PaymentType.COD,
                         IsActive = true,
-                        IconUrl = "/Home/images/cod.png"
+                        IconUrl = "/Home/images/cod.png",
+                        DisplayOrder = 1
+                    },
+                    new PaymentMethod
+                    {
+                        Name = "Thanh toán thẻ ngân hàng",
+                        Description = "Thanh toán bằng thẻ tín dụng hoặc thẻ ghi nợ",
+                        PaymentType = PaymentType.BankCard,
+                        IsActive = true,
+                        IconUrl = "/Home/images/bankcard.png",
+                        DisplayOrder = 2
+                    },
+                    new PaymentMethod
+                    {
+                        Name = "Ví điện tử (MoMo, ZaloPay)",
+                        Description = "Thanh toán qua ví điện tử MoMo hoặc ZaloPay",
+                        PaymentType = PaymentType.EWallet,
+                        IsActive = true,
+                        IconUrl = "/Home/images/ewallet.png",
+                        DisplayOrder = 3
                     },
                     new PaymentMethod
                     {
@@ -547,7 +587,17 @@ namespace SportsStore.Models
                         Description = "Chuyển khoản qua ngân hàng",
                         PaymentType = PaymentType.InternetBanking,
                         IsActive = true,
-                        IconUrl = "/Home/images/banking.png"
+                        IconUrl = "/Home/images/banking.png",
+                        DisplayOrder = 4
+                    },
+                    new PaymentMethod
+                    {
+                        Name = "Thanh toán QR Code",
+                        Description = "Quét mã QR để thanh toán",
+                        PaymentType = PaymentType.QRCode,
+                        IsActive = true,
+                        IconUrl = "/Home/images/qrcode.png",
+                        DisplayOrder = 5
                     }
                 );
                 userContext.SaveChanges();

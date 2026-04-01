@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SportsStore.Models;
+using SportsStore.Services.Interfaces;
 
 namespace SportsStore.Services
 {
@@ -18,11 +19,13 @@ namespace SportsStore.Services
     {
         private readonly DB_Entities _context;
         private readonly ILogger<ShippingService> _logger;
+        private readonly IOrderStateService _orderStateService;
 
-        public ShippingService(DB_Entities context, ILogger<ShippingService> logger)
+        public ShippingService(DB_Entities context, ILogger<ShippingService> logger, IOrderStateService orderStateService)
         {
             _context = context;
             _logger = logger;
+            _orderStateService = orderStateService;
         }
 
         public async Task<List<ShippingMethod>> GetActiveShippingMethodsAsync()
@@ -62,25 +65,18 @@ namespace SportsStore.Services
                 var order = await _context.Orders.FindAsync(orderId);
                 if (order == null) return false;
 
-                // Only update Status in Orders table (as it's the only column that exists)
-                switch (status)
+                var result = await _orderStateService.ChangeStatusAsync(
+                    order,
+                    status,
+                    string.IsNullOrWhiteSpace(description) ? $"Move to {status}" : description,
+                    location ?? "system");
+
+                if (!result.Success)
                 {
-                    case OrderStatus.Delivered:
-                        order.Status = "Delivered";
-                        break;
-                    case OrderStatus.Shipped:
-                        order.Status = "Shipped";
-                        break;
-                    case OrderStatus.Processing:
-                        order.Status = "Processing";
-                        break;
-                    default:
-                        order.Status = status.ToString();
-                        break;
+                    _logger.LogWarning("Invalid order state change for order {OrderId}: {Message}", orderId, result.Message);
                 }
 
-                await _context.SaveChangesAsync();
-                return true;
+                return result.Success;
             }
             catch (Exception ex)
             {
@@ -88,20 +84,5 @@ namespace SportsStore.Services
                 return false;
             }
         }
-    }
-
-    /// <summary>
-    /// Order status enum
-    /// </summary>
-    public enum OrderStatus
-    {
-        Pending,
-        Processing,
-        Shipped,
-        InTransit,
-        OutForDelivery,
-        Delivered,
-        Cancelled,
-        Returned
     }
 }

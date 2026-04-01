@@ -17,38 +17,38 @@ namespace SportsStore.Models
         public int UserId { get; set; }
 
         [ForeignKey("UserId")]
-        public virtual Users User { get; set; }
+        public virtual Users? User { get; set; }
 
         [Required]
         [StringLength(200)]
         [Display(Name = "Tên người nhận")]
-        public string RecipientName { get; set; }
+        public string? RecipientName { get; set; }
 
         [Required]
         [StringLength(20)]
         [Display(Name = "Số điện thoại")]
-        public string PhoneNumber { get; set; }
+        public string? PhoneNumber { get; set; }
 
         [Required]
         [StringLength(500)]
         [Display(Name = "Địa chỉ chi tiết")]
-        public string FullAddress { get; set; }
+        public string? FullAddress { get; set; }
 
         [StringLength(100)]
         [Display(Name = "Tỉnh/Thành phố")]
-        public string Province { get; set; }
+        public string? Province { get; set; }
 
         [StringLength(100)]
         [Display(Name = "Quận/Huyện")]
-        public string District { get; set; }
+        public string? District { get; set; }
 
         [StringLength(100)]
         [Display(Name = "Phường/Xã")]
-        public string Ward { get; set; }
+        public string? Ward { get; set; }
 
         [StringLength(20)]
         [Display(Name = "Mã bưu điện")]
-        public string PostalCode { get; set; }
+        public string? PostalCode { get; set; }
 
         [Display(Name = "Vĩ độ")]
         [Column(TypeName = "decimal(10,8)")]
@@ -60,11 +60,11 @@ namespace SportsStore.Models
 
         [StringLength(1000)]
         [Display(Name = "Google Places ID")]
-        public string GooglePlaceId { get; set; }
+        public string? GooglePlaceId { get; set; }
 
         [StringLength(500)]
         [Display(Name = "Địa chỉ được format bởi Google")]
-        public string GoogleFormattedAddress { get; set; }
+        public string? GoogleFormattedAddress { get; set; }
 
         [Display(Name = "Là địa chỉ mặc định")]
         public bool IsDefault { get; set; } = false;
@@ -75,7 +75,7 @@ namespace SportsStore.Models
 
         [StringLength(500)]
         [Display(Name = "Ghi chú")]
-        public string Notes { get; set; }
+        public string? Notes { get; set; }
 
         [Display(Name = "Kích hoạt")]
         public bool IsActive { get; set; } = true;

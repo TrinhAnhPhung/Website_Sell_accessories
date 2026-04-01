@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using SportsStore.Models;
 using System.Text.Json;
 using System.Net.Http;
+using System.Linq;
 
 namespace SportsStore.Services
 {
@@ -15,7 +16,8 @@ namespace SportsStore.Services
         Task<bool> SendNotificationToAllUsersAsync(string title, string message, NotificationType type);
         Task<bool> RegisterDeviceTokenAsync(int userId, string deviceToken, string platform);
         Task<List<PushNotification>> GetUserNotificationsAsync(int userId, int page = 1, int pageSize = 20);
-        Task<bool> MarkNotificationAsReadAsync(int notificationId);
+        Task<bool> MarkNotificationAsReadAsync(int notificationId, int userId);
+        Task<bool> MarkAllNotificationsAsReadAsync(int userId);
         Task<int> GetUnreadNotificationCountAsync(int userId);
         Task<bool> SendWebPushNotificationAsync(string deviceToken, string title, string message, string url = null);
     }
@@ -62,7 +64,7 @@ namespace SportsStore.Services
                     Message = fullMessage,
                     Type = NotificationType.OrderUpdate,
                     Priority = GetOrderStatusPriority(status),
-                    ActionUrl = $"/Order/Details/{orderId}",
+                    ActionUrl = $"/Home/OrderDetail/{orderId}",
                     Icon = "/images/icons/order-update.png",
                     ExpiryDate = DateTime.Now.AddDays(7)
                 };
@@ -199,20 +201,51 @@ namespace SportsStore.Services
                 .ToListAsync();
         }
 
-        public async Task<bool> MarkNotificationAsReadAsync(int notificationId)
+        public async Task<bool> MarkNotificationAsReadAsync(int notificationId, int userId)
         {
             try
             {
-                var notification = await _context.PushNotifications.FindAsync(notificationId);
-                if (notification != null)
+                var notification = await _context.PushNotifications
+                    .FirstOrDefaultAsync(n => n.Id == notificationId && n.UserId == userId);
+
+                if (notification == null)
                 {
-                    notification.MarkAsRead();
-                    return await _context.SaveChangesAsync() > 0;
+                    return false;
                 }
+
+                notification.MarkAsRead();
+                return await _context.SaveChangesAsync() > 0;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error marking notification {NotificationId} as read for user {UserId}", notificationId, userId);
                 return false;
             }
-            catch
+        }
+
+        public async Task<bool> MarkAllNotificationsAsReadAsync(int userId)
+        {
+            try
             {
+                var notifications = await _context.PushNotifications
+                    .Where(pn => pn.UserId == userId && !pn.IsRead)
+                    .ToListAsync();
+
+                if (!notifications.Any())
+                {
+                    return true;
+                }
+
+                foreach (var notification in notifications)
+                {
+                    notification.MarkAsRead();
+                }
+
+                return await _context.SaveChangesAsync() > 0;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error marking all notifications as read for user {UserId}", userId);
                 return false;
             }
         }

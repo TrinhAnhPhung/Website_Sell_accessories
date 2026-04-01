@@ -249,6 +249,40 @@
             border: 1px solid #fcc;
         }
 
+        .alert-lockout {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffc107;
+            text-align: center;
+            padding: 20px 15px;
+        }
+
+        .alert-lockout .lockout-icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .alert-lockout .countdown {
+            font-size: 28px;
+            font-weight: 700;
+            color: #dc3545;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .alert-lockout .lockout-text {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .btn-login:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
         .alert-success {
             background: #efe;
             color: #3c3;
@@ -305,7 +339,16 @@
         </div>
 
         <div class="login-body">
-                    @if (ViewBag.error != null)
+                    @if (ViewBag.isLockedOut != null && (bool)ViewBag.isLockedOut)
+                    {
+                        <div class="alert alert-lockout" id="lockout-alert">
+                            <i class="ri-lock-line lockout-icon"></i>
+                            <strong>Tài khoản tạm thời bị khóa!</strong>
+                            <span class="countdown" id="countdown">@ViewBag.remainingSeconds</span>
+                            <span class="lockout-text">giây còn lại trước khi có thể đăng nhập lại</span>
+                        </div>
+                    }
+                    else if (ViewBag.error != null)
                     {
                         <div class="alert alert-danger">
                     <i class="ri-error-warning-line"></i> @ViewBag.error
@@ -375,3 +418,41 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        // Proxy Pattern - Countdown Timer cho lockout
+        (function () {
+            var countdownEl = document.getElementById('countdown');
+            if (!countdownEl) return;
+
+            var remaining = parseInt(countdownEl.textContent);
+            if (isNaN(remaining) || remaining <= 0) return;
+
+            // Disable nút đăng nhập và các input
+            var btnLogin = document.querySelector('.btn-login');
+            var inputs = document.querySelectorAll('.login-form input');
+            if (btnLogin) btnLogin.disabled = true;
+            inputs.forEach(function (input) { input.disabled = true; });
+
+            var timer = setInterval(function () {
+                remaining--;
+                countdownEl.textContent = remaining;
+
+                if (remaining <= 0) {
+                    clearInterval(timer);
+                    // Mở khóa form
+                    if (btnLogin) btnLogin.disabled = false;
+                    inputs.forEach(function (input) { input.disabled = false; });
+
+                    // Thay thế thông báo khóa bằng thông báo cho phép đăng nhập lại
+                    var lockoutAlert = document.getElementById('lockout-alert');
+                    if (lockoutAlert) {
+                        lockoutAlert.className = 'alert alert-success';
+                        lockoutAlert.innerHTML = '<i class="ri-checkbox-circle-line"></i> Bạn có thể đăng nhập lại. Vui lòng thử lại!';
+                    }
+                }
+            }, 1000);
+        })();
+    </script>
+}
